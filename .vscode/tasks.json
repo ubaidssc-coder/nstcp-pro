@@ -1,0 +1,242 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Install NSCT dependencies",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"install"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Build NSCT project",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Generate NSCT Prisma client",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"prisma:generate",
+				"-w",
+				"server"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Test NSCT project",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"test"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Install jsdom test dependency",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"install",
+				"--save-dev",
+				"-w",
+				"client",
+				"jsdom"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Generate PostgreSQL schema SQL",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/c",
+				"npx prisma migrate diff --from-empty --to-schema-datamodel prisma/schema.prisma --script > prisma\\manual-schema.sql"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Export PostgreSQL table SQL",
+			"type": "shell",
+			"command": "npx prisma migrate diff --from-empty --to-schema-datamodel prisma/schema.prisma --script | Out-File -Encoding utf8 prisma\\manual-schema.sql",
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Build database SQL output",
+			"type": "shell",
+			"command": "npx prisma migrate diff --from-empty --to-schema-datamodel server\\prisma\\schema.prisma --script | Out-File -Encoding utf8 server\\prisma\\manual-schema.sql",
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Install dotenv config support",
+			"type": "shell",
+			"command": "npm install",
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Connect NSCT PostgreSQL",
+			"type": "shell",
+			"command": "Set-Location server; npx prisma db push",
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Sync NSCT PostgreSQL schema",
+			"type": "shell",
+			"command": "Set-Location server; npx prisma db push",
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Seed NSCT development database",
+			"type": "shell",
+			"command": "Set-Location server; npm run prisma:seed",
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Seed MCQs",
+			"type": "shell",
+			"command": "npm run prisma:seed -w server",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Verify MCQ import",
+			"type": "shell",
+			"command": "node -e \"const fs=require('fs'),path=require('path'); for(const f of fs.readdirSync('mcqs').filter(x=>x.endsWith('.txt'))){const s=fs.readFileSync(path.join('mcqs',f),'utf8').replace(/\\r/g,''); const qs=[...s.matchAll(/^Q(\\d+)\\.\\s*(.+)$/gm)]; let valid=0; for(let i=0;i<qs.length;i++){const b=s.slice(qs[i].index,qs[i+1]?.index??s.length); const o=[...b.matchAll(/^([A-D])\\)\\s*(.+?)\\s*$/gm)]; if(o.length===4&&o.filter(x=>/@\\s*$/.test(x[2])).length===1)valid++;} console.log(f, 'questions='+qs.length, 'valid='+valid)}\"",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Build NSCT Portal",
+			"type": "shell",
+			"command": "npm run build",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Validate shuffled practice",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"test",
+				"-w",
+				"server"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Build shuffled practice",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"build",
+				"-w",
+				"server"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$tsc"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Rebuild shuffled practice",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"build",
+				"-w",
+				"server"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$tsc"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Final shuffle tests",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"test",
+				"-w",
+				"server"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Final server build",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"build",
+				"-w",
+				"server"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$tsc"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Run NSCT PRO",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"dev"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}

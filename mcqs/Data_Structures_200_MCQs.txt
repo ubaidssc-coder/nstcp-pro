@@ -1,0 +1,1199 @@
+Q1. Which two operations are basic for a queue?
+A) Insert and rotate
+B) Enqueue and dequeue @
+C) Push and pop
+D) Hash and probe
+
+Q2. What is the maximum number of nodes in a binary tree of height h (root at height 0)?
+A) 2h + 1
+B) h^2 - 1
+C) 2^h
+D) 2^(h+1) - 1 @
+
+Q3. What is special about a circular linked list?
+A) Every node holds exactly two data fields
+B) The last node points back to the first @
+C) The list can store only numeric values
+D) The first node never holds any data
+
+Q4. Which two optimizations make union-find nearly constant time?
+A) Probing and tombstones for every deletion
+B) Path compression and union by rank @
+C) Rotation and balancing of every subtree
+D) Chaining and rehashing of every key
+
+Q5. What is the associativity of the exponent operator ^ in expressions?
+A) None, it is unordered
+B) Right to left @
+C) Left to right
+D) Alternating
+
+Q6. How long does it take to search a word of length L in a trie?
+A) O(L) @
+B) O(L^2)
+C) O(log n)
+D) O(n)
+
+Q7. For prefix-based word lookup, which structure is usually better than a hash table?
+A) Heap
+B) Trie @
+C) Queue
+D) Stack
+
+Q8. In a 0-indexed array heap, where is the parent of node i?
+A) 2i + 1
+B) i - 1
+C) floor(i / 2) + 1
+D) floor((i - 1) / 2) @
+
+Q9. What does the inorder traversal of a BST produce?
+A) Keys in ascending order @
+B) Keys in random order
+C) Keys in insertion order
+D) Keys in descending order
+
+Q10. Which is NOT a requirement of an algorithm?
+A) Finiteness of the steps
+B) Effectiveness of the steps
+C) Definiteness of the steps
+D) Language dependence @
+
+Q11. What is the time complexity of: for(i=1;i<n;i=i*2)?
+A) O(sqrt n)
+B) O(n log n)
+C) O(n)
+D) O(log n) @
+
+Q12. Where is the maximum key of a BST located?
+A) The leftmost node
+B) The root
+C) The rightmost node @
+D) The shallowest leaf
+
+Q13. What is the value of the postfix expression 2 3 4 * + ?
+A) 9
+B) 20
+C) 24
+D) 14 @
+
+Q14. What is the time complexity of building a heap from n elements?
+A) O(n log n)
+B) O(n) @
+C) O(n^2)
+D) O(log n)
+
+Q15. What is a self-loop?
+A) A cycle of length three
+B) A path with no edges
+C) An edge from a vertex to itself @
+D) An edge between two leaves
+
+Q16. What is a collision in hashing?
+A) A key that is missing from the whole table
+B) A table that has become completely full
+C) Two different keys mapping to one index @
+D) A hash function that always returns zero
+
+Q17. What usually happens if a recursive function has no base case?
+A) Memory compaction
+B) Faster execution
+C) Automatic sorting
+D) Stack overflow @
+
+Q18. Which of these sorting algorithms is NOT stable in its standard form?
+A) Insertion sort
+B) Bubble sort
+C) Selection sort @
+D) Merge sort
+
+Q19. What is a trie?
+A) A tree that stores numbers in heap order
+B) A graph of cities
+C) A table of hashed keys
+D) A tree that stores strings by their prefixes @
+
+Q20. What is the space complexity of a recursive factorial function for input n?
+A) O(1)
+B) O(log n)
+C) O(n) @
+D) O(n^2)
+
+Q21. In a 0-indexed array heap, where are the children of node i?
+A) At i / 2 and i / 4
+B) At 2i and 2i + 1
+C) At i + 1 and i + 2
+D) At 2i + 1 and 2i + 2 @
+
+Q22. What is a Fenwick tree (BIT) mainly used for?
+A) Prefix sums with updates @
+B) Storing strings
+C) Finding shortest paths
+D) Detecting cycles
+
+Q23. Which traversal of a binary tree is usually done iteratively with an explicit stack?
+A) Level-order traversal
+B) Inorder traversal @
+C) Topological sort
+D) Breadth-first search
+
+Q24. How can the middle of a linked list be found in a single pass?
+A) Move a slow and a fast pointer together @
+B) Count the nodes twice with two loops
+C) Sort the nodes by the data they hold
+D) Reverse the list and then compare nodes
+
+Q25. What is the minimum number of nodes in a binary tree of height h (edges from root)?
+A) h
+B) h + 1 @
+C) 2^h
+D) 2h
+
+Q26. What is a leaf node?
+A) A node with no children @
+B) A node with one child
+C) A node with two parents
+D) A node with no parent
+
+Q27. What is the division method of hashing?
+A) h(k) = k / m
+B) h(k) = m - k
+C) h(k) = k * m
+D) h(k) = k mod m @
+
+Q28. Which data structure is used to check balanced parentheses?
+A) Queue
+B) Binary tree
+C) Graph
+D) Stack @
+
+Q29. In a priority queue, which element is removed first?
+A) The one with the highest priority @
+B) The one inserted last
+C) The one with the largest index
+D) The one inserted first
+
+Q30. How does chaining resolve collisions?
+A) By deleting the older of the two keys held
+B) By doubling the table size at once always
+C) By keeping colliding keys in a list per slot @
+D) By moving on to the next free slot found
+
+Q31. Which two structures are typically combined to build an LRU cache?
+A) Queue and trie
+B) Heap and binary tree
+C) Hash map and doubly linked list @
+D) Stack and singly linked list
+
+Q32. What is a deque?
+A) A tree in which each node has two children
+B) A list allowing insert and delete at both ends @
+C) A stack that has a fixed maximum size only
+D) A sorted array of keys with no duplicates
+
+Q33. Which graph traversal uses a stack, explicitly or through recursion?
+A) Kruskal's algorithm
+B) Depth-first search @
+C) Dijkstra with heap
+D) Breadth-first search
+
+Q34. What does a node of a doubly linked list contain?
+A) Data, a previous pointer and a next pointer @
+B) Data and one next pointer only in a node
+C) Data and the size of the whole list kept
+D) Only two data fields and no pointers inside
+
+Q35. Which balance factors are allowed in an AVL tree?
+A) -2 to 2
+B) -1, 0 and 1 @
+C) 0 and 1 only
+D) 0 only
+
+Q36. What is the worst-case time complexity of searching an unsorted array?
+A) O(1)
+B) O(n^2)
+C) O(n) @
+D) O(log n)
+
+Q37. What is the amortized cost of appending to a dynamic array that doubles in size?
+A) O(n log n)
+B) O(1) @
+C) O(n)
+D) O(log n)
+
+Q38. Which structure can grow at runtime without needing one contiguous block of memory?
+A) Linked list @
+B) Constant table
+C) Fixed matrix
+D) Static array
+
+Q39. Which probing method uses a second hash function?
+A) Double hashing @
+B) Linear probing
+C) Separate chaining
+D) Quadratic probing
+
+Q40. What is required before applying binary search?
+A) The data must be numeric only
+B) The data must be a linked list
+C) The data must be unique
+D) The data must be sorted @
+
+Q41. What is the time to dequeue from a simple array queue that shifts elements left?
+A) O(n) @
+B) O(log n)
+C) O(n^2)
+D) O(1)
+
+Q42. Which structure is commonly used to implement a priority queue?
+A) Binary heap @
+B) Circular array
+C) Singly linked list
+D) Hash table
+
+Q43. What is the time complexity of accessing an array element by its index?
+A) O(log n)
+B) O(1) @
+C) O(n)
+D) O(n^2)
+
+Q44. What is the postfix form of A + B * C?
+A) A B + C *
+B) A B * C +
+C) A B C * + @
+D) + A * B C
+
+Q45. Which node of a tree has no parent?
+A) An internal node
+B) A leaf
+C) The root @
+D) A sibling
+
+Q46. Why is an adjacency matrix wasteful for a sparse graph?
+A) It needs a linked list for each row
+B) Most entries store zero or no edge @
+C) It cannot store directed edges
+D) It loses the edge weights
+
+Q47. What is rehashing?
+A) Deleting all the keys held in the table
+B) Rebuilding the table with a larger size @
+C) Sorting all the table entries by their key
+D) Hashing every key twice in a row now
+
+Q48. Which of these is a self-balancing binary search tree?
+A) Binary heap
+B) Trie
+C) AVL tree @
+D) Skip stack
+
+Q49. What is a sparse matrix?
+A) A matrix where most elements are zero @
+B) A matrix whose elements are all equal
+C) A matrix that contains no elements at all
+D) A matrix that has only a single row
+
+Q50. What is a bipartite graph?
+A) A graph that has exactly two components
+B) A graph whose vertices can be 2-coloured @
+C) A graph that has exactly two cycles
+D) A graph that has exactly two vertices
+
+Q51. Which fix is needed for the right-left case in an AVL tree?
+A) A single left rotation
+B) A right rotation then a left rotation @
+C) A single right rotation
+D) A left rotation then a right rotation
+
+Q52. What does a graph consist of?
+A) Vertices and edges @
+B) Rows and columns
+C) Nodes and leaves only
+D) Keys and values only
+
+Q53. What is the balance factor of an AVL tree node?
+A) Sum of the heights of both of its subtrees
+B) Depth of the node measured from the root
+C) Left subtree height minus right subtree height @
+D) Number of nodes on the left minus the right
+
+Q54. What is the simplified Big-O of n^2 + n?
+A) O(n^3)
+B) O(n)
+C) O(2n)
+D) O(n^2) @
+
+Q55. What is a memory leak?
+A) Memory used by the stack
+B) Memory that is overwritten twice
+C) Memory that is read before writing
+D) Allocated memory that is never released @
+
+Q56. Which of these is the correct ascending order of growth?
+A) O(log n), O(1), O(n), O(n^2)
+B) O(n), O(1), O(log n), O(n^2)
+C) O(1), O(n), O(log n), O(n^2)
+D) O(1), O(log n), O(n), O(n^2) @
+
+Q57. In a full binary tree, how many children can each node have?
+A) Exactly one
+B) Exactly two always
+C) Only one or two
+D) Zero or two @
+
+Q58. In which collision-handling method can the table become completely full?
+A) Open addressing @
+B) External lists
+C) Linked buckets
+D) Separate chaining
+
+Q59. If 1, 2 and 3 are enqueued in a queue and then dequeued, what is the dequeue order?
+A) 1, 2, 3 @
+B) 3, 1, 2
+C) 3, 2, 1
+D) 2, 3, 1
+
+Q60. What is an advantage of linked lists over arrays?
+A) Less memory used for each stored element
+B) Faster access to elements by their index
+C) Insertion and deletion need no shifting @
+D) Better cache locality for every traversal
+
+Q61. What are the time and extra space of iterative reversal of a singly linked list?
+A) O(n) time and O(n) space
+B) O(1) time and O(1) space
+C) O(n) time and O(1) space @
+D) O(n^2) time and O(1) space
+
+Q62. Which technique suits problems on contiguous subarrays of fixed length?
+A) Topological sort
+B) Binary search tree
+C) Hashing with chaining
+D) Sliding window @
+
+Q63. What is special about a B+ tree?
+A) Every node must hold exactly two keys
+B) Data is stored only in the root node
+C) All data is kept in linked leaf nodes @
+D) Leaves are never linked to each other
+
+Q64. What does the peek (top) operation do on a stack?
+A) Clears every element of the whole stack
+B) Removes the top element from the stack
+C) Reads the top element without removing it @
+D) Reads the bottom element of the stack
+
+Q65. Which technique finds a pair with a given sum in a sorted array in O(n)?
+A) Nested loops
+B) Binary search per element
+C) Two pointers @
+D) Sorting again
+
+Q66. What is the worst-case time complexity of quick sort?
+A) O(n log n)
+B) O(log n)
+C) O(n^2) @
+D) O(n)
+
+Q67. Which of the following is a non-linear data structure?
+A) Array
+B) Graph @
+C) Queue
+D) Stack
+
+Q68. What is the average search time in a chained hash table with load factor alpha?
+A) O(1 + alpha) @
+B) O(n)
+C) O(log alpha)
+D) O(alpha^2)
+
+Q69. What is the value of the postfix expression 6 2 / 3 - ?
+A) -1
+B) 0 @
+C) 3
+D) 1
+
+Q70. What is the time to delete a node in a doubly linked list when a pointer to it is given?
+A) O(log n)
+B) O(n)
+C) O(1) @
+D) O(n^2)
+
+Q71. Which order does postorder traversal follow?
+A) Root, Left, Right
+B) Root, Right, Left
+C) Left, Right, Root @
+D) Left, Root, Right
+
+Q72. Which of these sorting algorithms is stable in its standard form?
+A) Selection sort
+B) Bubble sort @
+C) Quick sort
+D) Heap sort
+
+Q73. Which operator has higher precedence in standard arithmetic?
+A) Assignment
+B) Multiplication @
+C) Addition
+D) Subtraction
+
+Q74. What is the BST property?
+A) All keys in the tree are exactly equal
+B) Left keys are larger, right keys smaller
+C) Keys are stored strictly in heap order
+D) Left keys are smaller, right keys are larger @
+
+Q75. What risk does recursive DFS have on very deep graphs?
+A) Queue underflow
+B) Heap imbalance
+C) Hash collision
+D) Stack overflow @
+
+Q76. What is the address of A[i] for base address B and element size w?
+A) B + i * w @
+B) B + i + w
+C) B * i * w
+D) B - i * w
+
+Q77. What is the time to search for a key in a sorted singly linked list?
+A) O(n) @
+B) O(1)
+C) O(n log n)
+D) O(log n)
+
+Q78. What does it mean for a sorting algorithm to be stable?
+A) Equal keys keep their original order @
+B) It never uses recursion at any point
+C) It never needs any extra memory at all
+D) It always runs in O(n log n) time
+
+Q79. Which order does preorder traversal follow?
+A) Right, Left, Root
+B) Left, Right, Root
+C) Root, Left, Right @
+D) Left, Root, Right
+
+Q80. What is the space complexity of an adjacency list?
+A) O(V^2)
+B) O(V * E)
+C) O(V + E) @
+D) O(E^2)
+
+Q81. How many comparisons does linear search make on average for n elements when the key is present?
+A) n / 4
+B) (n + 1) / 2 @
+C) n
+D) log n
+
+Q82. What is open addressing?
+A) Probing for another free slot in the table @
+B) Rejecting every duplicate key that arrives
+C) Keeping a separate list outside the table
+D) Using a second table to hold all the keys
+
+Q83. Which task is a typical application of a stack?
+A) Level-order traversal of a tree
+B) Buffering data between devices
+C) Serving customers in arrival order
+D) Evaluating postfix expressions @
+
+Q84. What is the time to reach the k-th node of a singly linked list?
+A) O(1)
+B) O(k^2)
+C) O(log k)
+D) O(k) @
+
+Q85. Which kind of heap does heap sort use to sort in ascending order?
+A) Max-heap @
+B) Fibonacci heap only
+C) Min-heap with a stack
+D) Binary search tree
+
+Q86. What is the time complexity of BFS on an adjacency list?
+A) O(V * E)
+B) O(V + E) @
+C) O(V^2)
+D) O(E log V)
+
+Q87. What is the postfix form of (A + B) * C?
+A) A + B C *
+B) A B + C * @
+C) * + A B C
+D) A B C + *
+
+Q88. What is the time to delete the last node of a singly linked list when only the head is known?
+A) O(log n)
+B) O(1)
+C) O(n log n)
+D) O(n) @
+
+Q89. What is a splay tree known for?
+A) Storing strings in the tree by their prefix
+B) Keeping every leaf of the tree at one level
+C) Using red and black colors to stay balanced
+D) Moving recently accessed nodes to the root @
+
+Q90. For which graphs does topological sorting exist?
+A) Directed acyclic graphs @
+B) Undirected graphs
+C) Complete graphs
+D) Graphs with cycles
+
+Q91. What defines a binary heap?
+A) A complete binary tree with heap ordering @
+B) A sorted linked list of all stored values
+C) A full tree in which all keys are equal
+D) A binary search tree that is also balanced
+
+Q92. Which property is most desirable in a hash function?
+A) Always returning the same index
+B) Producing sorted indices
+C) Uniform distribution of keys @
+D) Using only the first digit
+
+Q93. What is a disjoint set (union-find) structure used for?
+A) Computing shortest paths between two cities
+B) Sorting a list of numbers in place quickly
+C) Tracking a partition of elements into groups @
+D) Storing words of a text by their prefixes
+
+Q94. How many null links does a binary tree with n nodes have?
+A) n + 1 @
+B) 2n
+C) n - 1
+D) n
+
+Q95. What is the worst-case search time in an unbalanced BST with n nodes?
+A) O(n log n)
+B) O(1)
+C) O(log n)
+D) O(n) @
+
+Q96. What is the best-case time complexity of insertion sort?
+A) O(n) @
+B) O(n log n)
+C) O(log n)
+D) O(n^2)
+
+Q97. What is the maximum number of comparisons for binary search on 16 sorted elements?
+A) 4
+B) 16
+C) 5 @
+D) 8
+
+Q98. Which function grows fastest as n becomes large?
+A) n log n
+B) 2^n
+C) n! @
+D) n^3
+
+Q99. What is a tree in graph terms?
+A) A graph that is complete
+B) A graph with no edges
+C) A graph with exactly one cycle
+D) A connected graph with no cycles @
+
+Q100. What is the role of the base case in recursion?
+A) It stops further recursive calls @
+B) It frees the memory
+C) It doubles the input
+D) It starts the first call
+
+Q101. Which order does inorder traversal follow?
+A) Left, Root, Right @
+B) Right, Root, Left
+C) Root, Left, Right
+D) Left, Right, Root
+
+Q102. How many edges does a tree with n nodes have?
+A) n - 1 @
+B) n
+C) n + 1
+D) n / 2
+
+Q103. What is a skip list?
+A) A layered linked list with fast search @
+B) A stack that is stored inside an array
+C) A tree in which every node has three children
+D) A list that automatically skips duplicates
+
+Q104. What is the time to insert at the end of a singly linked list with only a head pointer?
+A) O(1)
+B) O(n) @
+C) O(n log n)
+D) O(log n)
+
+Q105. How many binary tree shapes exist with 3 nodes?
+A) 4
+B) 6
+C) 5 @
+D) 3
+
+Q106. What is the time to extract the minimum from a priority queue stored as an unsorted array?
+A) O(log n)
+B) O(n log n)
+C) O(1)
+D) O(n) @
+
+Q107. Which data structure follows the LIFO (last in, first out) principle?
+A) Stack @
+B) Binary heap
+C) Queue
+D) Linked list
+
+Q108. Which element is at the root of a min-heap?
+A) The smallest element @
+B) The median element
+C) The newest element
+D) The largest element
+
+Q109. What is the time complexity of: for(i=0;i<n;i++) for(j=0;j<n;j++)?
+A) O(n log n)
+B) O(2n)
+C) O(n^2) @
+D) O(n)
+
+Q110. What is the purpose of a sentinel node in a linked list?
+A) Encrypting the data
+B) Simplifying boundary conditions @
+C) Storing the list length
+D) Speeding up sorting
+
+Q111. Which data structure fits an undo feature in an editor?
+A) Binary heap
+B) Hash table
+C) Queue
+D) Stack @
+
+Q112. With h(k) = k mod 10, what happens to keys 25 and 35?
+A) They map to index 10
+B) They collide at index 5 @
+C) They map to indices 2 and 3
+D) They map to index 0
+
+Q113. Which traversal pair can uniquely rebuild a binary tree of distinct keys?
+A) Postorder alone
+B) Preorder with inorder @
+C) Level order alone
+D) Preorder with postorder only
+
+Q114. What is a path with the same start and end vertex and no repeated edges called?
+A) A tree
+B) A cycle @
+C) A leaf
+D) A walk
+
+Q115. What is a segment tree mainly used for?
+A) Hashing keys
+B) Graph colouring
+C) Sorting strings
+D) Range queries on arrays @
+
+Q116. Which data structure fits round-robin process scheduling?
+A) Stack
+B) Trie
+C) Binary tree
+D) Queue @
+
+Q117. Why does Dijkstra's algorithm fail on some graphs?
+A) Cycles always create infinite loops in it
+B) Negative weights break its greedy choice @
+C) Weights must always be whole integers
+D) Edges must always be undirected ones
+
+Q118. What is the average-case search time in a BST built from random keys?
+A) O(log n) @
+B) O(1)
+C) O(n)
+D) O(n^2)
+
+Q119. How is a BST node with two children usually deleted?
+A) Delete both of its subtrees entirely
+B) Move it down to the lowest leaf level
+C) Replace it with the root of the tree
+D) Replace it with its inorder successor @
+
+Q120. If 1, 2 and 3 are pushed onto a stack and then popped, what is the pop order?
+A) 2, 1, 3
+B) 1, 2, 3
+C) 3, 2, 1 @
+D) 1, 3, 2
+
+Q121. What is the main advantage of a circular queue over a simple array queue?
+A) It stores duplicates
+B) It sorts the elements
+C) It needs no pointers
+D) It reuses vacated space @
+
+Q122. What error occurs when pop is called on an empty stack?
+A) Hash collision
+B) Segmentation fault
+C) Stack overflow
+D) Stack underflow @
+
+Q123. What is the time to find the maximum of a max-heap without removing it?
+A) O(n log n)
+B) O(n)
+C) O(1) @
+D) O(log n)
+
+Q124. What is the maximum number of nodes in a binary tree with h levels (root is level 1)?
+A) h^2
+B) 2^h - 1 @
+C) 2^h
+D) 2h - 1
+
+Q125. What is the load factor of a hash table with n keys and m slots?
+A) n / m @
+B) m / n
+C) n - m
+D) n * m
+
+Q126. In a 1-indexed complete binary tree array, where is the left child of node i?
+A) i + 2
+B) i / 2
+C) 2i @
+D) 2i + 1
+
+Q127. What does the push operation do on a stack?
+A) Adds an element on the top @
+B) Reads the front element
+C) Removes the bottom element
+D) Sorts all elements
+
+Q128. What shape results when keys are inserted into a BST in sorted order?
+A) A skewed tree like a linked list @
+B) A perfectly balanced tree of all keys
+C) A complete binary tree of all the keys
+D) A full binary tree of all the keys
+
+Q129. How many leaves does a full binary tree with n internal nodes have?
+A) 2n
+B) n + 1 @
+C) n - 1
+D) n
+
+Q130. What is the average time to insert n random keys into a BST?
+A) O(n log n) @
+B) O(log n)
+C) O(n)
+D) O(n^2)
+
+Q131. What is a connected component?
+A) A maximal set of vertices joined by paths @
+B) Any single edge that exists in a graph
+C) A set of vertices with no paths between them
+D) A cycle that also contains a chord edge
+
+Q132. When is a circular queue of size n (array) full?
+A) (rear + 1) mod n equals front @
+B) rear equals zero
+C) front equals zero
+D) rear plus front equals n
+
+Q133. What is the value of the postfix expression 4 5 * 6 + ?
+A) 26 @
+B) 34
+C) 30
+D) 50
+
+Q134. What is an in-degree of a vertex in a directed graph?
+A) The total number of neighbours
+B) The number of edges coming into it @
+C) The number of edges leaving it
+D) The number of its cycles
+
+Q135. When does DFS on an undirected graph find a cycle?
+A) It meets a visited vertex that is not the parent @
+B) It reaches a leaf vertex of the graph
+C) A vertex is found with a degree of one
+D) The stack of the traversal becomes empty
+
+Q136. What is the out-degree of a vertex in a directed graph?
+A) The number of vertices in graph
+B) The number of edges coming into it
+C) The number of self-loops only
+D) The number of edges leaving it @
+
+Q137. How many edges does a complete undirected graph on n vertices have?
+A) n(n + 1)
+B) n^2
+C) n - 1
+D) n(n - 1) / 2 @
+
+Q138. What is a Bloom filter?
+A) A stack that holds only hashed key values
+B) A probabilistic set allowing false positives @
+C) A table that guarantees no collisions ever
+D) A sorted tree built from stored strings
+
+Q139. Which clustering problem does linear probing suffer from?
+A) Tertiary clustering
+B) Primary clustering @
+C) Secondary hashing
+D) Chain imbalance
+
+Q140. How many distinct BSTs can be built from 4 distinct keys?
+A) 10
+B) 12
+C) 24
+D) 14 @
+
+Q141. What is the time to enqueue in a linked-list queue that keeps a tail pointer?
+A) O(n^2)
+B) O(n)
+C) O(1) @
+D) O(log n)
+
+Q142. What is the minimum number of stacks needed to implement a queue?
+A) Four
+B) Two @
+C) One
+D) Three
+
+Q143. What is a dangling pointer?
+A) A pointer stored inside a linked list
+B) A pointer that refers to the stack top
+C) A pointer to memory that was freed @
+D) A pointer that has been set to zero
+
+Q144. What is the degree of a node in a tree?
+A) The length of its path
+B) The number of its ancestors
+C) The number of its children @
+D) The number of tree levels
+
+Q145. What color is the root of a red-black tree?
+A) Red
+B) Blue
+C) Black @
+D) Either color
+
+Q146. What is the linear probing sequence for key k at attempt i?
+A) h(k) mod i
+B) (h(k) * i) mod m
+C) (h(k) + i^2) mod m
+D) (h(k) + i) mod m @
+
+Q147. Where are local variables of a function usually stored?
+A) On the heap
+B) In a hash table
+C) On the stack @
+D) In the register file only
+
+Q148. What is the maximum number of nodes at level L of a binary tree if the root is at level 0?
+A) 2^L @
+B) L^2
+C) 2L
+D) 2^(L+1)
+
+Q149. How does Prim's algorithm build a spanning tree?
+A) By removing cycles from a larger tree
+B) By sorting every edge of the whole graph
+C) By following a topological order of nodes
+D) By growing a tree from a start vertex @
+
+Q150. In row-major order, how are 2D array elements stored in memory?
+A) In random order
+B) Row by row @
+C) In sorted order
+D) Column by column
+
+Q151. Why do arrays usually perform better than linked lists in practice?
+A) They always use less time per node
+B) They allow cheaper insertion in the middle
+C) Contiguous memory gives good cache locality @
+D) They never need resizing
+
+Q152. How is a string usually stored in languages like C?
+A) As a binary tree
+B) As an array of characters @
+C) As a linked list of words
+D) As a hash of letters
+
+Q153. What is an abstract data type (ADT)?
+A) A fixed-size primitive type of a language
+B) A model defined by its operations @
+C) A class that contains only private data
+D) A data type that is stored on a disk
+
+Q154. Which data structure is mainly used to convert infix to postfix?
+A) Queue for the operands
+B) Stack for the operators @
+C) Hash table for the symbols
+D) Heap for the symbols
+
+Q155. What is the inorder successor of a node that has a right child?
+A) Its parent node
+B) The leftmost node of its right subtree @
+C) Its right child itself always
+D) The rightmost node of its left subtree
+
+Q156. Which data structure naturally represents a hierarchy such as a file system?
+A) Stack
+B) Hash table
+C) Tree @
+D) Queue
+
+Q157. What is a complete binary tree?
+A) Every node has at most one child at most
+B) All leaves are placed on the right side
+C) Every node has exactly two children always
+D) All levels full except the last, filled from left @
+
+Q158. Which structure does Kruskal's algorithm use to avoid cycles?
+A) Queue with a fixed capacity
+B) Trie of the edge weights
+C) Disjoint set union structure @
+D) Stack with a fixed capacity
+
+Q159. What is the worst-case search time in a chained hash table with n keys?
+A) O(n log n)
+B) O(n) @
+C) O(log n)
+D) O(1)
+
+Q160. What is the value of the postfix expression 5 3 + 2 * ?
+A) 16 @
+B) 11
+C) 13
+D) 30
+
+Q161. What is the minimum possible height of a binary tree with n nodes?
+A) n - 1
+B) n / 2
+C) sqrt(n)
+D) floor(log2 n) @
+
+Q162. What is the height of a red-black tree with n nodes?
+A) O(log n) @
+B) O(n)
+C) O(n log n)
+D) O(sqrt n)
+
+Q163. What is the time to detect duplicates in an array using a hash set?
+A) O(n^2)
+B) O(n log n) always
+C) O(n) expected @
+D) O(log n)
+
+Q164. How many edges does a spanning tree of a connected graph with V vertices have?
+A) V + 1
+B) V
+C) V - 1 @
+D) V / 2
+
+Q165. Which classic puzzle is naturally solved with recursion?
+A) Queue merging
+B) Tower of Hanoi @
+C) Stack reversal
+D) Bubble sorting
+
+Q166. What is the time to build a BST by inserting n sorted keys one by one?
+A) O(n^2) @
+B) O(n)
+C) O(n log n)
+D) O(log n)
+
+Q167. Which data structure follows the FIFO (first in, first out) principle?
+A) Binary tree
+B) Stack
+C) Hash table
+D) Queue @
+
+Q168. In a non-empty binary tree, how are leaves and nodes with two children related?
+A) Leaves = twice those nodes
+B) Leaves = those nodes
+C) Leaves = nodes with two children + 1 @
+D) Leaves = nodes with two children - 1
+
+Q169. What is the time complexity of inserting a node at the head of a singly linked list?
+A) O(log n)
+B) O(n)
+C) O(1) @
+D) O(n log n)
+
+Q170. Which structure suits an ordered dictionary that needs sorted traversal?
+A) Hash table with chaining
+B) Stack stored in an array
+C) Balanced binary search tree @
+D) Queue stored in a list
+
+Q171. What is the space complexity of an adjacency matrix?
+A) O(V + E)
+B) O(E)
+C) O(V^2) @
+D) O(V log V)
+
+Q172. What does it mean for a tree to be height-balanced?
+A) All nodes in the tree have two children
+B) The tree contains only a single leaf node
+C) Subtree heights differ by at most one @
+D) All leaves of the tree hold the same key
+
+Q173. What is the purpose of a hash function?
+A) To sort keys in order
+B) To compress files
+C) To encrypt keys permanently
+D) To map keys to table indices @
+
+Q174. What is the time to push onto a linked-list based stack?
+A) O(log n)
+B) O(n)
+C) O(n^2)
+D) O(1) @
+
+Q175. What is the time complexity of deleting the maximum from a max-heap?
+A) O(1)
+B) O(log n) @
+C) O(n)
+D) O(n log n)
+
+Q176. Why are tombstone markers used in open-addressing deletion?
+A) To free the memory of the slot at once
+B) To sort the remaining keys in the table
+C) To keep probe sequences from breaking @
+D) To avoid ever using a hash function
+
+Q177. What error occurs when push is called on a full array-based stack?
+A) Stack overflow @
+B) Stack underflow
+C) Index parity
+D) Null reference
+
+Q178. What do you call a binary tree where every level is completely filled?
+A) Perfect binary tree @
+B) Skewed binary tree
+C) Threaded binary tree
+D) Expression tree
+
+Q179. What do threaded binary trees do with null pointers?
+A) Replace them with links to the root only
+B) Point them to inorder neighbours @
+C) Delete them from every node in the tree
+D) Convert them into zero values in nodes
+
+Q180. What is the time to insert an element into a binary heap?
+A) O(n)
+B) O(log n) @
+C) O(n log n)
+D) O(1)
+
+Q181. Which data structure is used in level-order traversal?
+A) Hash set
+B) Stack
+C) Heap
+D) Queue @
+
+Q182. A tree has root A, left child B and right child C. What is its postorder traversal?
+A) C B A
+B) A B C
+C) B C A @
+D) B A C
+
+Q183. Why is inserting an element in the middle of an array costly?
+A) The array must be sorted again
+B) A new pointer is needed
+C) The index must be hashed
+D) Later elements must be shifted @
+
+Q184. What does the system use internally to manage recursive function calls?
+A) A binary tree
+B) The call stack @
+C) A priority queue
+D) A hash table
+
+Q185. What is the sum of degrees of all vertices in an undirected graph with E edges?
+A) E
+B) 2E @
+C) E / 2
+D) E + 1
+
+Q186. What does in-place mean for an algorithm?
+A) It never modifies its input in any way
+B) It uses only O(1) or very little extra space @
+C) It uses no loops anywhere in its code
+D) It runs only when the input is sorted
+
+Q187. Where is the minimum key of a BST located?
+A) The leftmost node @
+B) The rightmost node
+C) The deepest leaf
+D) The root
+
+Q188. Which algorithm detects a cycle in a linked list using two pointers?
+A) Floyd's tortoise and hare @
+B) Huffman's algorithm
+C) Kruskal's algorithm
+D) Dijkstra's algorithm
+
+Q189. What is a memory advantage of arrays over linked lists?
+A) No extra memory is needed for pointers @
+B) Elements need not be adjacent in memory
+C) Deletion from the middle never shifts items
+D) The size can change freely at runtime
+
+Q190. What is the height of an AVL tree with n nodes?
+A) O(log n) @
+B) O(n)
+C) O(n^2)
+D) O(sqrt n)
+
+Q191. Which data structure fits the back button of a web browser?
+A) Trie
+B) Queue
+C) Heap
+D) Stack @
+
+Q192. Where are B-trees commonly used?
+A) Graphics and games
+B) Compilers and parsers
+C) Sorting small arrays
+D) Databases and file systems @
+
+Q193. What is the prefix form of A + B?
+A) A + B
+B) A B +
+C) B A +
+D) + A B @
+
+Q194. Which rotation fixes the left-left case in an AVL tree?
+A) A double rotation
+B) A single left rotation
+C) No rotation at all
+D) A single right rotation @
+
+Q195. Which sorting algorithm needs O(n) auxiliary space for arrays?
+A) Insertion sort
+B) Bubble sort
+C) Heap sort
+D) Merge sort @
+
+Q196. Which data structure does breadth-first search use?
+A) Binary heap
+B) Hash set
+C) Queue @
+D) Stack
+
+Q197. What does a node of a singly linked list contain?
+A) Data and an index number
+B) Only a pointer to the head
+C) Data and pointers to both neighbours
+D) Data and a pointer to the next node @
+
+Q198. How many leaves does a perfect binary tree of height h have?
+A) h^2
+B) 2^h - 1
+C) 2^h @
+D) 2h
+
+Q199. What is a perfect hash function?
+A) One that never needs to use any table
+B) One with no collisions for a known fixed set @
+C) One that works with every possible key set
+D) One that sorts all of the keys it hashes
+
+Q200. In an expression tree, what do the internal nodes represent?
+A) Constants only
+B) Variables only
+C) Operands
+D) Operators @

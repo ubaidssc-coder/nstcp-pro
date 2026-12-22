@@ -1,0 +1,1199 @@
+Q1. A model with high variance is most likely to do what?
+A) Always predict the mean
+B) Ignore the data
+C) Underfit
+D) Overfit @
+
+Q2. What is a semantic network?
+A) A table of numerical weights for nodes
+B) A set of sorting rules for large lists
+C) A graph of concepts linked by relations @
+D) A type of wireless network for sensors
+
+Q3. Which loss is commonly used for multi-class classification with softmax?
+A) Categorical cross-entropy @
+B) Huber regression loss
+C) Mean absolute difference
+D) Mean squared error loss
+
+Q4. What does hierarchical clustering produce?
+A) A loss curve
+B) A dendrogram @
+C) A decision tree
+D) A confusion matrix
+
+Q5. What kind of learner is k-nearest neighbours (KNN)?
+A) Rule-based expert
+B) Lazy learner @
+C) Eager learner
+D) Generative neural model
+
+Q6. What is an agent in AI?
+A) A program that only stores and sorts data
+B) An entity that senses and acts on an environment @
+C) A compiler that translates source programs
+D) A hardware device used for cooling chips
+
+Q7. What does generalization mean in machine learning?
+A) Performing well on unseen data @
+B) Using more layers
+C) Using more features
+D) Performing well on training data only
+
+Q8. What does the softmax function do?
+A) Clips all values that are below zero
+B) Computes the mean of all the inputs
+C) Turns scores into probabilities summing to 1 @
+D) Normalizes the weights of each layer
+
+Q9. What is federated learning?
+A) Training without using any data at all
+B) Training on a single large supercomputer only
+C) Training on many devices, keeping data local @
+D) Training using only labelled image data
+
+Q10. What does linear regression try to minimize?
+A) The number of features
+B) The sum of squared errors @
+C) The number of data points
+D) The learning rate
+
+Q11. Which algorithms usually need feature scaling?
+A) Only decision trees and random forests
+B) None of them ever need scaling at all
+C) Distance-based and gradient-based ones @
+D) Only rule-based expert systems
+
+Q12. In which type of game is the minimax algorithm used?
+A) Cooperative games with many players
+B) Two-player zero-sum games @
+C) Games of pure chance
+D) Single-player puzzles
+
+Q13. What does collaborative filtering in recommender systems use?
+A) Only the server logs of apps
+B) Only the names of all users
+C) User-item interaction data @
+D) Only the text of item descriptions
+
+Q14. How are centroids updated in k-means?
+A) As the maximum of each cluster's points
+B) As a random point from the data
+C) As the median of all the points
+D) As the mean of the cluster's points @
+
+Q15. What is an epoch?
+A) One layer of the whole network
+B) One batch of the training data
+C) One update of a single weight value
+D) One full pass over the training data @
+
+Q16. What is the kernel trick?
+A) Implicit mapping to a higher dimension @
+B) Shrinking the learning rate over time
+C) Reducing the total number of classes
+D) Removing weak features automatically
+
+Q17. Which reasoning approach starts from known facts and derives new facts?
+A) Hill climbing
+B) Backward chaining
+C) Backtracking
+D) Forward chaining @
+
+Q18. Which of the following is a gradient boosting library?
+A) Matplotlib
+B) Flask
+C) XGBoost @
+D) Selenium
+
+Q19. What is semi-supervised learning?
+A) Learning without any data or any model at all
+B) Learning from few labels plus many unlabelled samples @
+C) Learning only through rewards and punishments
+D) Learning from fully labelled data with no extras
+
+Q20. What does dropout do?
+A) Randomly turns off neurons in training @
+B) Duplicates all the training data
+C) Removes the final output layer entirely
+D) Increases the learning rate gradually
+
+Q21. What does backpropagation compute?
+A) Loss gradients for weights via the chain rule @
+B) The activation value of each input
+C) The number of layers it needs
+D) The final accuracy of the network
+
+Q22. What does boosting do?
+A) Averages unrelated datasets of equal size
+B) Trains models in sequence to fix past errors @
+C) Trains models independently and in parallel
+D) Removes all the misclassified samples
+
+Q23. Which task is an example of classification?
+A) Predicting whether an email is spam @
+B) Predicting tomorrow's temperature value
+C) Predicting the salary of an employee
+D) Predicting the price of a house
+
+Q24. How is accuracy defined?
+A) False positives divided by total predictions
+B) True positives divided by all predicted positives
+C) True positives divided by all actual positives
+D) Correct predictions divided by total predictions @
+
+Q25. Deep, unpruned decision trees are prone to what?
+A) Zero training accuracy
+B) Underfitting
+C) Overfitting @
+D) Vanishing gradients
+
+Q26. Which environment is both fully observable and deterministic?
+A) Backgammon
+B) Poker
+C) Taxi driving
+D) Chess @
+
+Q27. How many samples does stochastic gradient descent use per update?
+A) All features only
+B) The entire training set
+C) One sample @
+D) All validation samples
+
+Q28. What does bagging mainly reduce?
+A) Dataset size
+B) Variance @
+C) Bias
+D) Number of features
+
+Q29. Which two parts make up an expert system?
+A) Knowledge base and inference engine @
+B) Encoder and decoder of signal data
+C) Compiler and linker for source code
+D) Database server and a firewall layer
+
+Q30. A model has precision 0.5 and recall 1.0. What is its F1 score (approximately)?
+A) 0.5
+B) 0.67 @
+C) 0.75
+D) 1.0
+
+Q31. A model has low accuracy on both training and test sets. What is the likely problem?
+A) Perfect generalization
+B) Underfitting (high bias) @
+C) Data leakage
+D) Overfitting (high variance)
+
+Q32. What is data leakage?
+A) Test information influencing model training @
+B) Losing the dataset from the disk drive
+C) Sharing the code in a public repository
+D) Having too few samples in the dataset
+
+Q33. What are stop words?
+A) Words that mark the end of a sentence
+B) Words written in a foreign language
+C) Very common words often removed early @
+D) Rare words that carry high meaning
+
+Q34. Which task is an example of regression?
+A) Detecting if a tumour is malignant
+B) Predicting the price of a house @
+C) Identifying the language of a sentence
+D) Classifying an image as cat or dog
+
+Q35. How is specificity defined?
+A) TP / (TP + FN)
+B) TP / (TP + FP)
+C) TN / (TN + FP) @
+D) FN / (FN + TP)
+
+Q36. Why are GPUs used for training neural networks?
+A) They have much larger display screens
+B) They run many matrix operations in parallel @
+C) They replace the CPU completely in a system
+D) They store all the data permanently
+
+Q37. What does epsilon-greedy do?
+A) Never explores and always exploits
+B) Always takes a purely random action
+C) Acts randomly with probability epsilon @
+D) Always takes the best known action first
+
+Q38. Which of these is a deep learning framework?
+A) PyTorch @
+B) Matplotlib
+C) Seaborn
+D) Pandas
+
+Q39. What is the goal of explainable AI?
+A) Making models run much faster
+B) Making models cheaper to purchase
+C) Making models far larger in size
+D) Making decisions understandable @
+
+Q40. What does PEAS stand for in agent design?
+A) Perception, Evaluation, Analysis, Storage units
+B) Performance, Environment, Actuators, Sensors @
+C) Planning, Execution, Action, Search strategy
+D) Policy, Estimation, Agent, State variables
+
+Q41. What is the output range of the sigmoid function?
+A) Between -1 and 1
+B) Between 0 and infinity
+C) Between -infinity and infinity
+D) Between 0 and 1 @
+
+Q42. Which agent chooses actions by comparing how desirable different outcomes are?
+A) Table-driven agent
+B) Simple reflex agent
+C) Utility-based agent @
+D) Random agent
+
+Q43. How is recall defined?
+A) TP / (TP + FN) @
+B) FP / (FP + TN)
+C) TP / (TP + FP)
+D) TN / (TN + FN)
+
+Q44. Which of these finds patterns in unlabelled data?
+A) Linear regression
+B) Decision tree classification
+C) Logistic regression
+D) Clustering @
+
+Q45. What does TF-IDF measure?
+A) The grammar of each sentence in text
+B) The length of each sentence in text
+C) The speed of the tokenization step
+D) A word's importance within a corpus @
+
+Q46. What is the time complexity of BFS in terms of branching factor b and depth d?
+A) O(d^b)
+B) O(b + d)
+C) O(b^d) @
+D) O(b * d)
+
+Q47. What are the two parts of a GAN?
+A) Generator and discriminator @
+B) Actor and a critic network
+C) Teacher and student models
+D) Encoder and a pooling layer
+
+Q48. What is the output range of tanh?
+A) Between -infinity and 0
+B) Between 0 and 1
+C) Between 0 and infinity
+D) Between -1 and 1 @
+
+Q49. How does simulated annealing escape local optima?
+A) Restarts after every single step
+B) Uses a larger heuristic value
+C) Occasionally accepts worse moves @
+D) Always picks the worst neighbour
+
+Q50. What is weak (narrow) AI?
+A) AI with human-level general intelligence
+B) AI designed for a specific task @
+C) AI that is slower than humans
+D) AI that has no algorithm
+
+Q51. What does named entity recognition do?
+A) Finds names, places and organizations @
+B) Finds the overall sentiment of the text
+C) Corrects the spelling of every word
+D) Translates the text into other languages
+
+Q52. How is the evaluation function of A* defined?
+A) f(n) = h(n) only
+B) f(n) = g(n) - h(n)
+C) f(n) = g(n) * h(n)
+D) f(n) = g(n) + h(n) @
+
+Q53. What is an admissible heuristic?
+A) One that equals the path cost so far
+B) One that always overestimates the true cost
+C) One that never overestimates the true cost @
+D) One that is computed at random each time
+
+Q54. Which distance metric is commonly used in KNN?
+A) Cosine of the label index
+B) Hamming weight of the label
+C) Edit distance of the class names
+D) Euclidean distance @
+
+Q55. What is the elbow method used for?
+A) Pruning very large decision trees
+B) Choosing a suitable number of clusters @
+C) Choosing the best learning rate value
+D) Scaling all numeric input features
+
+Q56. Which cost function is commonly used for linear regression?
+A) Categorical hinge loss
+B) Binary cross-entropy
+C) Mean squared error @
+D) Gini impurity index
+
+Q57. What does modus ponens state?
+A) From P and P implies Q, infer Q @
+B) From P or Q, infer P and Q
+C) From Q and P implies Q, infer P
+D) From not Q and P implies Q, infer P
+
+Q58. When is depth-first search not complete?
+A) In trees that have one goal
+B) In infinite-depth or cyclic spaces @
+C) In graphs with unit step costs
+D) In finite trees with no cycles
+
+Q59. Which of the following is a learned parameter?
+A) Weights of a neural network @
+B) Batch size used for training
+C) Number of clusters k chosen
+D) Number of hidden layers used
+
+Q60. What does one-hot encoding do?
+A) Converts categories into binary columns @
+B) Removes categorical variables from the data
+C) Converts numerical columns into plain text
+D) Scales numeric values between 0 and 1
+
+Q61. In a learning agent, which component suggests exploratory actions?
+A) Performance element
+B) Problem generator @
+C) Critic
+D) Sensor
+
+Q62. How does reinforcement learning train an agent?
+A) Using labelled input-output pairs from a teacher
+B) Using rewards and penalties from the environment @
+C) Using manually written rules from an expert
+D) Using clustering of the unlabelled data points
+
+Q63. What is sentiment analysis?
+A) Determining the opinion expressed in text @
+B) Counting the words in a document
+C) Translating text between languages
+D) Detecting spelling errors in documents
+
+Q64. What is a Bayesian network?
+A) A DAG of probabilistic dependencies @
+B) An undirected graph of colour codes
+C) A neural net with a single layer
+D) A table of sorted probability values
+
+Q65. For cancer screening, which metric is usually most important?
+A) Training time
+B) Number of features
+C) Precision
+D) Recall @
+
+Q66. Which library is mainly used for data manipulation with DataFrames?
+A) Pandas @
+B) Keras
+C) OpenCV
+D) TensorFlow
+
+Q67. Which function does greedy best-first search use to select nodes?
+A) h(n) only @
+B) g(n) - h(n)
+C) g(n) + h(n)
+D) g(n) only
+
+Q68. What does a confusion matrix show?
+A) Counts of TP, FP, TN and FN @
+B) Number of epochs
+C) Values of the learning rate
+D) Names of the features
+
+Q69. What are the main elements of reinforcement learning?
+A) Input, hidden, output and bias layers
+B) Kernel, margin, bias and support vectors
+C) Training, validation and testing sets
+D) Agent, environment, action and reward @
+
+Q70. What does speech recognition do?
+A) Generates music from numbers
+B) Converts written text into images
+C) Converts spoken language into text @
+D) Translates images into sentences
+
+Q71. Which operations are used in genetic algorithms?
+A) Selection, crossover and mutation @
+B) Parsing, lexing and linking
+C) Sorting, hashing and indexing
+D) Encryption, decryption and signing
+
+Q72. What is early stopping?
+A) Stopping when validation error starts rising @
+B) Stopping when the data is normalized
+C) Stopping after exactly one single epoch
+D) Stopping when the training loss is zero
+
+Q73. What is a perceptron?
+A) A single-layer binary linear classifier @
+B) A kind of decision tree ensemble
+C) A clustering algorithm for unlabelled data
+D) A deep convolutional network for images
+
+Q74. A* search is guaranteed to be optimal under which condition?
+A) The graph is a complete binary tree
+B) The heuristic is always zero only
+C) The branching factor is one
+D) The heuristic is admissible @
+
+Q75. Which regularization can drive some weights exactly to zero?
+A) L2 (Ridge)
+B) Dropout only
+C) Batch size
+D) L1 (Lasso) @
+
+Q76. What problem does LSTM address in RNNs?
+A) Overfitting on large image datasets
+B) Vanishing gradients in long sequences @
+C) A lack of enough labelled data
+D) Slow hardware during training
+
+Q77. What is the AUC of a random classifier?
+A) 0
+B) 0.25
+C) 0.5 @
+D) 1
+
+Q78. Which language is commonly associated with logic programming?
+A) C
+B) Assembly
+C) Prolog @
+D) Fortran
+
+Q79. With TP = 50, TN = 30, FP = 10 and FN = 10, what is the accuracy?
+A) 0.6
+B) 0.5
+C) 0.9
+D) 0.8 @
+
+Q80. What is hallucination in LLMs?
+A) Producing fluent but false information @
+B) Running out of memory during a request
+C) Failing to start on a given server
+D) Translating wrongly into another language
+
+Q81. What is prompt engineering?
+A) Cleaning the dataset before training
+B) Compressing a model for deployment
+C) Training a brand new model from scratch
+D) Crafting inputs to guide a model's output @
+
+Q82. What is special about the Adam optimizer?
+A) It adapts learning rates with momentum @
+B) It works only for decision tree models
+C) It does not use any gradient at all
+D) It uses one fixed learning rate only
+
+Q83. What is multicollinearity?
+A) High correlation between the label and predictions
+B) Having many classes
+C) Missing values in the target
+D) High correlation among predictor variables @
+
+Q84. Which node does uniform-cost search expand next?
+A) The node with the lowest path cost g(n) @
+B) The node added most recently
+C) The node with the greatest depth
+D) The node with the lowest heuristic h(n)
+
+Q85. What do word embeddings such as Word2Vec represent?
+A) Words as dense semantic vectors @
+B) Words as small coloured images
+C) Words as sparse binary flags only
+D) Words as numbers in alphabetical order
+
+Q86. Which activations commonly cause vanishing gradients in deep networks?
+A) Identity only
+B) ReLU and Leaky ReLU
+C) Softmax only
+D) Sigmoid and tanh @
+
+Q87. What does an autoencoder learn?
+A) A compressed form of the input @
+B) A set of association rules for items
+C) A shortest path through a graph
+D) A set of predicted class labels
+
+Q88. Who coined the term "Artificial Intelligence"?
+A) Marvin Minsky
+B) Alan Turing
+C) John McCarthy @
+D) Geoffrey Hinton
+
+Q89. What is overfitting?
+A) Performing equally well on training and test data
+B) Performing poorly on training and unseen data alike
+C) Having too few features in the training data
+D) Fitting training data well but failing on new data @
+
+Q90. What is the curse of dimensionality?
+A) Memory usage always falls sharply
+B) Data becomes sparse as dimensions grow @
+C) Training always becomes much faster
+D) Models always become more accurate
+
+Q91. Which network type is designed for sequential data?
+A) Support vector machine
+B) Recurrent neural network @
+C) Feedforward network with one layer
+D) Decision stump
+
+Q92. Which paper introduced the Transformer architecture?
+A) ImageNet Classification
+B) Attention Is All You Need @
+C) Playing Atari with Deep RL
+D) Generative Adversarial Nets
+
+Q93. What did Searle's Chinese Room argument challenge?
+A) The use of heuristics in search algorithms for games
+B) The claim that symbol manipulation means understanding @
+C) The processing speed of digital computers today
+D) The idea that computers need steady electricity to run
+
+Q94. Which loss is commonly used for binary classification?
+A) Mean absolute error
+B) Hinge-squared error only
+C) Binary cross-entropy @
+D) Gini impurity
+
+Q95. In rule A implies B, what does confidence measure?
+A) The number of items in set A
+B) The probability that A occurs
+C) The probability of B given A @
+D) The total number of transactions
+
+Q96. What kind of problem does logistic regression solve?
+A) Clustering
+B) Association mining
+C) Dimensionality reduction
+D) Classification @
+
+Q97. What does batch normalization do?
+A) Normalizes layer inputs to stabilize training @
+B) Splits the dataset into small batches
+C) Reduces the size of every input image
+D) Encodes the categorical values of data
+
+Q98. What does standardization (z-score) produce?
+A) Values between -1 and 0 only
+B) Values squeezed between 0 and 1
+C) Mean 0 and standard deviation 1 @
+D) Integer values only after scaling
+
+Q99. Which dataset is famous for large-scale image classification?
+A) ImageNet @
+B) WordNet-Video
+C) TimeBank
+D) MNIST-SQL
+
+Q100. Which three types of layers does a basic neural network have?
+A) Input, hidden and output @
+B) Train, test and validation
+C) Encoder, decoder and pooling
+D) Kernel, margin and bias
+
+Q101. Which of the following is a hyperparameter?
+A) Training loss
+B) Weights learned by training
+C) Predictions of a model
+D) Learning rate @
+
+Q102. Compared with MAE, how does MSE treat large errors?
+A) It ignores them
+B) It penalizes them more @
+C) It treats them the same
+D) It penalizes them less
+
+Q103. How is precision defined?
+A) TP / (TP + FN)
+B) TN / (TN + FP)
+C) TP / (TP + TN)
+D) TP / (TP + FP) @
+
+Q104. What does Naive Bayes assume?
+A) All classes are always equally likely
+B) Features are always perfectly correlated
+C) The data is always normally distributed
+D) Features are independent given the class @
+
+Q105. What does batch size mean?
+A) The number of layers used
+B) The number of input features
+C) The number of epochs trained
+D) Samples used per weight update @
+
+Q106. Which measures are commonly used to choose splits in a decision tree?
+A) Learning rate and momentum
+B) Precision and recall only
+C) Mean squared error and R-squared only
+D) Information gain and Gini impurity @
+
+Q107. What does a rational agent try to do?
+A) Avoid all interaction with the environment
+B) Copy human behaviour exactly
+C) Maximize its expected performance measure @
+D) Minimize its running time only
+
+Q108. What is the entropy of a pure node containing only one class?
+A) 0 @
+B) 1
+C) 0.5
+D) Infinity
+
+Q109. What does the bag-of-words model ignore?
+A) Document length only
+B) Word order @
+C) Word counts
+D) Vocabulary
+
+Q110. Which task is an example of clustering?
+A) Estimating the sales figure for next month
+B) Grouping customers by behaviour without labels @
+C) Translating English sentences into Urdu text
+D) Predicting whether a loan will default or not
+
+Q111. What is the space complexity of DFS with branching factor b and maximum depth m?
+A) O(b^m)
+B) O(b + m^2)
+C) O(b m) @
+D) O(m^b)
+
+Q112. How can bias arise in AI systems?
+A) From biased data or design choices @
+B) Only from faulty computer hardware
+C) Never, because machines are neutral
+D) Only from slow network connections
+
+Q113. What mechanism is central to the Transformer architecture?
+A) Convolution filters
+B) Self-attention layers @
+C) Recurrent connections
+D) Max pooling layers
+
+Q114. What does Occam's razor suggest in model selection?
+A) Always prefer the largest possible dataset
+B) Avoid using any validation data at all
+C) Prefer the simpler of similar models @
+D) Always prefer the most complex model
+
+Q115. What does the No Free Lunch theorem imply?
+A) Machine learning is always free of cost
+B) Deep learning is always the best choice
+C) Simple models never work in practice
+D) No one algorithm is best everywhere @
+
+Q116. Which task identifies and locates objects in images?
+A) Object detection @
+B) Clustering
+C) Regression
+D) Sentiment analysis
+
+Q117. A model has 99% training accuracy but only 70% test accuracy. What is the likely problem?
+A) Overfitting @
+B) Perfect generalization
+C) Data normalization
+D) Underfitting
+
+Q118. What must be specified in advance in k-means?
+A) The class labels used
+B) The number of clusters @
+C) The kernel type used
+D) The maximum tree depth
+
+Q119. For which kind of graph does BFS find the shortest path in terms of the number of edges?
+A) Only trees with one branch
+B) Any graph with unit step costs @
+C) Only directed acyclic graphs
+D) Only graphs with negative weights
+
+Q120. Which type of learning uses labelled training data?
+A) Supervised learning @
+B) Reinforcement learning only
+C) Self-organized memory
+D) Unsupervised learning
+
+Q121. A model with high bias is most likely to do what?
+A) Overfit
+B) Underfit @
+C) Fit noise
+D) Memorize the data
+
+Q122. Which problem is an example of a constraint satisfaction problem?
+A) Audio compression
+B) Image blurring
+C) Map colouring @
+D) Text translation
+
+Q123. What is tokenization in NLP?
+A) Encrypting the text for secure storage
+B) Splitting text into small units (tokens) @
+C) Translating the text into another language
+D) Counting the pages in a long document
+
+Q124. What does a Markov Decision Process consist of?
+A) States, actions, transitions and rewards @
+B) Tokens, vocabularies and embeddings
+C) Nodes, edges, weights and cycles only
+D) Inputs, kernels, margins and biases
+
+Q125. What does the discount factor gamma in RL control?
+A) The learning rate of the optimizer
+B) How much future rewards are valued @
+C) The size of the neural network
+D) The number of episodes
+
+Q126. What does a Support Vector Machine try to find?
+A) The shortest path between two points
+B) The line having the lowest possible slope
+C) The hyperplane that maximizes the margin @
+D) The centroid of the nearest cluster
+
+Q127. What does forward checking do in CSP solving?
+A) Adds new constraints at random times
+B) Restarts the search after each assignment
+C) Sorts the variables in alphabetical order
+D) Prunes neighbours' inconsistent values @
+
+Q128. Which problem arises if k is very small in KNN?
+A) The model always becomes linear
+B) The model becomes sensitive to noise @
+C) The model needs no training data
+D) The model underfits very heavily
+
+Q129. Which of the following is an unsupervised learning algorithm?
+A) K-means clustering @
+B) Linear regression
+C) Naive Bayes
+D) Logistic regression
+
+Q130. How is a large language model trained at its core?
+A) By sorting sentences alphabetically first
+B) By compressing files into smaller sizes
+C) By labelling images with class names
+D) By predicting the next token on huge text @
+
+Q131. What is the best-case time complexity of alpha-beta pruning with branching factor b and depth m?
+A) O(m^(b/2))
+B) O(b^(2m))
+C) O(b^(m/2)) @
+D) O(b^(m/2) * m)
+
+Q132. How does gradient descent update parameters?
+A) By choosing brand new random values every time
+B) By moving opposite to the gradient of the cost @
+C) By moving along the gradient of the cost function
+D) By averaging all the feature values per row
+
+Q133. In a classifier, TP = 40 and FN = 60. What is the recall?
+A) 0.8
+B) 0.4 @
+C) 0.25
+D) 0.6
+
+Q134. What can happen if the learning rate is too large?
+A) The algorithm may overshoot and diverge @
+B) The cost will always be zero
+C) The algorithm will always converge fast
+D) The algorithm will stop immediately
+
+Q135. A dataset has 10000 features but only 100 samples. What is the main risk?
+A) Underfitting only
+B) Overfitting @
+C) Faster training
+D) Perfect accuracy
+
+Q136. What is special about DBSCAN?
+A) It requires the number of clusters k
+B) It always makes spherical clusters
+C) It is density-based and finds noise @
+D) It works only on labelled datasets
+
+Q137. Naive Bayes classification is based on which theorem?
+A) Central limit theorem only
+B) Bayes' theorem @
+C) Pythagoras' theorem
+D) Master theorem
+
+Q138. What is the entropy of a binary node with a 50/50 class split?
+A) 2
+B) 1 @
+C) 0
+D) 0.5
+
+Q139. What does alpha-beta pruning do?
+A) Skips branches that cannot change the result @
+B) Adds extra new branches to the search tree
+C) Alters the final minimax value chosen
+D) Randomizes the order in which moves are tried
+
+Q140. What is a typical problem of hill climbing?
+A) Requiring a goal test only
+B) Getting stuck in local maxima @
+C) Needing infinite memory
+D) Always finding the global optimum
+
+Q141. What is the purpose of k-fold cross-validation?
+A) Estimating how well a model generalizes @
+B) Increasing the training set size permanently
+C) Normalizing labels
+D) Removing outliers
+
+Q142. For which task is the Apriori algorithm used?
+A) Image classification tasks
+B) Mining frequent itemsets @
+C) Time series forecasting
+D) Speech recognition tasks
+
+Q143. What is the purpose of the validation set?
+A) Tuning hyperparameters and choosing models @
+B) Final reporting of the model's accuracy only
+C) Storing the labels of every sample
+D) Training the final weights of the model
+
+Q144. What does a convolution layer do?
+A) Applies filters to extract features @
+B) Deletes pixels with low values
+C) Sorts the input pixels by value
+D) Converts the labels into numbers
+
+Q145. What is transfer learning?
+A) Reusing a trained model on a new task @
+B) Moving large datasets between servers
+C) Copying code from one source file to another
+D) Training from scratch with random weights
+
+Q146. What is underfitting?
+A) Performing well on the training data but not test
+B) Performing poorly on both training and test data @
+C) Having far too many parameters to fit
+D) Performing well on test data but not on training
+
+Q147. What does the silhouette score measure?
+A) Accuracy of regression
+B) Speed of training
+C) Size of the dataset
+D) Quality of clusters @
+
+Q148. Which heuristic is admissible for the 8-puzzle?
+A) Total moves made so far multiplied by 2
+B) Sum of Manhattan distances of tiles @
+C) Square of the number of empty cells
+D) Number of tiles times 10
+
+Q149. What are support vectors?
+A) Points farthest from the decision boundary
+B) Randomly chosen points from each class
+C) Points closest to the decision boundary @
+D) Points that have missing feature values
+
+Q150. What is the purpose of regularization?
+A) Increase the training time of the model only
+B) Remove the test set from the pipeline
+C) Increase the number of features used in training
+D) Reduce overfitting by penalizing large weights @
+
+Q151. In association rule mining, what does support of an itemset measure?
+A) The number of items in the itemset
+B) The number of rules that were found
+C) Fraction of transactions with the itemset @
+D) The probability of B given A occurring
+
+Q152. Which neural network type is best suited for image data?
+A) Hopfield network
+B) Recurrent neural network
+C) Perceptron without hidden layers
+D) Convolutional neural network @
+
+Q153. What does min-max normalization do?
+A) Converts values into categories
+B) Scales values into the range 0 to 1 @
+C) Gives mean 0 and variance exactly 1
+D) Removes all the outliers in the data
+
+Q154. What does the Markov property state?
+A) The future depends on the whole past history
+B) The future is completely random in every case
+C) The future depends only on the present state @
+D) The past depends on what the future holds
+
+Q155. What is the F1 score?
+A) The harmonic mean of precision and recall @
+B) The product of precision and accuracy
+C) The arithmetic mean of accuracy and recall
+D) The difference of precision and recall
+
+Q156. Which Python library is widely used for classical machine learning?
+A) scikit-learn @
+B) Selenium WebDriver
+C) BeautifulSoup
+D) Pygame engine
+
+Q157. What does AdaBoost do to misclassified samples?
+A) Ignores them
+B) Increases their weights @
+C) Deletes them
+D) Decreases their weights
+
+Q158. What is a random forest?
+A) A neural network with random weights only
+B) A single very deep unpruned decision tree
+C) A clustering method for unlabelled data
+D) An ensemble of many bagged decision trees @
+
+Q159. What is the purpose of momentum in optimization?
+A) Increasing the size of the dataset
+B) Removing the bias term from each neuron
+C) Reducing the number of hidden layers
+D) Speeding up descent in steady directions @
+
+Q160. What is a common way to handle missing values?
+A) Using a deeper network
+B) Imputation @
+C) Increasing the learning rate
+D) Doubling the dataset
+
+Q161. What is BERT?
+A) A reinforcement learning algorithm for games
+B) A clustering algorithm for text corpora
+C) A bidirectional Transformer language model @
+D) A type of boosted decision tree model
+
+Q162. What is the ReLU function?
+A) x squared
+B) max(0, x) @
+C) min(0, x)
+D) 1 / (1 + e^-x)
+
+Q163. What is the exploration-exploitation trade-off?
+A) Balancing bias against the number of features
+B) Balancing the memory and the disk space used
+C) Trying new actions or using known good ones @
+D) Balancing the time spent training and testing
+
+Q164. A dataset has 99% negative samples. A model that predicts all negative has what accuracy?
+A) 1%
+B) 0%
+C) 99% @
+D) 50%
+
+Q165. What does the Turing Test evaluate?
+A) Whether it can beat a human at chess
+B) Whether it can store very large datasets
+C) Whether it can solve any equation correctly
+D) Whether its behaviour is human-like @
+
+Q166. What is a policy in reinforcement learning?
+A) A table of labelled training examples
+B) A mapping from states to actions @
+C) A cost function used in regression
+D) A list of rewards for each episode
+
+Q167. How many parameters (including biases) does a dense layer with 10 inputs and 5 neurons have?
+A) 60
+B) 15
+C) 55 @
+D) 50
+
+Q168. What does iterative deepening search combine?
+A) Greedy search with backtracking
+B) BFS completeness with DFS memory use @
+C) Hill climbing with annealing steps
+D) A* heuristics with minimax search
+
+Q169. What does the k-means algorithm do?
+A) Reduces dimensions using eigenvectors
+B) Builds a tree of decisions using labels
+C) Finds association rules between items
+D) Groups data into k clusters around centroids @
+
+Q170. What happens if the learning rate is too small?
+A) The cost increases at every step
+B) The model ignores the data fully
+C) The model will always overfit
+D) Training converges very slowly @
+
+Q171. What does stemming do?
+A) Counts word lengths
+B) Translates words to another language
+C) Adds suffixes to words
+D) Reduces words to their root form @
+
+Q172. What is the purpose of a pooling layer?
+A) Increasing the image resolution
+B) Encoding the text into tokens
+C) Adding new classes to the output
+D) Shrinking the size of feature maps @
+
+Q173. How many samples does batch gradient descent use per update?
+A) The entire training set @
+B) Exactly ten random samples
+C) Half of the training set
+D) Only one random sample
+
+Q174. What is the purpose of a heuristic function in search?
+A) Computing the exact cost of the whole path
+B) Storing the visited nodes in memory
+C) Generating random initial start states
+D) Estimating cost from a state to the goal @
+
+Q175. Which inference rule is commonly used in refutation proofs?
+A) Induction
+B) Resolution @
+C) Normalization
+D) Abstraction
+
+Q176. What does R-squared represent?
+A) The learning rate used during the training
+B) The number of parameters learned by the model
+C) The classification threshold of the model used
+D) The proportion of variance explained by the model @
+
+Q177. What is Natural Language Processing (NLP)?
+A) Converting scanned images into plain text
+B) Designing the layout of computer chips
+C) Speeding up the protocols of a network
+D) Letting computers handle human language @
+
+Q178. Which reasoning approach starts from a goal and works backwards?
+A) Breadth-first reasoning
+B) Forward chaining
+C) Backward chaining @
+D) Random sampling
+
+Q179. Which problem cannot be solved by a single-layer perceptron?
+A) NOT
+B) XOR @
+C) AND
+D) OR
+
+Q180. What does first-order logic add to propositional logic?
+A) Only loops and functions in code
+B) Quantifiers and predicates @
+C) Only more truth values than two
+D) Only probability values for facts
+
+Q181. In a classifier, TP = 40 and FP = 10. What is the precision?
+A) 0.8 @
+B) 0.4
+C) 0.5
+D) 0.2
+
+Q182. What is a tautology?
+A) A formula that has no connectives
+B) A formula that is false under every interpretation
+C) A formula that is true under every interpretation @
+D) A formula that depends on one variable only
+
+Q183. What do the principal components correspond to?
+A) Eigenvectors of the covariance matrix @
+B) Randomly chosen directions in space
+C) Class labels of all the samples
+D) Rows of the original data matrix
+
+Q184. What kind of algorithm is Q-learning?
+A) Model-free reinforcement learning @
+B) Dimensionality reduction method
+C) Supervised classification learning
+D) Unsupervised clustering learning
+
+Q185. What does max pooling do?
+A) Takes the maximum value in each window @
+B) Sums all the values of the image
+C) Takes the minimum value of each window
+D) Takes the average value of each window
+
+Q186. What does fuzzy logic allow?
+A) Only integer values in each rule
+B) Only true or false values, nothing else
+C) Degrees of truth between 0 and 1 @
+D) Only random outputs from every rule
+
+Q187. What is Bayes' theorem?
+A) P(A given B) = P(A) P(B given A) + P(B)
+B) P(A given B) = P(A) P(B) / P(B given A)
+C) P(A given B) = P(A) + P(B) - P(A and B)
+D) P(A given B) = P(B given A) P(A) / P(B) @
+
+Q188. What does PCA do?
+A) Projects data along maximum-variance axes @
+B) Increases the number of dimensions a lot
+C) Classifies data using the class labels
+D) Removes the target variable from data
+
+Q189. On what does a simple reflex agent base its action?
+A) The complete history of percepts
+B) A learned utility function
+C) The current percept only @
+D) A model of the future states
+
+Q190. What is anomaly detection?
+A) Grouping similar observations into clusters
+B) Reducing the dimensionality of the data
+C) Predicting a continuous numeric value
+D) Finding rare points that differ from the norm @
+
+Q191. What is the purpose of an activation function?
+A) To speed up the CPU clock
+B) To reduce the size of the dataset
+C) To introduce non-linearity @
+D) To store the data of each layer
+
+Q192. According to Mitchell, a program learns when what happens?
+A) Its source code becomes smaller over time as it runs
+B) It simply runs faster on exactly the same hardware
+C) It stores far more files than it did before
+D) Its performance on a task improves with experience @
+
+Q193. Which regularization penalizes the sum of squared weights?
+A) Early stopping
+B) L1 (Lasso)
+C) L2 (Ridge) @
+D) Max pooling
+
+Q194. What does the ROC curve plot?
+A) Training loss against the number of epochs
+B) True positive rate against false positive rate @
+C) Precision against overall accuracy of model
+D) Model bias against model variance values
+
+Q195. What is the Gini impurity of a pure node?
+A) 1
+B) 0.5
+C) 2
+D) 0 @
+
+Q196. What is the purpose of pruning a decision tree?
+A) Adding more features to the dataset
+B) Reducing overfitting by removing branches @
+C) Increasing the depth of the whole tree
+D) Normalizing all the labels of the data
+
+Q197. What is deep learning?
+A) Learning that uses only relational databases
+B) Learning with neural networks of many layers @
+C) Machine learning that uses a single rule
+D) Learning only from data on the deep web
+
+Q198. What does a model-based reflex agent maintain?
+A) Only a fixed list of goals to reach
+B) An internal state of the world @
+C) A set of purely random actions
+D) A neural network of weights
+
+Q199. What is a Horn clause?
+A) A clause with exactly two literals in it
+B) A clause containing only negative literals
+C) A clause with no variables in it at all
+D) A clause with at most one positive literal @
+
+Q200. How does KNN classify a new point?
+A) By fitting a straight line to all data
+B) By majority vote of its nearest neighbours @
+C) By computing the cluster centroids first
+D) By building a deep decision tree first

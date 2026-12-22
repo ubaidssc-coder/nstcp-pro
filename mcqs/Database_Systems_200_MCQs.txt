@@ -1,0 +1,1199 @@
+Q1. What is a clustered index?
+A) An index that has no key values at all
+B) An index that is built only on views
+C) An index that decides the physical order of rows @
+D) An index that is stored on a different server
+
+Q2. What does the EXISTS operator test?
+A) Whether a subquery returns any rows @
+B) Whether a table has a primary key
+C) Whether a column has an index
+D) Whether a database is online
+
+Q3. Which command is often used to see a query's execution plan?
+A) SHOW LOG
+B) DESCRIBE LOG
+C) CHECK PLAN
+D) EXPLAIN @
+
+Q4. What does the BETWEEN operator do?
+A) Tests whether a value is in a range @
+B) Tests whether a value is exactly equal
+C) Tests whether a value is outside a range
+D) Tests whether a value is missing or null
+
+Q5. What is a phantom read?
+A) A transaction reads a value from the log only
+B) A transaction reads a value that was never written
+C) A transaction reads from a table that is deleted
+D) New rows appear on a repeated query @
+
+Q6. Which data structure is most commonly used for database indexes?
+A) Stack
+B) Binary heap
+C) Linked list
+D) B+ tree @
+
+Q7. What is a deadlock?
+A) Transactions waiting forever for each other's locks @
+B) A transaction that takes a very long time to run
+C) A disk that has failed inside of a server
+D) A table that has no rows stored inside of it
+
+Q8. Which shape represents a relationship in an ER diagram?
+A) Diamond @
+B) Circle
+C) Ellipse
+D) Rectangle
+
+Q9. How can conflict serializability be tested?
+A) Checking that all of the locks are shared locks
+B) Checking that every table has got a primary key
+C) Checking that the log of the system is empty
+D) Checking that the precedence graph has no cycle @
+
+Q10. What is the difference between WHERE and HAVING?
+A) They are always interchangeable
+B) HAVING is used only in INSERT
+C) WHERE filters groups after aggregation
+D) HAVING filters groups after aggregation @
+
+Q11. What does a UNIQUE constraint ensure?
+A) Every value in the column is NULL
+B) The column is used as a foreign key
+C) No duplicate values in the column @
+D) Every value in the column is a number
+
+Q12. What does a NOT NULL constraint ensure?
+A) The column cannot be updated by any user
+B) The column cannot contain NULL values @
+C) The column must contain only the zeros
+D) The column must be unique for all rows
+
+Q13. What is the purpose of an index?
+A) Encrypting a column
+B) Speeding up data retrieval @
+C) Increasing the size of a table
+D) Deleting duplicate rows
+
+Q14. What does the set difference (R - S) return?
+A) Tuples in R that are not in S @
+B) Tuples in S that are not in R
+C) Tuples common to both R and S
+D) All tuples of R and S together
+
+Q15. What is generalization in ER modelling?
+A) Splitting an entity into lower-level entities
+B) Renaming the entities of a model
+C) Deleting the attributes of an entity
+D) Combining entities into a higher-level entity @
+
+Q16. What do JDBC and ODBC provide?
+A) Standard rules for normalizing the tables
+B) Standard tools for drawing the ER diagrams
+C) Standard formats for the backup of databases
+D) Standard interfaces to access databases @
+
+Q17. What is data mining?
+A) Sorting the data that is stored in a table
+B) Copying the data between two servers
+C) Deleting the old data from a database
+D) Discovering patterns in large data sets @
+
+Q18. What is a weak entity?
+A) An entity that has many attributes
+B) An entity that has no primary key of its own @
+C) An entity that is not stored in a database
+D) An entity that has only one instance
+
+Q19. What does durability mean in ACID?
+A) Changes are visible only to the writer of them
+B) Changes stay only inside of the memory
+C) Committed changes survive system failures @
+D) Changes are deleted right after the commit
+
+Q20. Which of these is a task of a database administrator?
+A) Writing the compiler of a language
+B) Writing the page layout of the websites
+C) Managing security, backup and performance @
+D) Designing the hardware of the network
+
+Q21. Which are the main types of NoSQL databases?
+A) Key-value, document, column-family and graph @
+B) Primary, foreign, candidate and alternate
+C) Hierarchical, network, tree and ring
+D) Relational, object, table and view
+
+Q22. How is a many-to-many relationship usually implemented in tables?
+A) By merging both the tables into one table
+B) By adding a view that is on one table
+C) By a separate table with both foreign keys @
+D) By deleting one of the two entity tables
+
+Q23. Which aggregate functions does SQL provide?
+A) CREATE, ALTER, DROP and TRUNCATE
+B) GRANT, REVOKE, COMMIT and ROLLBACK
+C) COUNT, SUM, AVG, MAX and MIN @
+D) JOIN, UNION, GROUP and ORDER
+
+Q24. Who proposed the relational model?
+A) Dennis Ritchie
+B) E. F. Codd @
+C) Peter Chen
+D) Charles Bachman
+
+Q25. What is a data warehouse?
+A) A large store of integrated data to analyse @
+B) A small file that is used for a daily backup
+C) A server that hosts only the websites of a firm
+D) A tool that is used for editing the images
+
+Q26. What is the cardinality of a relation?
+A) The number of tuples @
+B) The number of tables
+C) The number of attributes
+D) The number of domains
+
+Q27. What is the degree of a relation?
+A) The number of attributes @
+B) The number of tuples
+C) The number of tables
+D) The number of keys
+
+Q28. Which clause sorts the rows of a query result?
+A) SORT BY
+B) GROUP BY
+C) ARRANGE BY
+D) ORDER BY @
+
+Q29. What is the best protection against SQL injection?
+A) More indexes
+B) Longer table names
+C) Parameterized queries @
+D) Smaller databases
+
+Q30. What does BCNF require?
+A) Every determinant is a candidate key @
+B) Every table has no foreign key
+C) Every table has a single attribute
+D) Every attribute is a prime attribute
+
+Q31. How is a derived attribute drawn in an ER diagram?
+A) As a double rectangle
+B) As a double ellipse
+C) As a dashed ellipse @
+D) As a thick diamond
+
+Q32. Which is a correct sequence of transaction states?
+A) Committed, active, failed
+B) Active, partially committed, committed @
+C) Partially committed, active, committed
+D) Failed, committed, active
+
+Q33. For R(A, B, C) with A as the key, how many superkeys contain A?
+A) 8
+B) 1
+C) 2
+D) 4 @
+
+Q34. What do the letters of CAP stand for?
+A) Consistency, Atomicity, Performance, Tolerance
+B) Consistency, Availability, Partition tolerance @
+C) Cache, Availability, Persistence and Tolerance
+D) Control, Access, Performance and Tolerance
+
+Q35. What is a main advantage of a DBMS over a file system?
+A) Reduced data redundancy @
+B) Higher printing speed
+C) Lower hardware cost always
+D) Simpler hardware design
+
+Q36. How is a weak entity drawn in an ER diagram?
+A) As a double rectangle @
+B) As a dashed ellipse
+C) As a double diamond
+D) As a double ellipse
+
+Q37. What is the output order of: SELECT name FROM t ORDER BY name DESC?
+A) Z to A @
+B) By insertion time
+C) Random order
+D) A to Z
+
+Q38. What does the Cartesian product of two relations produce?
+A) Only the tuples that are in the first relation
+B) Only the matching tuples on a key value
+C) All combinations of tuples from both @
+D) Only the tuples that are common to both
+
+Q39. Which of the following is a relational database management system?
+A) Neo4j
+B) MongoDB
+C) Redis
+D) PostgreSQL @
+
+Q40. Which clause limits the number of rows returned in MySQL?
+A) FETCH only
+B) ROWNUM
+C) LIMIT @
+D) TOP
+
+Q41. In the relational model, what is a tuple?
+A) A name of a table
+B) A key of a table
+C) A row of a table @
+D) A column of a table
+
+Q42. What is a prime attribute?
+A) An attribute that is derived from other ones
+B) An attribute that is a foreign key only
+C) An attribute inside some candidate key @
+D) An attribute that holds only the numbers
+
+Q43. Which normal form deals with multivalued dependencies?
+A) Third Normal Form (3NF)
+B) First Normal Form (1NF)
+C) Second Normal Form (2NF)
+D) Fourth Normal Form (4NF) @
+
+Q44. What does the query optimizer do?
+A) Chooses an efficient plan for a query @
+B) Writes the SQL query on behalf of the user
+C) Backs up the tables that a query has used
+D) Deletes the slow queries from the query log
+
+Q45. What is a transitive dependency?
+A) A -> B and A -> C with no link between them
+B) A -> B and B -> C, so A -> C via B @
+C) A is a key and B is a foreign key of a table
+D) A and B depend on each other and nothing else
+
+Q46. Which pattern matches names that start with the letter A?
+A) LIKE '_A'
+B) LIKE 'A%' @
+C) LIKE '%A'
+D) LIKE '%A%'
+
+Q47. What is sharding?
+A) Splitting data across servers horizontally @
+B) Copying the data onto many servers entirely
+C) Encrypting the data stored on many servers
+D) Deleting the old data from the many servers
+
+Q48. What is an exclusive lock used for?
+A) Reading data, while allowing other readers
+B) Writing data, blocking readers and writers @
+C) Creating a view that is for all of the users
+D) Reading data, while allowing other writers
+
+Q49. What does ACID stand for?
+A) Accuracy, Control, Integrity, Design
+B) Atomicity, Consistency, Isolation, Durability @
+C) Atomicity, Concurrency, Integrity, Data
+D) Access, Commit, Insert, Delete
+
+Q50. Which language is used to insert, update and delete data?
+A) DCL
+B) DDL
+C) TCL
+D) DML @
+
+Q51. Which statement about foreign keys is correct?
+A) A foreign key must always be NULL
+B) A foreign key cannot reference a table
+C) A foreign key can have duplicate values @
+D) A foreign key must always be unique
+
+Q52. What is a shadow paging technique used for?
+A) Encrypting all of the pages of a database
+B) Compressing all of the pages of the log
+C) Recovery without a log using page copies @
+D) Indexing all of the pages of a given table
+
+Q53. Which of these is a graph database?
+A) Neo4j @
+B) MySQL
+C) SQLite
+D) Redis
+
+Q54. What is a shared lock used for?
+A) Writing data, blocking all other transactions
+B) Creating an index on a table
+C) Reading data, allowing other readers @
+D) Deleting a table from the database
+
+Q55. Which are the Armstrong's axioms?
+A) Insert, update and delete operations
+B) Selection, projection and join operations
+C) Reflexivity, augmentation and transitivity @
+D) Atomicity, consistency and isolation rules
+
+Q56. What is timestamp ordering?
+A) A security method that uses the user names
+B) A recovery method that uses the disk speed
+C) A storage method that uses the row sizes
+D) A concurrency method using transaction age @
+
+Q57. What does consistency mean in ACID?
+A) A transaction always returns the same output
+B) A valid state is followed by another valid state @
+C) A transaction copies the data to all servers
+D) A transaction has no effect on the database
+
+Q58. What does a CROSS JOIN produce?
+A) Only the rows that match on a key value
+B) Only the rows that have no matching row
+C) Only the rows that are in the first table
+D) The Cartesian product of the two tables @
+
+Q59. What is an alternate key?
+A) A key that is used only for the sorting of data
+B) A candidate key not chosen as primary @
+C) A key that replaces the foreign key of a table
+D) A key that has been copied to another database
+
+Q60. What is the difference between a schema and an instance?
+A) Both mean the same thing in a database
+B) Schema is the structure, instance is the data at a moment @
+C) Schema is a backup, instance is a query
+D) Schema is the data at a moment, instance is the structure
+
+Q61. What does a database log contain?
+A) A record of changes made by transactions @
+B) A copy of all the user passwords stored
+C) A list of all the tables of a database
+D) A set of all the indexes of a given table
+
+Q62. What is a hash index best suited for?
+A) Joining three tables
+B) Range searches
+C) Equality searches @
+D) Sorting of all rows
+
+Q63. What does a fact table contain?
+A) Only the logs of the queries run on a system
+B) Measures and keys to dimension tables @
+C) Only the passwords of the users of a system
+D) Only the names of the users of a system
+
+Q64. What does write-ahead logging require?
+A) Log records are written before data changes @
+B) The log is deleted after every single write
+C) The log is stored only inside of memory
+D) Data changes are written before the log
+
+Q65. Which two properties does a primary key constraint combine?
+A) CHECK and DEFAULT
+B) UNIQUE and NOT NULL @
+C) UNIQUE and CHECK
+D) NOT NULL and DEFAULT
+
+Q66. What does ON DELETE CASCADE do?
+A) Sets the value of the parent row to zero
+B) Deletes dependent rows with the parent row @
+C) Blocks the deletion of every one parent row
+D) Copies the parent row into a backup table
+
+Q67. What is physical data independence?
+A) Changing the user views without altering the data
+B) Changing the logical schema without altering storage
+C) Changing the network without altering the storage
+D) Changing storage without altering the logical schema @
+
+Q68. What is a SAVEPOINT?
+A) A point in a transaction you can roll back to @
+B) A backup file that is stored on a tape drive
+C) A point at which the whole database is deleted
+D) A key that is saved inside of a view
+
+Q69. Which are the levels of the three-schema architecture?
+A) Physical, network and session
+B) Internal, conceptual and external @
+C) Primary, secondary and tertiary
+D) Input, process and output
+
+Q70. What does a lossless-join decomposition guarantee?
+A) The original relation is deleted after a split
+B) The decomposed tables would have no keys
+C) The original relation can be rebuilt by a join @
+D) The decomposed tables would hold no data
+
+Q71. Which command removes rows that match a condition?
+A) DROP FROM ... WHERE
+B) REMOVE ... WHERE
+C) CLEAR ... WHERE
+D) DELETE FROM ... WHERE @
+
+Q72. What does the GROUP BY clause do?
+A) Sorts the rows in a descending order
+B) Joins two tables on a common key
+C) Deletes the duplicate rows in a table
+D) Groups rows that have the same values @
+
+Q73. What does atomicity mean?
+A) Each transaction runs one after another only
+B) All operations of a transaction happen or none do @
+C) Each operation of a transaction runs on a separate server
+D) Each transaction holds a lock on all the data forever
+
+Q74. What are the three main components of the ER model?
+A) Files, folders, records and the directories
+B) Entities, attributes and relationships @
+C) Keys, rows, columns and the constraints
+D) Tables, views, indexes and the triggers
+
+Q75. What is the main feature of the network database model?
+A) Data is stored as key-value pairs only
+B) A record may have several parent records @
+C) Every record has exactly one parent
+D) Data is stored in tables only
+
+Q76. What does NULL represent in a database?
+A) A table that has been deleted
+B) An empty string and nothing else
+C) The number zero stored as a value
+D) An unknown or missing value @
+
+Q77. Which command takes privileges away from a user?
+A) DENY ALL
+B) TAKE
+C) REVOKE @
+D) REMOVE
+
+Q78. What is denormalization?
+A) Removing all of the keys from the tables
+B) Splitting a single table into smaller tables
+C) Adding redundancy to improve read speed @
+D) Deleting all the foreign keys of a table
+
+Q79. What does an INNER JOIN return?
+A) All of the rows of both tables with nulls
+B) All of the rows of the left table only
+C) All of the rows of the right table only
+D) Only the rows matching in both tables @
+
+Q80. Which relational property says the order of rows does not matter?
+A) Rows in a relation are stored by date
+B) Rows in a relation are sorted by name
+C) Rows in a relation are unordered @
+D) Rows in a relation are sorted by key
+
+Q81. What does a CHECK constraint do?
+A) Limits the values allowed in a column @
+B) Checks the size of a database
+C) Checks the spelling of a column name
+D) Checks the speed of a query
+
+Q82. What does referential integrity require?
+A) A primary key must also be a foreign key
+B) Every table must have the same set of columns
+C) Every key of a table must be a number value
+D) A foreign key matches a key or is NULL @
+
+Q83. What is a trigger?
+A) A report that is printed on every day
+B) A key that is used for linking two tables
+C) A command that is used to delete a database
+D) Code that runs automatically on an event @
+
+Q84. Which is the strictest isolation level?
+A) Read uncommitted
+B) Serializable @
+C) Read committed
+D) Repeatable read
+
+Q85. What must two relations satisfy to allow a union operation?
+A) They must have the same name
+B) They must be union-compatible @
+C) They must have the same keys
+D) They must be in different databases
+
+Q86. What does a natural join do?
+A) Joins relations on all common attributes @
+B) Joins relations after sorting them first
+C) Joins relations on a condition you must write
+D) Joins relations without any condition at all
+
+Q87. Which backup type copies only the changes since the last backup of any kind?
+A) Differential backup
+B) Incremental backup @
+C) Full backup
+D) Mirror backup
+
+Q88. What is a data mart?
+A) A subset of a warehouse for one area @
+B) A table that holds the sales of one day
+C) A shop that sells databases over the internet
+D) A backup of a data warehouse kept on tape
+
+Q89. What does OLAP stand for?
+A) Online Application Programming
+B) Online Analytical Processing @
+C) Object Level Access Process
+D) Offline Analysis Protocol
+
+Q90. What are the 3 Vs of big data?
+A) Volume, velocity and variety @
+B) Variable, vector and virtual
+C) Validity, visibility and voice
+D) Value, version and view
+
+Q91. Which pattern matches names whose second letter is A?
+A) LIKE 'A%'
+B) LIKE '_A%' @
+C) LIKE 'A_%'
+D) LIKE '%A'
+
+Q92. Which shape represents an attribute in an ER diagram?
+A) Diamond
+B) Rectangle
+C) Triangle
+D) Ellipse @
+
+Q93. How can views help the security of a database?
+A) By blocking all of the network traffic to it
+B) By exposing only chosen columns and rows @
+C) By deleting the unused tables from the database
+D) By encrypting the whole disk of the server
+
+Q94. What do the REDO and UNDO operations do in recovery?
+A) Reapply committed and reverse uncommitted changes @
+B) Delete committed changes and apply the uncommitted
+C) Lock the committed changes of all of the users
+D) Copy the committed changes to a new database
+
+Q95. What does DBMS stand for?
+A) Database Management System @
+B) Data Binding Management Service
+C) Digital Base Memory System
+D) Data Block Management Setup
+
+Q96. Which relational algebra operator selects specified columns?
+A) Difference
+B) Cartesian product
+C) Projection (pi) @
+D) Selection (sigma)
+
+Q97. What is replication?
+A) Deleting the duplicate rows from a table
+B) Keeping copies of data on several servers @
+C) Sorting the data of a table by a key
+D) Splitting a table into many separate columns
+
+Q98. Which of these is a document-oriented NoSQL database?
+A) PostgreSQL
+B) Oracle
+C) MongoDB @
+D) SQL Server
+
+Q99. What does the IN operator do?
+A) Checks whether a given table already exists
+B) Matches a value against a list of values @
+C) Sorts the values that are inside of a list
+D) Joins two tables together using a common key
+
+Q100. What is the main purpose of a DBMS?
+A) Designing network protocols
+B) Defining, storing and managing data @
+C) Drawing page layouts
+D) Compiling programs into machine code
+
+Q101. What are the possible cardinality ratios of a relationship?
+A) One-to-one, one-to-many and many-to-many @
+B) Single, double and triple relationships
+C) Simple, composite and complex relationships
+D) Input, process and output relationships
+
+Q102. What is a surrogate key?
+A) A key that has been copied from another database
+B) A key that is made of the real world values
+C) An artificial key with no business meaning @
+D) A key that has been removed from a table
+
+Q103. Which kind of system handles day-to-day operations such as banking transactions?
+A) OLAP
+B) Data mining
+C) OLTP @
+D) Data warehousing
+
+Q104. What is a view?
+A) A physical copy of a table on disk
+B) A virtual table defined by a query @
+C) An index of a column
+D) A backup of a whole database
+
+Q105. What is the purpose of the buffer pool in a DBMS?
+A) Storing the backups of the database
+B) Storing the indexes only on disk
+C) Storing the passwords of the users
+D) Caching disk pages in main memory @
+
+Q106. What does data redundancy lead to?
+A) Faster updates and a smaller amount of storage
+B) Lower costs and a better set of indexes
+C) Better security and a higher level of integrity
+D) Wasted storage and possible inconsistency @
+
+Q107. What does OLTP stand for?
+A) Offline Transfer Protocol
+B) Object Level Transaction Process
+C) Online Transaction Processing @
+D) Online Table Programming
+
+Q108. What does SELECT 10 % 3 return?
+A) 0
+B) 3.33
+C) 1 @
+D) 3
+
+Q109. Which are the three types of anomalies in an unnormalized table?
+A) Read, write and execute
+B) Primary, foreign and candidate
+C) Insertion, deletion and update @
+D) Selection, projection and join
+
+Q110. What does total participation mean?
+A) No entity takes part in the relationship
+B) Every entity must take part in the relationship @
+C) Only one entity takes part in the relationship
+D) Some entities may take part in the relationship
+
+Q111. Which shape represents an entity in an ER diagram?
+A) Rectangle @
+B) Triangle
+C) Ellipse
+D) Diamond
+
+Q112. What does the CAP theorem say?
+A) A single server can never guarantee consistency
+B) A cache can never be used with a database
+C) No system can guarantee all of C, A and P @
+D) A system always guarantees all of C, A and P
+
+Q113. What does the GRANT command do?
+A) Deletes a user account
+B) Gives privileges to users @
+C) Creates a new table for users
+D) Removes privileges from users
+
+Q114. What is a primary key?
+A) An attribute that always holds a null value
+B) An attribute set that identifies each tuple @
+C) An attribute that links two databases together
+D) An attribute that may repeat in every tuple
+
+Q115. Which of these is a derived attribute?
+A) Age computed from date of birth @
+B) Date of birth of the person stored
+C) Roll number given to the student
+D) Home address of the person stored
+
+Q116. What is a composite key?
+A) A key made of a single attribute only
+B) A key that is generated by the system
+C) A key that is stored in a view
+D) A key made of two or more attributes @
+
+Q117. If table A has 3 rows and table B has 4 rows, how many rows does A CROSS JOIN B return?
+A) 12 @
+B) 3
+C) 7
+D) 4
+
+Q118. What is the role of the DBMS query processor?
+A) Storing the passwords of all the users
+B) Designing the tables of the whole database
+C) Drawing the diagrams of the whole database
+D) Parsing, optimizing and executing queries @
+
+Q119. What does a FULL OUTER JOIN return?
+A) Only the rows that match in both of the tables
+B) All rows of both tables, matched if possible @
+C) Only the rows that are in the left table
+D) Only the rows that are in the right table
+
+Q120. For R(A, B, C) with A -> B and B -> C, which is a candidate key?
+A) A @
+B) B
+C) C
+D) BC
+
+Q121. Which command removes a table and its structure completely?
+A) REMOVE TABLE
+B) DELETE TABLE
+C) DROP TABLE @
+D) CLEAR TABLE
+
+Q122. Which SQL commands belong to DCL?
+A) COMMIT and ROLLBACK
+B) CREATE and DROP
+C) GRANT and REVOKE @
+D) SELECT and UPDATE
+
+Q123. What is a superkey?
+A) A key that is stored on a separate server
+B) Any attribute set that is unique per tuple @
+C) A key that is used only for the encryption
+D) Only the smallest set of attributes in a table
+
+Q124. How do you test for a missing value in SQL?
+A) IS NULL @
+B) EQUALS NULL
+C) = NULL
+D) == NULL
+
+Q125. Which of these is a key-value store?
+A) DB2
+B) MySQL
+C) Access
+D) Redis @
+
+Q126. What does data independence mean?
+A) Storing the data without any structure at all
+B) Deleting the data after each of the queries
+C) Keeping the data away from all of the users
+D) Changing the schema, not the applications @
+
+Q127. What does ROLLBACK do?
+A) Deletes the whole database permanently
+B) Creates a copy of the current table
+C) Saves the changes of the current transaction
+D) Undoes the changes of the current transaction @
+
+Q128. What is the difference between a dense and a sparse index?
+A) Dense has an entry for every key, sparse for some keys @
+B) Dense is stored in memory, sparse on the disk
+C) Sparse has an entry for every key, dense for some keys
+D) Dense is used for text, sparse for numbers
+
+Q129. What does Second Normal Form (2NF) require?
+A) 1NF with no foreign keys
+B) 1NF with all attributes as keys
+C) 1NF with no partial dependency @
+D) 1NF with no transitive dependency
+
+Q130. What is a star schema?
+A) A fact table with dimension tables around it @
+B) A table that has just five columns in it
+C) A set of tables that have no keys at all
+D) A table that is linked to itself by a key
+
+Q131. What is a main drawback of adding many indexes?
+A) Loss of all of the primary keys
+B) Loss of all of the foreign keys
+C) Slower reads of the indexed columns
+D) Slower writes and more storage space @
+
+Q132. Which of these is a multivalued attribute?
+A) Date of birth of a person
+B) Roll number of a student
+C) Phone numbers of a person @
+D) Name of a person
+
+Q133. What is metadata?
+A) Data of the largest size
+B) Data about data @
+C) Data that is hidden from users
+D) Data that is copied from backups
+
+Q134. Which statement about a primary key is correct?
+A) A primary key can hold NULL values
+B) A table can have only one primary key @
+C) A primary key can hold duplicate values
+D) A table can have many primary keys
+
+Q135. What is the main purpose of normalization?
+A) Reducing redundancy and update anomalies @
+B) Speeding up the network traffic of the server
+C) Increasing the amount of redundancy in data
+D) Increasing the number of columns in tables
+
+Q136. Which command creates a new table?
+A) BUILD TABLE
+B) MAKE TABLE
+C) CREATE TABLE @
+D) NEW TABLE
+
+Q137. What is a dirty read?
+A) Reading data from a table already deleted
+B) Reading data that has no index defined
+C) Reading data from a corrupted disk block
+D) Reading data that is not yet committed @
+
+Q138. What is a transaction?
+A) A report that is generated from a view
+B) A backup copy of the whole database
+C) A logical unit of work on a database @
+D) A table that has only one row in it
+
+Q139. Which SQL commands belong to TCL?
+A) GRANT and REVOKE
+B) COMMIT and ROLLBACK @
+C) CREATE and ALTER
+D) INSERT and DELETE
+
+Q140. What does the functional dependency X -> Y mean?
+A) The value of Y determines the value of X
+B) The value of X determines the value of Y @
+C) X and Y are always equal
+D) X and Y are stored in different tables
+
+Q141. What is a checkpoint?
+A) A point where the whole database is deleted
+B) A point where all the indexes are rebuilt
+C) A point where all the users are logged out
+D) A point where buffer and log reach the disk @
+
+Q142. How does AVG treat NULL values?
+A) It raises an error
+B) It counts them as one
+C) It counts them as zero
+D) It ignores them @
+
+Q143. What is the difference between TRUNCATE and DELETE?
+A) TRUNCATE removes only the structure of a table
+B) DELETE cannot use any WHERE clause at all
+C) TRUNCATE removes all rows and has no WHERE @
+D) DELETE removes all rows and also the structure
+
+Q144. What is the default sort order of ORDER BY?
+A) Descending
+B) Alphabetical by table name
+C) Ascending @
+D) Random
+
+Q145. Which function converts a string to upper case in SQL?
+A) TOP()
+B) HIGHER()
+C) UPPER() @
+D) CAPS()
+
+Q146. What is a stored procedure?
+A) A stored, precompiled set of SQL statements @
+B) A table that is used to store the passwords
+C) A view that cannot be changed by any user
+D) A backup copy that is taken of a database
+
+Q147. What is a disk block (page)?
+A) The unit moved between disk and memory @
+B) The log entry that belongs to a transaction
+C) The smallest part of a column in a table
+D) The name that is given to a table on disk
+
+Q148. What does COMMIT do?
+A) Undoes the changes of a transaction
+B) Locks the whole database for all of the users
+C) Makes the changes of a transaction permanent @
+D) Deletes the log that a transaction has made
+
+Q149. What is a materialized view?
+A) A view that can only be deleted by users
+B) A view that has no underlying table at all
+C) A view that is stored only in the memory
+D) A view whose result is physically stored @
+
+Q150. What does the AS keyword do in a query?
+A) Gives a column or table an alias @
+B) Adds a new column to a table
+C) Deletes a column from a table
+D) Sorts the result by a column
+
+Q151. Which of these is a method to secure a database?
+A) Removing all of the indexes
+B) Storing passwords in plain text
+C) Deleting all of the foreign keys
+D) Authentication and authorization @
+
+Q152. What is the difference between CHAR and VARCHAR?
+A) CHAR stores numbers, VARCHAR stores dates
+B) CHAR has a variable length, VARCHAR a fixed length
+C) CHAR has a fixed length, VARCHAR a variable length @
+D) CHAR is for images, VARCHAR is for sounds
+
+Q153. What is a lost update?
+A) A transaction is deleted by the administrator
+B) A log record is lost on disk
+C) A table is dropped by mistake
+D) Two transactions overwrite each other's changes @
+
+Q154. Which join is used to get all customers even if they have no orders?
+A) INNER JOIN of customers and orders
+B) RIGHT JOIN from customers to orders
+C) LEFT JOIN from customers to orders @
+D) CROSS JOIN of customers and orders
+
+Q155. What is a composite attribute?
+A) An attribute made of smaller parts @
+B) An attribute that is stored in a view only
+C) An attribute that is computed from the others
+D) An attribute that has many values for one entity
+
+Q156. What does MVCC stand for?
+A) Multi-View Cache Control Method
+B) Master Version Commit Check
+C) Multiple Value Column Control
+D) Multi-Version Concurrency Control @
+
+Q157. What does First Normal Form (1NF) require?
+A) No partial dependency on any key
+B) No transitive dependency on any key
+C) Every determinant is a candidate key
+D) Atomic values and no repeating groups @
+
+Q158. What is an ORM?
+A) An index that is built for relational tables
+B) A tool mapping code objects to tables @
+C) A type of NoSQL database for documents
+D) A protocol that is used for network backups
+
+Q159. What is a cursor used for?
+A) Joining two tables together by a key
+B) Backing up a database to a local disk
+C) Processing query results row by row @
+D) Creating a new index on a given column
+
+Q160. What is the difference between UNION and UNION ALL?
+A) They are exactly the same in SQL
+B) UNION removes duplicate rows, UNION ALL keeps them @
+C) UNION keeps duplicate rows, UNION ALL removes them
+D) UNION joins columns, UNION ALL joins tables
+
+Q161. What does the closure of an attribute set X+ contain?
+A) All tuples that contain the attributes of X
+B) All attributes functionally determined by X @
+C) All tables that refer to the attributes of X
+D) All keys that are copied from X
+
+Q162. What is a partial dependency?
+A) A key attribute depends on the whole key
+B) A non-key attribute depends on another non-key attribute
+C) A key attribute depends on a non-key attribute
+D) A non-key attribute depends on part of a composite key @
+
+Q163. What is a subquery?
+A) A query that runs on a backup
+B) A query that joins three tables
+C) A query that has no WHERE clause
+D) A query nested inside another query @
+
+Q164. What is a self join?
+A) Joining a table with itself @
+B) Joining two tables of different databases
+C) Joining a table with a view only
+D) Joining a table with an index
+
+Q165. What does Third Normal Form (3NF) require?
+A) 2NF with no candidate keys
+B) 2NF with every attribute as a key
+C) 2NF with no transitive dependency @
+D) 2NF with no repeating groups
+
+Q166. What is a BLOB used to store?
+A) Large binary data such as images @
+B) Small numbers such as ages
+C) Logical values such as true or false
+D) Short text such as names
+
+Q167. Which command adds new rows to a table?
+A) ADD ROW
+B) PUT INTO
+C) APPEND TO
+D) INSERT INTO @
+
+Q168. How many clustered indexes can a table have?
+A) None
+B) One @
+C) As many as columns
+D) Two
+
+Q169. What does entity integrity require?
+A) The primary key cannot be NULL @
+B) Every table must have a view
+C) Every attribute must be a number
+D) The foreign key cannot be NULL
+
+Q170. What is a candidate key?
+A) A set of attributes that may repeat in tuples
+B) A column that holds only the foreign values
+C) A minimal set of attributes that is unique @
+D) A column that holds only null values in tuples
+
+Q171. What is a heap file?
+A) A file of records sorted by the primary key
+B) A file of records that is stored in a tree
+C) A file of records in no particular order @
+D) A file of records stored in a hash order
+
+Q172. What is data integrity?
+A) The number of times the data is being copied
+B) The size at which the data is being stored
+C) The speed at which the data is being read
+D) The accuracy and consistency of stored data @
+
+Q173. Which isolation level allows dirty reads?
+A) Serializable
+B) Read uncommitted @
+C) Repeatable read
+D) Read committed
+
+Q174. Which function returns the current date in SQL?
+A) GET_DATE
+B) CURRENT_DATE @
+C) NOW_DATE()
+D) TODAY_DATE
+
+Q175. How can deadlocks be detected?
+A) By measuring the speed of the disk of a server
+B) By finding a cycle in a wait-for graph @
+C) By counting the rows that are in each table
+D) By checking the size that the log has reached
+
+Q176. In the relational model, what is an attribute?
+A) A table of a database
+B) A file of a database
+C) A column of a table @
+D) A row of a table
+
+Q177. What is the highest normal form of a relation with a partial dependency?
+A) 2NF
+B) BCNF
+C) 3NF
+D) 1NF @
+
+Q178. What does the two-phase locking protocol use?
+A) A reading phase and a writing phase
+B) A backup phase and a restore phase
+C) A commit phase and an abort phase
+D) A growing phase and a shrinking phase @
+
+Q179. What does it mean for a schedule to be serializable?
+A) It is equivalent to some serial schedule @
+B) It runs only one transaction at a time
+C) It contains only read operations
+D) It contains only write operations
+
+Q180. Which clause of UPDATE sets new values?
+A) SET @
+B) MODIFY
+C) CHANGE
+D) VALUES
+
+Q181. How many tables are normally needed to represent a many-to-many relationship between two entities?
+A) Two
+B) One
+C) Three @
+D) Four
+
+Q182. Which relational algebra operator selects rows that satisfy a condition?
+A) Projection (pi)
+B) Rename (rho)
+C) Union
+D) Selection (sigma) @
+
+Q183. Which of these is NOT a relational database?
+A) MySQL
+B) SQL Server
+C) Oracle
+D) MongoDB @
+
+Q184. What is a distributed database?
+A) Data stored across sites linked by a network @
+B) Data stored on a single local disk only
+C) Data stored only in the main memory area
+D) Data stored only inside of a spreadsheet file
+
+Q185. What does the COALESCE function return?
+A) The first non-NULL value in its list @
+B) The number of NULL values in a list
+C) The last value in its list
+D) The largest value in its list
+
+Q186. Which language is used to define the structure of tables?
+A) DML
+B) DCL
+C) TCL
+D) DDL @
+
+Q187. What does INTERSECT return?
+A) Rows of the first query only
+B) All rows of both queries
+C) Rows common to both queries @
+D) Rows of the second query only
+
+Q188. What is a domain in a database?
+A) The set of allowed values of an attribute @
+B) The set of all tables found in a database
+C) The list of users that a database has
+D) The name that is given to a database server
+
+Q189. What is a foreign key?
+A) An attribute that is hidden from all of the users
+B) An attribute referring to a key of another table @
+C) An attribute that is unique in the same table
+D) An attribute that is used to store a password hash
+
+Q190. What does a LEFT JOIN return?
+A) Only the unmatched rows of both of the tables
+B) Only the matching rows of both of the tables
+C) All rows of the right table and nothing more
+D) All left rows plus the matching right rows @
+
+Q191. What is the purpose of RAID?
+A) Joining the tables that are on two servers
+B) Encrypting all of the tables of a database
+C) Compressing the logs that a database keeps
+D) Improving disk performance or fault tolerance @
+
+Q192. Which command changes the structure of an existing table?
+A) ALTER TABLE @
+B) UPDATE TABLE
+C) CHANGE TABLE
+D) MODIFY ROWS
+
+Q193. What does SQL stand for?
+A) Sequential Query Logic
+B) Standard Queue Language
+C) Structured Query Language @
+D) Simple Question Language
+
+Q194. What is the difference between COUNT(*) and COUNT(column)?
+A) COUNT(*) ignores NULL values
+B) COUNT(column) ignores NULL values @
+C) COUNT(column) counts only the duplicates
+D) They always give the same result
+
+Q195. Which database model organizes data in a tree structure?
+A) Key-value model
+B) Relational model
+C) Hierarchical model @
+D) Document model
+
+Q196. What does SELECT DISTINCT do?
+A) Counts the rows of the result
+B) Removes duplicate rows from the result @
+C) Selects only the first row of a table
+D) Sorts the rows in a random order
+
+Q197. What does ETL stand for in data warehousing?
+A) Extract, Transform, Load @
+B) Encode, Transmit, Link
+C) Edit, Transfer, Log
+D) Execute, Test, Launch
+
+Q198. What does isolation mean in ACID?
+A) Concurrent transactions do not interfere @
+B) Each transaction runs on a separate server
+C) Each transaction is stored on a separate disk
+D) Each transaction is hidden from the administrator
+
+Q199. What is specialization in ER modelling?
+A) Combining entities into a higher-level entity
+B) Splitting an entity into lower-level entities @
+C) Merging the attributes of two entities
+D) Copying an entity to another model
+
+Q200. What does the ON clause of a JOIN specify?
+A) The condition used to match rows @
+B) The users that are to be granted
+C) The tables that are to be dropped
+D) The columns that are to be sorted

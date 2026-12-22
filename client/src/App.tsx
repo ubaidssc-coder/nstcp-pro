@@ -1,0 +1,75 @@
+import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
+import { createContext, useContext, useState } from "react";
+import { LandingPage } from "./pages/LandingPage";
+import { LoginPage, RegisterPage } from "./pages/AuthPages";
+import { DashboardPage } from "./pages/DashboardPage";
+import { PracticePage } from "./pages/PracticePage";
+import { AdminPage } from "./pages/AdminPage";
+import { AdminResultsPage } from "./pages/AdminResultsPage";
+import { ExaminationPage } from "./pages/ExaminationPage";
+import type { User } from "./api";
+import { showSuccessAlert } from "./feedback";
+
+type AuthContextValue = {
+  user: User | null;
+  setAuth: (token: string, user: User) => void;
+  logout: () => void;
+};
+
+const AuthContext = createContext<AuthContextValue | null>(null);
+
+export function useAuth() {
+  const context = useContext(AuthContext);
+  if (!context) throw new Error("useAuth must be used inside AuthProvider");
+  return context;
+}
+
+function Protected({ children, admin = false }: { children: React.ReactNode; admin?: boolean }) {
+  const { user } = useAuth();
+  if (!user) return <Navigate to="/login" replace />;
+  if (admin && !["SUPER_ADMIN", "ADMINISTRATOR", "CONTENT_MANAGER"].includes(user.role)) return <Navigate to="/dashboard" replace />;
+  return <>{children}</>;
+}
+
+function DashboardRoute() {
+  const { user } = useAuth();
+  const admin = ["SUPER_ADMIN", "ADMINISTRATOR", "CONTENT_MANAGER"].includes(user?.role || "");
+  return <Protected>{admin ? <Navigate to="/admin" replace /> : <DashboardPage />}</Protected>;
+}
+
+export default function App() {
+  const [user, setUser] = useState<User | null>(() => {
+    const saved = localStorage.getItem("nsct_user");
+    return saved ? JSON.parse(saved) : null;
+  });
+  const navigate = useNavigate();
+
+  const setAuth = (token: string, nextUser: User) => {
+    localStorage.setItem("nsct_token", token);
+    localStorage.setItem("nsct_user", JSON.stringify(nextUser));
+    setUser(nextUser);
+  };
+  const logout = () => {
+    localStorage.removeItem("nsct_token");
+    localStorage.removeItem("nsct_user");
+    setUser(null);
+    showSuccessAlert("Signed out.");
+    navigate("/");
+  };
+
+  return (
+    <AuthContext.Provider value={{ user, setAuth, logout }}>
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route path="/dashboard" element={<DashboardRoute />} />
+        <Route path="/practice" element={<Protected><PracticePage /></Protected>} />
+        <Route path="/examinations/:examinationId" element={<Protected><ExaminationPage /></Protected>} />
+        <Route path="/admin" element={<Protected admin><AdminPage /></Protected>} />
+        <Route path="/admin/results" element={<Protected admin><AdminResultsPage /></Protected>} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </AuthContext.Provider>
+  );
+}

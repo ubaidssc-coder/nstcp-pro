@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: nsct_pro
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - nsct_postgres:/var/lib/postgresql/data
+  api:
+    build:
+      context: ./server
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/nsct_pro
+      JWT_SECRET: change-this-in-production
+      CLIENT_ORIGIN: http://localhost:5173
+    ports:
+      - "4000:4000"
+    depends_on:
+      - postgres
+
+volumes:
+  nsct_postgres:

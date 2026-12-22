@@ -1,0 +1,1199 @@
+Q1. Which scheduling rule minimizes the average waiting time of jobs?
+A) Shortest job first @
+B) Random order
+C) Longest job first
+D) First come first served always
+
+Q2. What is the best-case time complexity of insertion sort?
+A) O(n^2)
+B) O(n) @
+C) O(n log n)
+D) O(1)
+
+Q3. Which of these sorting algorithms sorts in place with O(n log n) worst case?
+A) Counting sort
+B) Heap sort @
+C) Merge sort
+D) Radix sort
+
+Q4. How can LCS space be reduced if only the length is needed?
+A) Sort both strings first
+B) Keep only two rows of the table @
+C) Use recursion without storing anything
+D) Store the entire table twice
+
+Q5. Which data structure is used in the standard iterative implementation of DFS?
+A) Stack @
+B) Queue
+C) Hash table
+D) Heap
+
+Q6. What is the space complexity of an adjacency matrix for a graph with V vertices?
+A) O(V + E)
+B) O(V^2) @
+C) O(V)
+D) O(E)
+
+Q7. What is the time complexity of Prim's algorithm with an adjacency matrix?
+A) O(V^3)
+B) O(V + E)
+C) O(E log E)
+D) O(V^2) @
+
+Q8. What is the worst-case time complexity of heap sort?
+A) O(n^2)
+B) O(n)
+C) O(n^3)
+D) O(n log n) @
+
+Q9. Which case causes quick sort with the first element as pivot to degrade to O(n^2)?
+A) A random array
+B) An array with exactly two elements
+C) An array of all distinct random values
+D) An already sorted array @
+
+Q10. What is the time complexity of: for(i=1;i<n;i=i*2) {work}
+A) O(n)
+B) O(log n) @
+C) O(sqrt n)
+D) O(n log n)
+
+Q11. How many permutations of n distinct elements exist?
+A) 2^n
+B) n! @
+C) n^2
+D) n(n-1)/2
+
+Q12. Which notation describes a tight bound, both upper and lower?
+A) Little-omega
+B) Big-Theta @
+C) Big-Omega
+D) Big-O
+
+Q13. Which algorithm can detect a negative-weight cycle?
+A) Kruskal
+B) Prim
+C) Bellman-Ford @
+D) Dijkstra
+
+Q14. What is the lower bound on the number of comparisons for comparison-based sorting?
+A) Omega(n log n) @
+B) Omega(n^2)
+C) Omega(n)
+D) Omega(log n)
+
+Q15. What is the best-case time complexity of linear search?
+A) O(log n)
+B) O(n)
+C) O(1) @
+D) O(n log n)
+
+Q16. How many comparisons does insertion sort make on a reverse-sorted array of n elements?
+A) 2n
+B) n - 1
+C) n(n-1)/2 @
+D) n log n
+
+Q17. What is a Monte Carlo algorithm?
+A) Runs in bounded time but may give a wrong answer with small probability @
+B) Never uses random numbers
+C) Always uses backtracking
+D) Always gives the correct answer in random time
+
+Q18. Which problem was first proved NP-complete by Cook?
+A) Boolean satisfiability (SAT) @
+B) Vertex cover
+C) Hamiltonian cycle
+D) Graph coloring
+
+Q19. Sliding window maximum can be solved in what time using a deque?
+A) O(n k)
+B) O(n log n)
+C) O(n) @
+D) O(n^2)
+
+Q20. What is a polynomial-time algorithm?
+A) Running time bounded by O(n!)
+B) Running time bounded by O(n^k) for some constant k @
+C) Running time bounded by O(2^n)
+D) Running time that is always linear
+
+Q21. Polynomial-time reductions are used mainly to do what?
+A) Reduce the memory used by an algorithm
+B) Make a randomized algorithm deterministic
+C) Prove that a problem is hard relative to another @
+D) Convert recursive code into iterative code
+
+Q22. What is the time complexity of the LCS dynamic programming algorithm for lengths m and n?
+A) O(m log n)
+B) O(2^(m+n))
+C) O(m n) @
+D) O(m + n)
+
+Q23. What is the average extra stack space used by in-place quick sort?
+A) O(log n) @
+B) O(n^2)
+C) O(n)
+D) O(2^n)
+
+Q24. What is the solution of T(n) = T(n/2) + 1?
+A) Theta(n)
+B) Theta(log n) @
+C) Theta(n log n)
+D) Theta(1)
+
+Q25. BFS finds shortest paths in which type of graph?
+A) Weighted graphs only
+B) Graphs with cycles only
+C) Graphs with negative weights
+D) Unweighted graphs @
+
+Q26. What is the time complexity of Kruskal's algorithm with sorting?
+A) O(V^3)
+B) O(E log E) @
+C) O(V + E)
+D) O(E^2)
+
+Q27. What is the solution of T(n) = 4T(n/2) + n?
+A) Theta(n^3)
+B) Theta(n log n)
+C) Theta(n)
+D) Theta(n^2) @
+
+Q28. A topological ordering exists only for which type of graph?
+A) Directed acyclic graph @
+B) Any directed graph
+C) Complete graph
+D) Undirected graph
+
+Q29. What is the time complexity of naive recursive Fibonacci?
+A) Linear
+B) Exponential @
+C) Quadratic
+D) Logarithmic
+
+Q30. Which technique is a typical example of a space-time trade-off?
+A) Linear search
+B) Selection sort
+C) Bubble sort
+D) Memoization @
+
+Q31. f(n) = 3n^2 + 5n + 7 is which of the following?
+A) Theta(n)
+B) Theta(n^3)
+C) Theta(n^2) @
+D) Theta(2^n)
+
+Q32. What is the time complexity of BFS using an adjacency list?
+A) O(V E)
+B) O(E log V)
+C) O(V^2)
+D) O(V + E) @
+
+Q33. Which of these has the best worst-case guarantee for sorting a linked list?
+A) Selection sort
+B) Quick sort
+C) Heap sort
+D) Merge sort @
+
+Q34. What is the solution of T(n) = T(n-1) + 1?
+A) Theta(log n)
+B) Theta(n) @
+C) Theta(2^n)
+D) Theta(n^2)
+
+Q35. What is the value of 1 + 2 + 3 + ... + n?
+A) 2^n - 1
+B) n(n+1)/2 @
+C) n^2
+D) n(n-1)
+
+Q36. What is the time complexity of the Floyd-Warshall algorithm?
+A) O(V log V)
+B) O(V^3) @
+C) O(V^2)
+D) O(V E)
+
+Q37. What does a stable sorting algorithm guarantee?
+A) The algorithm uses no extra memory
+B) The running time is always O(n log n)
+C) The algorithm never uses recursion
+D) Equal keys keep their original relative order @
+
+Q38. Tail recursion can usually be converted into what?
+A) A hash table
+B) A binary tree
+C) A simple loop @
+D) A priority queue
+
+Q39. What is log(n!) asymptotically equal to?
+A) Theta(n)
+B) Theta(n^2)
+C) Theta(log n)
+D) Theta(n log n) @
+
+Q40. Which proof technique is most natural for proving correctness of a recursive algorithm?
+A) Proof by picture
+B) Pumping lemma
+C) Mathematical induction @
+D) Random sampling
+
+Q41. Timsort combines which two algorithms?
+A) Insertion sort and merge sort @
+B) Radix sort and counting sort
+C) Quick sort and heap sort
+D) Bubble sort and selection sort
+
+Q42. What is the solution of T(n) = T(n/2) + n?
+A) Theta(n^2)
+B) Theta(log n)
+C) Theta(n log n)
+D) Theta(n) @
+
+Q43. A problem with optimal substructure and overlapping subproblems is best solved by which technique?
+A) Dynamic programming @
+B) Randomization
+C) Linear search
+D) Greedy method
+
+Q44. What is the time complexity of the two-pointer technique to find a pair with a given sum in a sorted array?
+A) O(n^2)
+B) O(n) @
+C) O(log n)
+D) O(n log n)
+
+Q45. How is the fractional knapsack problem solved optimally?
+A) Greedy choice by value-to-weight ratio @
+B) Dynamic programming over all subsets
+C) Sorting by weight alone
+D) Backtracking over all items
+
+Q46. What is the worst-case time complexity of merge sort?
+A) O(n log n) @
+B) O(n)
+C) O(n^2)
+D) O(log n)
+
+Q47. Which sorting algorithm performs best on nearly sorted data?
+A) Counting sort on large range
+B) Selection sort
+C) Heap sort
+D) Insertion sort @
+
+Q48. Which traversal of a binary search tree produces keys in sorted order?
+A) Level order
+B) Postorder
+C) Preorder
+D) Inorder @
+
+Q49. What is the space complexity of the Floyd-Warshall algorithm?
+A) O(V)
+B) O(V^2) @
+C) O(E)
+D) O(V^3)
+
+Q50. What is the average-case time complexity of Quickselect?
+A) O(n) @
+B) O(n^2)
+C) O(n log n)
+D) O(log n)
+
+Q51. Amortized analysis gives what kind of guarantee?
+A) Best-case cost of the first operation
+B) Average cost over random inputs
+C) Cost of the single most expensive operation
+D) Average cost per operation over a worst-case sequence @
+
+Q52. What does NP-hard mean?
+A) Not solvable by any algorithm
+B) At least as hard as every problem in NP @
+C) Solvable in polynomial time but with large constants
+D) Solvable only in exponential time by definition
+
+Q53. What does in-place mean for an algorithm?
+A) It never changes the input
+B) It runs without any loops
+C) It works only on sorted input
+D) It uses only O(1) or very little extra memory @
+
+Q54. What is the time complexity of finding the longest increasing subsequence using binary search with tails array?
+A) O(n)
+B) O(n^2)
+C) O(log n)
+D) O(n log n) @
+
+Q55. What is the worst-case time complexity of linear search?
+A) O(n) @
+B) O(log n)
+C) O(n^2)
+D) O(1)
+
+Q56. What is an online algorithm?
+A) One that needs the entire input first
+B) One that always uses parallel threads
+C) One that runs only on the internet
+D) One that processes input piece by piece without seeing the future @
+
+Q57. Merging k sorted lists with n total elements using a min-heap takes what time?
+A) O(n log k) @
+B) O(k^2)
+C) O(n k)
+D) O(n log n) in every case
+
+Q58. What is the average-case time complexity of quick sort?
+A) O(n)
+B) O(n^2)
+C) O(n log n) @
+D) O(2^n)
+
+Q59. Which sort would be most suitable for sorting 10^6 integers in the range 0 to 100?
+A) Insertion sort
+B) Selection sort
+C) Counting sort @
+D) Bubble sort
+
+Q60. What is the average-case lookup time in a hash table with a good hash function?
+A) O(n log n)
+B) O(log n)
+C) O(n)
+D) O(1) @
+
+Q61. What is the time complexity of: for(i=1;i*i<=n;i++) {work}
+A) O(n)
+B) O(n^2)
+C) O(sqrt n) @
+D) O(log n)
+
+Q62. If doubling the input size only adds a constant amount to running time, what is the likely complexity?
+A) O(n^2)
+B) O(n)
+C) O(1)
+D) O(log n) @
+
+Q63. A bipartite graph cannot contain what?
+A) An odd-length cycle @
+B) A path of length two
+C) An even-length cycle
+D) A vertex of degree two
+
+Q64. What is the time complexity of the 0/1 knapsack dynamic programming solution?
+A) O(n log W)
+B) O(n + W)
+C) O(nW) @
+D) O(2^W)
+
+Q65. What is the time complexity of detecting a cycle in a directed graph using DFS?
+A) O(V E)
+B) O(V + E) @
+C) O(E log V)
+D) O(V^2)
+
+Q66. What is the solution of T(n) = T(n-1) + n?
+A) Theta(n^2) @
+B) Theta(2^n)
+C) Theta(n)
+D) Theta(n log n)
+
+Q67. What is the worst-case time complexity of quick sort?
+A) O(n log n)
+B) O(log n)
+C) O(n)
+D) O(n^2) @
+
+Q68. Which traversal is commonly used to find articulation points?
+A) Level order traversal
+B) Depth-first search @
+C) Binary search
+D) Breadth-first search
+
+Q69. What is the time complexity of the matrix chain multiplication DP for n matrices?
+A) O(2^n)
+B) O(n^3) @
+C) O(n log n)
+D) O(n^2)
+
+Q70. What is bottom-up dynamic programming also called?
+A) Tabulation @
+B) Memoization
+C) Backtracking
+D) Hashing
+
+Q71. The A* search algorithm relies on what to guide its search?
+A) A heuristic function @
+B) A topological ordering
+C) A sorted adjacency matrix
+D) A random choice of neighbours
+
+Q72. Shell sort is a generalization of which algorithm?
+A) Heap sort
+B) Merge sort
+C) Insertion sort @
+D) Selection sort
+
+Q73. What is the time complexity of three nested loops each running from 1 to n?
+A) O(n^3) @
+B) O(n log n)
+C) O(n^2)
+D) O(3n)
+
+Q74. Huffman coding is based on which paradigm?
+A) Greedy method @
+B) Dynamic programming
+C) Backtracking
+D) Divide and conquer
+
+Q75. What is the lookup time of a word of length L in a trie?
+A) O(log n)
+B) O(L^2)
+C) O(L) @
+D) O(n)
+
+Q76. How many comparisons are needed to find the maximum of n unsorted elements?
+A) n log n
+B) n - 1 @
+C) n / 2
+D) n
+
+Q77. Which data structure is used in the standard iterative implementation of BFS?
+A) Queue @
+B) Stack
+C) Binary tree
+D) Priority queue
+
+Q78. What is the average time of interpolation search on uniformly distributed sorted data?
+A) O(n)
+B) O(sqrt n)
+C) O(n log n)
+D) O(log log n) @
+
+Q79. The subset-sum problem with target T has a DP algorithm running in time of what kind?
+A) Constant
+B) Logarithmic
+C) Strictly polynomial in input length
+D) Pseudo-polynomial @
+
+Q80. Is 2^(2n) = O(2^n)?
+A) Yes, because the exponent only doubles
+B) Only for n greater than 100
+C) No, because 2^(2n) = (2^n)^2 grows faster @
+D) Yes, because both are exponential
+
+Q81. What is the time complexity of: for(i=1;i<=n;i++) for(j=1;j<=n;j++) {work}
+A) O(n)
+B) O(2n)
+C) O(n log n)
+D) O(n^2) @
+
+Q82. What is the height of a complete binary tree with n nodes?
+A) n
+B) floor(log2 n) @
+C) sqrt(n)
+D) n / 2
+
+Q83. What is the worst-case search time in an unbalanced binary search tree?
+A) O(1)
+B) O(n) @
+C) O(log n)
+D) O(n log n)
+
+Q84. For coins {1, 3, 4} and amount 6, what is the minimum number of coins needed?
+A) 3
+B) 4
+C) 6
+D) 2 @
+
+Q85. What is the complexity of Karatsuba's integer multiplication for n-digit numbers?
+A) O(n^1.585) @
+B) O(n log n)
+C) O(n^2)
+D) O(n^3)
+
+Q86. How many edges does a tree with n nodes have?
+A) n
+B) n / 2
+C) n - 1 @
+D) n + 1
+
+Q87. What is the time complexity of exponential search on a sorted array?
+A) O(log n) @
+B) O(n log n)
+C) O(sqrt n)
+D) O(n)
+
+Q88. Which algorithm is used to find strongly connected components?
+A) Dijkstra's algorithm
+B) Kosaraju's algorithm @
+C) Kruskal's algorithm
+D) Prim's algorithm
+
+Q89. What is the time complexity of extract-min in a binary min-heap?
+A) O(1)
+B) O(n)
+C) O(log n) @
+D) O(n^2)
+
+Q90. There is a simple algorithm giving a 2-approximation for which problem?
+A) Vertex cover @
+B) Shortest path
+C) Sorting
+D) Minimum spanning tree
+
+Q91. A decision tree for sorting n elements has at least how many leaves?
+A) n
+B) n! @
+C) 2^n
+D) n^2
+
+Q92. Which of the following problems is NP-complete?
+A) Minimum spanning tree
+B) Hamiltonian cycle @
+C) Sorting n numbers
+D) Single-source shortest path with non-negative weights
+
+Q93. How many subsets does a set of n elements have?
+A) 2n
+B) n!
+C) 2^n @
+D) n^2
+
+Q94. What is the solution of T(n) = 2T(n/2) + n^2?
+A) Theta(n)
+B) Theta(n^2 log n)
+C) Theta(n log n)
+D) Theta(n^2) @
+
+Q95. What is the worst-case time complexity of binary search?
+A) O(1)
+B) O(log n) @
+C) O(n)
+D) O(n log n)
+
+Q96. Which notation gives an asymptotic upper bound on a function?
+A) Little-omega
+B) Big-O @
+C) Big-Theta
+D) Big-Omega
+
+Q97. Dijkstra's algorithm may give wrong answers when the graph has what?
+A) Undirected edges
+B) Disconnected vertices
+C) Negative edge weights @
+D) Parallel paths
+
+Q98. Which data structure does Kruskal's algorithm typically use to detect cycles?
+A) Stack
+B) Binary search tree
+C) Disjoint set (union-find) @
+D) Circular queue
+
+Q99. Detecting duplicates in an unsorted array using a hash set takes what expected time?
+A) O(n) @
+B) O(log n)
+C) O(n^2)
+D) O(n log n) in the best case
+
+Q100. Edit distance between two strings is classically solved using which technique?
+A) Topological sorting
+B) Binary search
+C) Greedy method
+D) Dynamic programming @
+
+Q101. Maximum bipartite matching can be solved by reduction to what?
+A) Topological sorting
+B) Matrix chain multiplication
+C) Maximum flow @
+D) Huffman coding
+
+Q102. Which recurrence describes merge sort?
+A) T(n) = 2T(n/2) + n @
+B) T(n) = T(n/2) + n
+C) T(n) = 2T(n/2) + 1
+D) T(n) = T(n-1) + n
+
+Q103. Floyd's cycle detection algorithm uses what idea?
+A) A hash table of all visited nodes only
+B) Binary search on node values
+C) Two pointers moving at different speeds @
+D) Sorting the nodes
+
+Q104. How much extra space is enough to compute the nth Fibonacci number iteratively?
+A) O(n^2)
+B) O(log n)
+C) O(n)
+D) O(1) @
+
+Q105. Branch and bound is mainly used for what kind of problems?
+A) Pure sorting problems
+B) Optimization problems @
+C) Primality of small numbers
+D) String reversal
+
+Q106. Is an O(n log n) algorithm considered polynomial time?
+A) Yes, because it is bounded above by n^2 @
+B) No, because it is not a pure power of n
+C) Only if n is a power of two
+D) No, because of the log factor
+
+Q107. Linear probing in open addressing is known to suffer from what problem?
+A) Primary clustering @
+B) Tree imbalance
+C) Secondary hashing
+D) Chain overflow
+
+Q108. How many edges does a minimum spanning tree of a connected graph with V vertices have?
+A) V + 1
+B) V - 1 @
+C) V
+D) V / 2
+
+Q109. What is the time complexity of brute-force TSP over n cities?
+A) O(n log n)
+B) O(n!) @
+C) O(2^n)
+D) O(n^2)
+
+Q110. What is memoization?
+A) Storing results of subproblems in a top-down approach @
+B) Choosing the locally best option every time
+C) Filling a table iteratively from the smallest subproblem
+D) Splitting a problem into disjoint halves
+
+Q111. What is the amortized cost of appending to a dynamic array that doubles when full?
+A) O(n)
+B) O(log n)
+C) O(1) @
+D) O(n log n)
+
+Q112. What is the time complexity of the Bellman-Ford algorithm?
+A) O(V + E)
+B) O(V E) @
+C) O(V^3)
+D) O(E log V)
+
+Q113. How is the load factor of a hash table defined?
+A) Number of stored keys divided by number of slots @
+B) Number of collisions divided by number of keys
+C) Number of slots divided by number of stored keys
+D) Size of the largest chain in the table
+
+Q114. What is the solution of T(n) = T(n-1) + log n?
+A) Theta(n^2)
+B) Theta(log n)
+C) Theta(n)
+D) Theta(n log n) @
+
+Q115. Why is binary search inefficient on a singly linked list?
+A) Linked lists cannot store integers
+B) Reaching the middle element is not O(1) @
+C) Linked lists cannot be sorted
+D) Comparisons are not allowed on nodes
+
+Q116. Strassen's matrix multiplication algorithm has complexity close to what?
+A) O(n^3 log n)
+B) O(n^2)
+C) O(n^2.81) @
+D) O(n^3)
+
+Q117. In the activity selection problem, which greedy choice gives an optimal solution?
+A) Pick the activity with the fewest conflicts first
+B) Pick the activity that finishes earliest @
+C) Pick the activity with the longest duration
+D) Pick the activity that starts earliest
+
+Q118. What is the solution of T(n) = T(sqrt n) + 1?
+A) Theta(log log n) @
+B) Theta(1)
+C) Theta(log n)
+D) Theta(sqrt n)
+
+Q119. Which classic problem is NOT solved correctly by a simple greedy strategy of picking the largest coin first for every coin system?
+A) Minimum spanning tree
+B) Coin change with arbitrary denominations @
+C) Fractional knapsack
+D) Huffman coding
+
+Q120. What is the solution of T(n) = 2T(n-1) + 1?
+A) Theta(2^n) @
+B) Theta(n^2)
+C) Theta(n)
+D) Theta(n log n)
+
+Q121. Which recurrence describes binary search?
+A) T(n) = 2T(n/2) + n
+B) T(n) = 2T(n/2) + 1
+C) T(n) = T(n/2) + 1 @
+D) T(n) = T(n-1) + 1
+
+Q122. Which technique is typically used to prove that an iterative algorithm is correct?
+A) Loop invariant @
+B) Amortization
+C) Hashing
+D) Pigeonhole principle
+
+Q123. Which theorem states that the maximum flow equals the minimum cut capacity?
+A) Pigeonhole theorem
+B) Master theorem
+C) Max-flow min-cut theorem @
+D) Cook-Levin theorem
+
+Q124. What is the worst-case number of comparisons to merge sorted arrays of sizes m and n?
+A) m + n + 1
+B) max(m, n)
+C) m + n - 1 @
+D) m * n
+
+Q125. What is a Las Vegas algorithm?
+A) Deterministic with a fixed output size
+B) Possibly incorrect, with a fixed running time
+C) Always correct, with a random running time @
+D) Always incorrect with small probability
+
+Q126. What is the solution of T(n) = 3T(n/2) + n?
+A) Theta(n^1.585) @
+B) Theta(n log n)
+C) Theta(n^2)
+D) Theta(n^3)
+
+Q127. What is the time complexity of building a binary heap from n elements?
+A) O(n log n)
+B) O(log n)
+C) O(n) @
+D) O(n^2)
+
+Q128. Is 2^(n+1) = O(2^n)?
+A) Only when n is even
+B) Yes, because it equals 2 times 2^n @
+C) No, because it grows by a polynomial factor
+D) No, because the exponent is larger
+
+Q129. Which operation finds the representative of the set containing an element in a disjoint-set structure?
+A) Split
+B) Find @
+C) Union
+D) Make-set
+
+Q130. What is the solution of T(n) = 2T(n/2) + n?
+A) Theta(n log n) @
+B) Theta(n^2)
+C) Theta(log n)
+D) Theta(n)
+
+Q131. What is the time complexity of Dijkstra's algorithm with a binary heap?
+A) O(V^3)
+B) O(E^2)
+C) O((V + E) log V) @
+D) O(V E)
+
+Q132. What is the amortized cost of incrementing a binary counter?
+A) O(log n)
+B) O(n)
+C) O(n log n)
+D) O(1) @
+
+Q133. What is the greedy-choice property?
+A) The input must be sorted before processing
+B) Every subproblem must be solved at least twice
+C) A locally optimal choice can be part of a globally optimal solution @
+D) The solution must be found by exhaustive search
+
+Q134. What is the minimum number of edges in a connected graph with V vertices?
+A) V + 1
+B) V - 1 @
+C) V / 2
+D) V
+
+Q135. Which case of the Master theorem yields Theta(n^(log_b a) log n)?
+A) None of the cases
+B) Case 1, when f(n) is polynomially smaller
+C) Case 2, when f(n) = Theta(n^(log_b a)) @
+D) Case 3, when f(n) is polynomially larger
+
+Q136. Which recurrence describes quick sort in the worst case?
+A) T(n) = 2T(n-1) + 1
+B) T(n) = T(n/2) + 1
+C) T(n) = T(n-1) + n @
+D) T(n) = 2T(n/2) + n
+
+Q137. If any NP-complete problem is solved in polynomial time, what follows?
+A) All problems become O(1)
+B) P = NP @
+C) P is a proper subset of NP
+D) NP-complete problems become undecidable
+
+Q138. What is the height of an AVL tree with n nodes?
+A) O(n log n)
+B) O(log n) @
+C) O(sqrt n)
+D) O(n)
+
+Q139. Which representation allows checking whether an edge exists in O(1) time?
+A) Adjacency matrix @
+B) Adjacency list
+C) Edge list
+D) Linked list of vertices
+
+Q140. What is the usual cause of a stack overflow in a recursive program?
+A) Recursion that is too deep or has no base case @
+B) Using integer arithmetic
+C) Using too many global variables
+D) Sorting a very large array
+
+Q141. What is the time to check whether a sorted array contains duplicates?
+A) O(n) @
+B) O(log n)
+C) O(n^2)
+D) O(n log n)
+
+Q142. What is the maximum number of edges in a simple directed graph with n vertices?
+A) 2n
+B) n(n-1) @
+C) n(n-1)/2
+D) n^2 + n
+
+Q143. The Rabin-Karp string matching algorithm is based on what?
+A) Sorting
+B) Backtracking
+C) Hashing @
+D) Binary search
+
+Q144. Merge sort is an example of which algorithm design paradigm?
+A) Divide and conquer @
+B) Dynamic programming
+C) Greedy method
+D) Backtracking
+
+Q145. What is the minimum number of moves to solve the Tower of Hanoi with n disks?
+A) n^2
+B) 2^n
+C) 2^n - 1 @
+D) 2n - 1
+
+Q146. What is the amortized cost per operation of union-find with path compression and union by rank?
+A) Nearly constant (inverse Ackermann) @
+B) O(log n)
+C) O(sqrt n)
+D) O(n)
+
+Q147. What is the time complexity of: for(i=1;i<=n;i++) for(j=1;j<=n;j=j*2) {work}
+A) O(n^2)
+B) O(n)
+C) O(n log n) @
+D) O(log n)
+
+Q148. Which of the following sorting algorithms is NOT comparison-based?
+A) Heap sort
+B) Merge sort
+C) Counting sort @
+D) Insertion sort
+
+Q149. What is O(n) + O(n^2) simplified to?
+A) O(n)
+B) O(n^2) @
+C) O(n^3)
+D) O(n + n^2) cannot be simplified
+
+Q150. What is the best-case complexity of bubble sort with an early-exit flag?
+A) O(n) @
+B) O(log n)
+C) O(n^2)
+D) O(n log n)
+
+Q151. The median-of-medians selection algorithm runs in what worst-case time?
+A) O(log n)
+B) O(n) @
+C) O(n log n)
+D) O(n^2)
+
+Q152. What is the advantage of randomized quick sort?
+A) Guaranteed O(n log n) worst case
+B) No recursion is required
+C) Guaranteed O(n) time on all inputs
+D) Expected O(n log n) time for every input @
+
+Q153. What is the worst-case time complexity of bubble sort?
+A) O(n^2) @
+B) O(n log n)
+C) O(log n)
+D) O(n)
+
+Q154. The halting problem is what kind of problem?
+A) Solvable in polynomial time
+B) Solvable in exponential time
+C) NP-complete
+D) Undecidable @
+
+Q155. What is the worst-case time complexity of naive string matching for text length n and pattern length m?
+A) O(n log m)
+B) O(m^2)
+C) O(n + m)
+D) O(n m) @
+
+Q156. Prim's algorithm is used to find what?
+A) A topological ordering
+B) A minimum spanning tree @
+C) A maximum flow
+D) A shortest path between all pairs
+
+Q157. What is the minimum height of a comparison decision tree for sorting n elements?
+A) At least log2(n!) @
+B) At most log n
+C) Exactly n^2
+D) Exactly n
+
+Q158. Finding the k-th smallest element using a heap of size k takes what time?
+A) O(n log k) @
+B) O(n^2)
+C) O(k log n)
+D) O(n k)
+
+Q159. A problem is NP-complete if it is what?
+A) In NP and NP-hard @
+B) In P and NP-hard
+C) In P and also in NP only
+D) Outside NP and NP-hard
+
+Q160. Johnson's algorithm is mainly used for what?
+A) Maximum flow in bipartite graphs
+B) Minimum spanning tree in sparse graphs
+C) All-pairs shortest paths in sparse graphs @
+D) Single-source shortest paths in dense graphs
+
+Q161. Which of the following is an NP-complete problem?
+A) Binary search
+B) Sorting
+C) 3-SAT @
+D) 2-SAT
+
+Q162. Which of the following sorting algorithms is stable in its standard form?
+A) Selection sort
+B) Heap sort
+C) Quick sort
+D) Merge sort @
+
+Q163. What is the time complexity of the standard matrix multiplication of two n by n matrices?
+A) O(n^2.81)
+B) O(n log n)
+C) O(n^3) @
+D) O(n^2)
+
+Q164. The Master theorem applies to recurrences of which form?
+A) T(n) = f(n) with no recursive term
+B) T(n) = T(n-1) + f(n) for any function f
+C) T(n) = aT(n/b) + f(n) with a >= 1 and b > 1 @
+D) T(n) = T(n-1) + T(n-2) for all n
+
+Q165. Which recurrence cannot be solved directly by the Master theorem?
+A) T(n) = T(n/2) + 1
+B) T(n) = 4T(n/2) + n^2
+C) T(n) = T(n-1) + n @
+D) T(n) = 2T(n/2) + n
+
+Q166. What is the space complexity of recursive DFS on a graph with V vertices?
+A) O(log V) always
+B) O(V) @
+C) O(V^2)
+D) O(1)
+
+Q167. Which two schemes are well known for partitioning in quick sort?
+A) Lomuto and Hoare @
+B) Prim and Kruskal
+C) Floyd and Warshall
+D) Karp and Rabin
+
+Q168. How many comparisons are needed to find both minimum and maximum of n elements by pairing?
+A) About n
+B) About n log n
+C) About 2n
+D) About 3n/2 @
+
+Q169. What is the time complexity of the divide-and-conquer closest pair of points algorithm?
+A) O(n^2)
+B) O(n log n) @
+C) O(log n)
+D) O(n)
+
+Q170. What is the maximum number of nodes in a binary tree of height h, with the root at height 0?
+A) 2^(h+1) - 1 @
+B) 2^h
+C) 2h + 1
+D) h^2
+
+Q171. What is the time complexity of: for(i=1;i<=n;i++) for(j=1;j<=i;j++) {work}
+A) O(n log n)
+B) O(n^2) @
+C) O(n^3)
+D) O(n)
+
+Q172. What is the time complexity of Fibonacci using dynamic programming?
+A) O(log log n)
+B) O(n^2)
+C) O(2^n)
+D) O(n) @
+
+Q173. What does an approximation algorithm provide?
+A) A random answer with no guarantee
+B) An exact solution in exponential time
+C) A lower bound on running time
+D) A near-optimal solution in polynomial time @
+
+Q174. At each step, which vertex does Dijkstra's algorithm select?
+A) The vertex nearest to the source in number of edges only
+B) The unvisited vertex with the smallest tentative distance @
+C) The unvisited vertex with the most neighbours
+D) The vertex with the largest label
+
+Q175. Why are algorithms with O(2^n) time considered impractical for large inputs?
+A) They give incorrect answers
+B) Running time grows exponentially with input size @
+C) They cannot be implemented in code
+D) They always use too much memory
+
+Q176. Which notation represents an asymptotic lower bound?
+A) Big-Theta
+B) Little-o
+C) Big-O
+D) Big-Omega @
+
+Q177. How many comparisons does selection sort make for any input of n elements?
+A) n^2 / 4
+B) n log n
+C) n(n-1)/2 @
+D) n - 1
+
+Q178. What is the time complexity of counting sort for n elements in range 0 to k?
+A) O(n + k) @
+B) O(k log n)
+C) O(n * k)
+D) O(n log k)
+
+Q179. Which statement best defines the class P?
+A) Problems that have no known algorithm
+B) Problems solvable in polynomial time by a deterministic algorithm @
+C) Problems solvable in logarithmic space only
+D) Problems whose solutions can only be verified in exponential time
+
+Q180. What is the worst-case number of swaps made by selection sort?
+A) O(n) @
+B) O(n^2)
+C) O(n log n)
+D) O(log n)
+
+Q181. What is the auxiliary space complexity of merge sort on arrays?
+A) O(log n)
+B) O(n) @
+C) O(1)
+D) O(n^2)
+
+Q182. If doubling the input size makes an algorithm's running time about four times larger, what is the likely complexity?
+A) O(n^2) @
+B) O(n)
+C) O(n log n)
+D) O(log n)
+
+Q183. What does the time complexity of an algorithm primarily describe?
+A) The exact number of seconds taken on one particular computer
+B) The number of lines present in the program source code
+C) How the running time grows as the input size grows @
+D) The amount of disk space used by the compiled program
+
+Q184. What is the time complexity of inserting into a binary heap?
+A) O(n log n)
+B) O(n)
+C) O(log n) @
+D) O(1)
+
+Q185. Which statement is true?
+A) n^2 = O(n log n)
+B) n log n = O(n^2) @
+C) log n = Omega(n)
+D) n = Omega(n^2)
+
+Q186. The rod cutting problem is a classic example of which technique?
+A) Greedy method with sorting only
+B) Binary search
+C) Union-find
+D) Dynamic programming @
+
+Q187. What does binary search require in order to work?
+A) A collection stored as a linked list
+B) Any collection with unique values
+C) A sorted collection with random access @
+D) A collection of integers only
+
+Q188. In DFS of an undirected graph, which kinds of edges can occur?
+A) Tree edges and cross edges
+B) Only cross edges
+C) Forward edges and cross edges
+D) Tree edges and back edges @
+
+Q189. What is the preprocessing time of KMP for a pattern of length m?
+A) O(m) @
+B) O(n)
+C) O(m^2)
+D) O(2^m)
+
+Q190. Which is the correct ascending order of growth?
+A) log n, n log n, n, n^2
+B) n, log n, n log n, n^2
+C) log n, n, n log n, n^2 @
+D) n, n^2, log n, n log n
+
+Q191. The Ford-Fulkerson method computes what?
+A) Maximum flow in a network @
+B) All-pairs shortest paths
+C) Minimum spanning tree
+D) Topological order
+
+Q192. For very large n, which algorithm is faster: A with O(n log n) or B with O(n^2)?
+A) B
+B) Both are equal
+C) A @
+D) It cannot be determined by any means
+
+Q193. How does DP differ from divide and conquer?
+A) DP cannot store results
+B) DP subproblems overlap while D&C subproblems are mostly independent @
+C) DP always runs in linear time
+D) DP always uses recursion while D&C never does
+
+Q194. What is the time complexity of Huffman coding for n symbols using a min-heap?
+A) O(n log n) @
+B) O(2^n)
+C) O(n^2)
+D) O(n)
+
+Q195. Which subroutine must radix sort use on each digit to work correctly?
+A) A hash table of all digits
+B) Any unstable sort such as quick sort
+C) A binary search on every digit
+D) A stable sort such as counting sort @
+
+Q196. What is the solution of T(n) = 8T(n/2) + n^2?
+A) Theta(n^2)
+B) Theta(n^3) @
+C) Theta(n log n)
+D) Theta(n^2 log n)
+
+Q197. In any undirected graph, the sum of all vertex degrees equals what?
+A) 2E @
+B) E / 2
+C) E
+D) V + E
+
+Q198. How many edges are there in a complete undirected graph with n vertices?
+A) n - 1
+B) n(n+1)/2
+C) n^2
+D) n(n-1)/2 @
+
+Q199. The N-Queens problem is classically solved using which technique?
+A) Greedy method
+B) Radix sorting
+C) Hashing
+D) Backtracking @
+
+Q200. Dijkstra's shortest path algorithm follows which paradigm?
+A) Brute force
+B) Divide and conquer
+C) Backtracking
+D) Greedy method @

@@ -1,0 +1,1199 @@
+Q1. What does UML stand for?
+A) United Modular Logic
+B) Unified Modeling Language @
+C) Universal Machine Language
+D) Unique Model Library
+
+Q2. How does the IEEE define software engineering?
+A) The study of programming languages and syntax
+B) A systematic, disciplined, quantifiable approach @
+C) A branch of hardware design and wiring only
+D) An art of writing programs without any planning
+
+Q3. Which CMMI maturity level is called Defined?
+A) Level 1
+B) Level 3 @
+C) Level 5
+D) Level 2
+
+Q4. What is requirements traceability?
+A) Estimating the size of the requirements
+B) Counting the number of requirements only
+C) Tracking a requirement through its life @
+D) Deleting the old requirements from the SRS
+
+Q5. What is the typical length of a Scrum sprint?
+A) Six to twelve months
+B) One to four weeks @
+C) One to three days
+D) Exactly one day
+
+Q6. What are story points used for?
+A) Counting the lines of code in a story
+B) Recording the cost of each test case run
+C) Relative estimation of work effort @
+D) Measuring the number of users of a story
+
+Q7. What does the V-model emphasize?
+A) Frequent releases to the end users of it
+B) Risk analysis at every loop of the work
+C) Testing matched to each development phase @
+D) Daily meetings of the development team
+
+Q8. Which type of maintenance improves features or performance?
+A) Perfective maintenance @
+B) Preventive maintenance
+C) Corrective maintenance
+D) Adaptive maintenance
+
+Q9. What is a blue-green deployment?
+A) Two sets of requirements for a single product
+B) Two types of tests that are run at one time
+C) Two identical environments to reduce downtime @
+D) Two different teams who write the same code
+
+Q10. Which licence is a well-known copyleft open-source licence?
+A) GNU GPL @
+B) Proprietary EULA
+C) Shareware licence
+D) Trial license
+
+Q11. What does usability testing evaluate?
+A) How much memory the program takes
+B) How easy the software is to use @
+C) How fast the compiler runs
+D) How many modules the system has
+
+Q12. What does a state diagram model?
+A) Messages sent between different objects over time
+B) States of an object and its transitions @
+C) The deployment of the system on its servers
+D) Classes of the system and the links between them
+
+Q13. Which CMMI maturity level is called Optimizing?
+A) Level 3
+B) Level 5 @
+C) Level 2
+D) Level 1
+
+Q14. What is technical debt?
+A) A loan taken for the hardware of the team
+B) Future rework cost from quick shortcuts @
+C) Money borrowed to buy the software tools
+D) The salary that is paid to the dev team
+
+Q15. What does boundary value analysis test?
+A) Only values in the middle of a range
+B) Values at the edges of input ranges @
+C) Only invalid data types of inputs
+D) Only random values of a range
+
+Q16. Which of the following is a version control system?
+A) JPEG
+B) Git @
+C) TCP
+D) HTML
+
+Q17. How is cyclomatic complexity calculated from a flow graph with E edges and N nodes?
+A) E * N
+B) N - E
+C) E + N + 2
+D) E - N + 2 @
+
+Q18. What is static testing?
+A) Checking work products without running code @
+B) Executing the code with the chosen test inputs
+C) Testing only the hardware devices of a system
+D) Testing only the speed of the code at runtime
+
+Q19. What does the Dependency Inversion Principle state?
+A) Remove all of the dependencies from a program
+B) Depend on concrete classes, not on abstractions
+C) Invert all the dependencies between files
+D) Depend on abstractions, not on concrete classes @
+
+Q20. What does SRS stand for?
+A) Software Requirements Specification @
+B) Software Review Summary
+C) Structured Release Standard
+D) System Run-time Schedule
+
+Q21. What does integration testing focus on?
+A) Interfaces and interaction between modules @
+B) The marketing plan of the product that is built
+C) The user manual that comes with the system
+D) A single line of the code inside a module
+
+Q22. What is the purpose of the prototyping model?
+A) Reducing the testing effort of the project
+B) Building a working sample to clarify requirements @
+C) Documenting the design in great detail
+D) Delivering the final system in one single release
+
+Q23. What does a class diagram show?
+A) Flow of activities in a business process
+B) Classes, attributes, operations, relationships @
+C) Deployment of software on the hardware nodes
+D) Messages exchanged over a period of time
+
+Q24. In which phase are the needs of users gathered and analysed?
+A) Deployment
+B) Maintenance
+C) Requirements analysis @
+D) System testing
+
+Q25. What is branching in version control?
+A) Creating a parallel line of development @
+B) Merging all of the users into one account
+C) Deleting the old versions of the code
+D) Compiling the code on a branch office
+
+Q26. What does the Decorator pattern do?
+A) Creates objects of related families
+B) Restricts a class to one instance
+C) Adds behaviour to an object dynamically @
+D) Converts the interface of a class
+
+Q27. Which model is best for large, risky and complex projects?
+A) Waterfall model
+B) Spiral model @
+C) Big Bang model
+D) Build and fix model
+
+Q28. Which technique helps a team find the root cause of defects?
+A) Feature toggling of the product
+B) Code obfuscation of the product
+C) Random guessing at the cause
+D) Root cause analysis @
+
+Q29. What does a Gantt chart show?
+A) Classes of a system and the links among them
+B) Project tasks scheduled as bars over time @
+C) Flow of data between the processes of a system
+D) States of an object during its entire life
+
+Q30. What are the two main parts of a client-server architecture?
+A) Clients requesting services from servers @
+B) A compiler that is paired with a debugger
+C) Two servers that are copying data to each other
+D) Two clients that are sharing a single printer
+
+Q31. What is the product backlog?
+A) The plan of the project for the whole year
+B) The list of defects found by the testers
+C) An ordered list of work items for the product @
+D) The set of items chosen for one sprint
+
+Q32. What does statement coverage ensure?
+A) Every variable has a value assigned once
+B) Every statement is executed at least once @
+C) Every decision outcome is exercised once
+D) Every path in the code is executed once
+
+Q33. What is the purpose of a software audit?
+A) Selling the software to the new users
+B) Installing the software at the customer site
+C) Writing the new features of the software
+D) Checking compliance with standards @
+
+Q34. Which integration approach uses drivers?
+A) Bottom-up integration @
+B) Stub-based integration
+C) Incremental integration only
+D) Top-down integration
+
+Q35. What is the Definition of Done in Scrum?
+A) A shared set of criteria for finished work @
+B) A list of the members who have finished work
+C) A date on which the whole project is closed
+D) A budget that is agreed for the sprint
+
+Q36. What is regression testing?
+A) Testing the system under a very heavy load
+B) Testing the system for the very first time only
+C) Re-testing after changes to check nothing broke @
+D) Testing only the new features that were added
+
+Q37. What are microservices?
+A) Small, independently deployable services @
+B) A type of small table in the database
+C) A set of tiny hardware devices at a site
+D) One large single deployable program only
+
+Q38. What does COCOMO estimate?
+A) Software development effort and cost @
+B) The speed of the final software
+C) The size of the user community
+D) The number of defects after release
+
+Q39. What is a software prototype mainly used to evaluate?
+A) The speed of the final database system
+B) The legal rights of the final product
+C) Requirements and the user interface @
+D) The cost of the final hardware system
+
+Q40. What is abstraction in design?
+A) Hiding unnecessary details, showing essentials @
+B) Removing all of the interfaces of the system
+C) Combining all details into one big module
+D) Making all of the data public to the users
+
+Q41. Which of these is part of software, besides programs?
+A) Documentation and data @
+B) Only the compiler used
+C) Only the user's computer
+D) Only hardware drivers
+
+Q42. Which model produces working software only late in the project?
+A) Waterfall model @
+B) Kanban
+C) Extreme Programming
+D) Scrum
+
+Q43. What does a use case diagram show?
+A) Actors and their interactions with the system @
+B) Classes and their attributes in the system
+C) States of an object and its transitions
+D) Objects and messages over a time line
+
+Q44. What is the term for the number of defects per thousand lines of code?
+A) Code coverage
+B) Defect density @
+C) Velocity
+D) Cyclomatic number
+
+Q45. Which integration approach uses stubs?
+A) Bottom-up integration
+B) Regression integration
+C) Big bang integration only
+D) Top-down integration @
+
+Q46. Which review technique is the most formal?
+A) Inspection @
+B) Pair review
+C) Walkthrough
+D) Informal chat
+
+Q47. Which of these is a software quality attribute in ISO 9126?
+A) Maintainability @
+B) Profitability
+C) Popularity
+D) Availability of staff
+
+Q48. What does the extend relationship in use cases mean?
+A) Actors are merged into one single actor
+B) Behaviour is always included in a base case
+C) Use cases are deleted from the diagram
+D) Optional behaviour is added to a base use case @
+
+Q49. What is black box testing?
+A) Testing only the hardware of the system
+B) Testing only the performance of the system
+C) Testing functions without seeing internal code @
+D) Testing with full knowledge of the internal code
+
+Q50. Which type of maintenance adapts software to a new environment?
+A) Preventive maintenance
+B) Corrective maintenance
+C) Adaptive maintenance @
+D) Perfective maintenance
+
+Q51. What is DevOps?
+A) A type of software testing technique
+B) A culture joining development and operations @
+C) A model that belongs to the waterfall family
+D) A tool used for drawing system diagrams
+
+Q52. In UML, what is composition?
+A) A message passed between two running objects
+B) A strong whole-part relationship @
+C) A weak link between two unrelated classes
+D) An inheritance link between two classes
+
+Q53. What are the three modes of the basic COCOMO model?
+A) Small, large and huge projects
+B) Static, dynamic and hybrid projects
+C) Organic, semi-detached and embedded @
+D) Simple, medium and complex projects
+
+Q54. Which is a requirements elicitation technique?
+A) Interviews with stakeholders @
+B) Load testing of servers
+C) Code reviews of modules
+D) Regression testing of builds
+
+Q55. What are the three sides of the project management triangle?
+A) Scope, time and cost @
+B) Design, code and test
+C) People, tools and rules
+D) Risk, quality and size
+
+Q56. What is refactoring?
+A) Restructuring code without changing behaviour @
+B) Adding new features to the existing code
+C) Converting the code into another language
+D) Deleting the whole code and rewriting it again
+
+Q57. Which activity is the main focus of the Spiral model?
+A) Code reuse
+B) User documentation
+C) Risk analysis @
+D) Daily stand-up meetings
+
+Q58. What is the order of steps in Test-Driven Development (TDD)?
+A) Deploy it, write a test, then write the code
+B) Refactor first, deploy it, then write a test
+C) Write a failing test, code, then refactor @
+D) Write code, write a test, then deploy it
+
+Q59. What is the purpose of an issue tracker such as Jira?
+A) Printing the documents of a project
+B) Designing the hardware of a project
+C) Compiling the source code of a project
+D) Tracking tasks and defects @
+
+Q60. Which of these is a functional requirement?
+A) The system shall load pages within two seconds
+B) The system shall run on three browsers
+C) The system shall be available 99.9 percent of time
+D) The system shall let users reset passwords @
+
+Q61. What does time-boxing mean?
+A) Estimating the cost in dollars per box
+B) Delaying the activity until it is needed
+C) Removing the time limits from activities
+D) Fixing a set period of time for an activity @
+
+Q62. Who performs acceptance testing?
+A) The compiler of the language
+B) The hardware vendor
+C) The customer or end users @
+D) The database administrator
+
+Q63. What is the main responsibility of the Product Owner?
+A) Writing all the code of the whole product
+B) Testing every build that is made for the product
+C) Removing obstacles for the team every day
+D) Managing the backlog and its priorities @
+
+Q64. What is a code smell?
+A) A compile-time error found in the code
+B) A symptom of a deeper design problem @
+C) A missing semicolon at the end of a line
+D) A virus that was found in the source code
+
+Q65. Who proposed the Spiral model?
+A) Barry Boehm @
+B) Ivar Jacobson
+C) Winston Royce
+D) Kent Beck
+
+Q66. What is a driver in testing?
+A) A report of the defects found
+B) A dummy module that calls the module under test @
+C) A device controller of the hardware
+D) A dummy module called by the module under test
+
+Q67. What does coupling measure?
+A) The relatedness of elements in a module
+B) The speed of execution of a module
+C) The number of lines in a module
+D) The interdependence between modules @
+
+Q68. When is the Waterfall model most suitable?
+A) When requirements change every week
+B) When the product is only a small prototype
+C) When users cannot be contacted at all
+D) When requirements are clear and stable @
+
+Q69. What is the purpose of the sprint review?
+A) To demonstrate the increment @
+B) To plan the work of the next release
+C) To assign blame for the defects found
+D) To estimate the budget of the project
+
+Q70. What is the purpose of the sprint retrospective?
+A) To test the final build of the whole sprint
+B) To reflect on how the team can improve @
+C) To show the finished product to customers
+D) To write the requirements of the next sprint
+
+Q71. What does unit testing focus on?
+A) The whole system as one single block
+B) The acceptance of the system by end users
+C) The interfaces between modules
+D) Individual components or functions @
+
+Q72. What is the main purpose of software testing?
+A) To reduce the number of the developers
+B) To find defects and check requirements @
+C) To write the code of the software faster
+D) To prove the software has no defects at all
+
+Q73. Which of the following is a software metric?
+A) Lines of code @
+B) Number of offices
+C) Salary of the manager
+D) Cost of the hardware only
+
+Q74. Which agile principle is correct?
+A) Deliver working software only once at the very end
+B) Avoid talking to customers during development
+C) Welcome changing requirements, even late @
+D) Freeze all the requirements before coding starts
+
+Q75. What does the Open/Closed Principle state?
+A) Open for all changes and all users
+B) Open for extension but closed for modification @
+C) Closed for all users and all changes
+D) Open for modification but closed for extension
+
+Q76. What does velocity measure in Scrum?
+A) The number of defects found per module
+B) The speed of the application at runtime
+C) The lines of code written per hour
+D) Work a team completes per sprint @
+
+Q77. Which CMMI maturity level is called Initial?
+A) Level 4
+B) Level 5
+C) Level 3
+D) Level 1 @
+
+Q78. What is the purpose of requirements validation?
+A) To check that requirements are correct and complete @
+B) To write the code that meets the requirements
+C) To test the finished software product in the field
+D) To estimate the final cost of the whole project
+
+Q79. What is a baseline schedule?
+A) The latest delay that occurred in the project
+B) The list of the tools that are used
+C) The salary list of all the project team
+D) The approved plan used to measure progress @
+
+Q80. What is a baseline in configuration management?
+A) The first draft that nobody has reviewed
+B) A formally reviewed and agreed version @
+C) The last version that failed all the testing
+D) The cheapest version that is made of a product
+
+Q81. Which IEEE standard is associated with SRS documents?
+A) IEEE 830 @
+B) IEEE 1394
+C) IEEE 754
+D) IEEE 802.3
+
+Q82. What is the critical path in a project network?
+A) The path that has the cheapest tasks only
+B) The path that has the fewest team members
+C) The longest path deciding the project duration @
+D) The shortest path through the project network
+
+Q83. What is the difference between verification and validation?
+A) Verification: built right; validation: right product @
+B) Both are carried out only after the release
+C) Both only check the cost of the product built
+D) Verification: right product; validation: built right
+
+Q84. What is smoke testing?
+A) A quick check that basic functions work @
+B) A test of the documents of the system
+C) A test of the hardware when it gets hot
+D) A detailed test of every single feature
+
+Q85. What happens to a throwaway prototype?
+A) It is converted directly into the final product
+B) It is discarded after requirements are understood @
+C) It is delivered to the customer as the final system
+D) It is stored as the system documentation
+
+Q86. In which year was the Agile Manifesto published?
+A) 2001 @
+B) 1985
+C) 1991
+D) 2011
+
+Q87. What is a Work Breakdown Structure (WBS)?
+A) A list of the defects found in the project
+B) A chart of the salaries paid to the team
+C) A hierarchical breakdown of project work @
+D) A diagram of the network of the system
+
+Q88. What is software configuration management?
+A) Estimating the cost of the project team
+B) Configuring the hardware of the developers
+C) Controlling changes to software products @
+D) Setting the colours of the user interface
+
+Q89. What is a main benefit of delivering software in short iterations?
+A) Lower documentation for all projects always
+B) Early feedback from users @
+C) No need for any testing at all
+D) No changes can ever occur
+
+Q90. What does a test case typically include?
+A) Only the date on which the test is run
+B) Only the name of the person who tests
+C) Only the final count of the bugs that remain
+D) Inputs, conditions and expected results @
+
+Q91. For an input range of 1 to 100, which set is typical for boundary value testing?
+A) 0, 1, 100, 101 @
+B) 1, 50, 100 only
+C) -100, 0, 100, 200
+D) 10, 20, 30, 40
+
+Q92. What does DRY stand for in software design?
+A) Design Right Yearly
+B) Do Repeat Yourself
+C) Don't Repeat Yourself @
+D) Data Reuse Yield
+
+Q93. Which sequence correctly lists the basic SDLC phases?
+A) Requirements, design, implementation, testing, maintenance @
+B) Coding, requirements, maintenance, design, testing
+C) Testing, coding, design, requirements, maintenance
+D) Design, requirements, testing, coding, maintenance
+
+Q94. Which deliverable is produced at the end of the design phase?
+A) The test report
+B) The design document @
+C) The user manual
+D) The final executable
+
+Q95. What does an activity diagram model?
+A) Hardware layout of the system
+B) Workflow of activities @
+C) Structure of the database
+D) Hierarchy of the classes
+
+Q96. Which is a correct order in a typical defect life cycle?
+A) New, assigned, fixed, retested, closed @
+B) Assigned, closed, new, fixed, retested
+C) Closed, new, fixed, assigned, retested
+D) Fixed, new, closed, retested, assigned
+
+Q97. What is continuous integration?
+A) Integrating the hardware parts of the system
+B) Integrating all of the modules at the very end
+C) Integrating only the user interface modules
+D) Frequently merging code with automated tests @
+
+Q98. What is the cyclomatic complexity of a flow graph with 9 edges and 7 nodes?
+A) 14
+B) 16
+C) 2
+D) 4 @
+
+Q99. What is planning poker used for?
+A) Testing the code of the user stories
+B) Estimating the effort of user stories @
+C) Choosing the members of the team
+D) Deciding the colours of the interface
+
+Q100. What does a burndown chart show?
+A) Cost of the project over time
+B) Team members over time
+C) Remaining work over time @
+D) Defects found over time
+
+Q101. What does SDLC stand for?
+A) System Data Life Control
+B) Structured Development Language Cycle
+C) Software Development Life Cycle @
+D) Software Design Logic Cycle
+
+Q102. What does the Liskov Substitution Principle state?
+A) Classes must never inherit from other classes
+B) Objects must be copied before they are used
+C) Subtypes must be usable in place of base types @
+D) Base types must be usable in place of any file
+
+Q103. What does the Singleton pattern ensure?
+A) Only one instance of a class exists @
+B) An object is copied every time it is used
+C) Many instances of a class exist at once
+D) A class cannot create any object
+
+Q104. What does the include relationship in use cases mean?
+A) The use cases are completely unrelated
+B) The base use case optionally adds behaviour
+C) The actors inherit from one another
+D) The base use case always uses another use case @
+
+Q105. What is component-based development?
+A) Writing every single module from scratch
+B) Using only one large and single module
+C) Building systems by reusing components @
+D) Building systems that have no interfaces
+
+Q106. What is the usual order of risk management steps?
+A) Analyse, close, plan, monitor
+B) Plan, monitor, identify, close
+C) Identify, analyse, plan, monitor @
+D) Monitor, plan, analyse, identify
+
+Q107. Which type of maintenance fixes bugs found after release?
+A) Preventive maintenance
+B) Adaptive maintenance
+C) Perfective maintenance
+D) Corrective maintenance @
+
+Q108. What does the Strategy pattern allow?
+A) Creating exactly one object for the whole system
+B) Switching between interchangeable algorithms @
+C) Adding a new method to already compiled classes
+D) Converting one interface into another interface
+
+Q109. What is exploratory testing?
+A) Simultaneous learning, test design, execution @
+B) Testing that is performed only by compilers
+C) Testing of the hardware by the vendor
+D) Testing with a fully scripted plan only
+
+Q110. Which statement describes the Rational Unified Process (RUP)?
+A) Used only for very small projects
+B) Based only on pair programming
+C) Sequential with no feedback between phases
+D) Iterative and driven by use cases @
+
+Q111. What is ISO 9001?
+A) A standard for quality management @
+B) A programming language used for the web
+C) A tool that is used for drawing diagrams
+D) A protocol used by network devices
+
+Q112. Who wrote The Mythical Man-Month?
+A) Martin Fowler
+B) Barry Boehm
+C) Fred Brooks @
+D) Grady Booch
+
+Q113. What is deployment?
+A) Drawing the diagrams of the software
+B) Writing the requirements of the software
+C) Designing the database of the software
+D) Making the software available for use @
+
+Q114. Which combination marks a good design?
+A) High cohesion and high coupling
+B) Low cohesion and low coupling
+C) Low cohesion and high coupling
+D) High cohesion and low coupling @
+
+Q115. What is white box testing?
+A) Testing with knowledge of the internal code @
+B) Testing only through the user interface
+C) Testing without any knowledge of the code
+D) Testing only the documents of the project
+
+Q116. What is mutation testing?
+A) Changing the requirements while testing runs
+B) Deleting the test cases that are failing
+C) Introducing small changes to check test quality @
+D) Testing the system on hardware that mutates
+
+Q117. What does cyclomatic complexity measure?
+A) The number of users who run the code daily
+B) The number of lines of code in a program
+C) The number of classes that the code contains
+D) The number of independent paths in code @
+
+Q118. Which value is stated in the Agile Manifesto?
+A) Comprehensive documentation over working software
+B) Individuals and interactions over processes and tools @
+C) Contract negotiation over customer collaboration
+D) Following a plan over responding to change
+
+Q119. What is a drawback of using lines of code (LOC) as a size measure?
+A) It cannot be counted by any tool at all
+B) It depends on the programming language @
+C) It measures only the design phase work
+D) It is always the same for all languages
+
+Q120. What does Brooks' Law state?
+A) Adding people to a late project makes it faster
+B) Adding tests to a project makes it shorter
+C) Adding people to a late project makes it later @
+D) Removing tools from a project makes it cheaper
+
+Q121. How does the cost of fixing a defect change through the life cycle?
+A) It increases in the later phases @
+B) It is zero after the release
+C) It decreases in the later phases
+D) It stays the same in all phases
+
+Q122. What is the difference between aggregation and composition?
+A) In composition, parts are shared by many wholes
+B) In aggregation, parts are always destroyed together
+C) They are exactly the same relationship
+D) In composition, parts cannot exist without the whole @
+
+Q123. What is the difference between severity and priority of a defect?
+A) Severity is impact, priority is fixing urgency @
+B) They both mean the time of finding the defect
+C) Severity is urgency, priority is the impact
+D) They both mean the cost of fixing the defect
+
+Q124. What is Scrum?
+A) A tool for drawing UML diagrams
+B) A language for writing test cases
+C) An agile framework that works in sprints @
+D) A sequential model with strict phases
+
+Q125. Which are the three roles in Scrum?
+A) Analyst, Designer and Programmer of code
+B) Manager, Tester and Customer of project
+C) Product Owner, Scrum Master and Team @
+D) Architect, Auditor and Release Engineer
+
+Q126. What does availability of a system depend on?
+A) The size of the source code of the system
+B) Uptime compared with total operating time @
+C) The number of the developers on the project
+D) The colours that are used in the interface
+
+Q127. What is an epic in agile?
+A) A report that shows the sprint velocity
+B) A meeting that is held at the sprint start
+C) A large story split into smaller stories @
+D) A very small bug found during the testing
+
+Q128. What does CMMI stand for?
+A) Code Maintenance and Monitoring Index
+B) Central Management of Modules and Interfaces
+C) Capability Maturity Model Integration @
+D) Computer Method for Machine Integration
+
+Q129. What is the key feature of Rapid Application Development (RAD)?
+A) Very long planning and design phases
+B) Testing only after the full system is built
+C) Strict sequential phases with sign-offs
+D) Short development cycles and component reuse @
+
+Q130. What is a major weakness of the Waterfall model?
+A) It needs daily meetings with the customer
+B) It cannot be used for documentation
+C) Late changes in requirements are hard to handle @
+D) It needs too many prototypes of the system
+
+Q131. Which of these is a popular continuous integration server?
+A) Photoshop
+B) Excel
+C) Notepad
+D) Jenkins @
+
+Q132. What is a pull request?
+A) A proposal to merge changes for review @
+B) A request to delete the whole repository
+C) A bug report that is sent to the customer
+D) A request to download the whole internet
+
+Q133. What does a functional requirement describe?
+A) How fast the system must run
+B) How secure the system must be
+C) What the system should do @
+D) How the system must look
+
+Q134. When does a merge conflict occur?
+A) When two branches have different names
+B) When the code has no comments in it
+C) When changes to the same lines overlap @
+D) When the network is not available
+
+Q135. What does branch coverage ensure?
+A) Each line is printed once in the log file
+B) Each module is compiled once by the tool
+C) Each class is instantiated once at runtime
+D) Each decision outcome is exercised once @
+
+Q136. Who is a stakeholder in a project?
+A) Only the programmers who write the project code
+B) Only the testers who test the project builds
+C) Only the owner of the company that runs it
+D) Anyone affected by or interested in the project @
+
+Q137. What is equivalence partitioning?
+A) Dividing the source code into equal parts
+B) Testing every possible input value one by one
+C) Testing only the largest input values given
+D) Dividing inputs into classes that behave alike @
+
+Q138. What is a Minimum Viable Product (MVP)?
+A) A test plan that covers the whole product
+B) The final product that has all the features
+C) A document that describes the requirements
+D) A basic version released for feedback @
+
+Q139. What is stress testing?
+A) Testing the system only on one machine
+B) Testing the system with no users
+C) Testing the system beyond its normal limits @
+D) Testing the system under its expected load
+
+Q140. What is a code review?
+A) Examination of source code by peers @
+B) Compilation of source code by a tool
+C) Deployment of code to a server
+D) Deletion of unused code by a tool
+
+Q141. What is the difference between quality assurance and quality control?
+A) They are exactly the same activity
+B) QA tests the code, QC writes the code
+C) QA is product-oriented, QC is process-oriented
+D) QA is process-oriented, QC is product-oriented @
+
+Q142. What is a feature toggle?
+A) A switch that enables or disables a feature @
+B) A way of deleting the old features of a product
+C) A button found on the keyboard of a developer
+D) A tool that is used for measuring code coverage
+
+Q143. What is a context diagram?
+A) A diagram of the network of the system
+B) A diagram that lists all classes of a system
+C) The highest-level (level 0) DFD @
+D) A diagram that lists all database tables
+
+Q144. What is the main idea of Kanban?
+A) Fixed length sprints with sprint planning
+B) Detailed upfront design of all the features
+C) Long phases of requirements gathering first
+D) Visualizing work and limiting work in progress @
+
+Q145. What is a software process?
+A) A tool that is used for testing software
+B) A program that is running on a server
+C) A hardware part of the computer system
+D) A set of activities that produce software @
+
+Q146. What does security testing look for?
+A) Missing colours in the interface
+B) Vulnerabilities in the system @
+C) Slow database queries only
+D) Spelling errors in the user manual
+
+Q147. What is the purpose of a build tool such as Maven or Gradle?
+A) Estimating the project cost from the code
+B) Drawing UML diagrams from the written code
+C) Writing the test cases for the written code
+D) Automating compiling and packaging @
+
+Q148. What are acceptance criteria?
+A) A list of the tools that are used for tests
+B) Rules for naming the variables in the code
+C) Conditions a story must meet to be accepted @
+D) Policies on the holidays of the team members
+
+Q149. What does the Scrum Master do?
+A) Writes the requirements of the project
+B) Approves the final budget of the project
+C) Facilitates the team and removes obstacles @
+D) Decides the priorities of the backlog items
+
+Q150. What does an Entity Relationship Diagram (ERD) model?
+A) States of a running program
+B) Flow of processes in an organisation
+C) Messages passed between components
+D) Data entities and their relationships @
+
+Q151. What is encapsulation?
+A) Splitting a program into separate files
+B) Bundling data with the methods that use it @
+C) Making all the data visible to the outside
+D) Copying code from one class to another
+
+Q152. What does cohesion measure?
+A) How much modules depend on one another
+B) How closely a module's elements are related @
+C) How many modules a whole project contains
+D) How fast a module runs on the hardware
+
+Q153. What is dynamic testing?
+A) Reading the source code on paper
+B) Drawing diagrams of the design
+C) Testing by executing the code @
+D) Reviewing the documents only
+
+Q154. In PERT, how is the expected time computed from O, M and P?
+A) (O + M + P) / 3
+B) O + M + P
+C) (O + P) / 2
+D) (O + 4M + P) / 6 @
+
+Q155. Which format is commonly used for a user story?
+A) As a role, I want a goal so that a benefit @
+B) If condition, then action, else result
+C) Given a state, run a loop until done
+D) The system shall do an action within time
+
+Q156. What is the main characteristic of the Waterfall model?
+A) Work is done only in prototypes by users
+B) Phases are repeated in short cycles with feedback
+C) All phases are carried out at the same time
+D) Phases are completed sequentially, one after another @
+
+Q157. What is an actor in a use case diagram?
+A) A module of the source code of the system
+B) An external entity using the system @
+C) A database table that belongs to the system
+D) A class that lives inside of the system
+
+Q158. What is a stub in testing?
+A) A dummy module that replaces a calling module
+B) A dummy module that replaces a called module @
+C) A test that always passes
+D) A report of the defects found
+
+Q159. What is the main goal of software project management?
+A) Writing all the project code by a single person
+B) Delivering software on time, in budget and quality @
+C) Reducing the number of test cases in every phase
+D) Avoiding all of the meetings with the customers
+
+Q160. Which is the strongest (best) type of cohesion?
+A) Temporal cohesion
+B) Coincidental cohesion
+C) Functional cohesion @
+D) Logical cohesion
+
+Q161. What does a sequence diagram show?
+A) Entities that are stored in a database
+B) Hardware nodes that belong to the system
+C) Interaction between objects over time @
+D) Structure of the classes of the system
+
+Q162. What does it mean when software is portable?
+A) It can only ever run on a single machine
+B) It must always be carried on a USB drive
+C) It has no need of any operating system at all
+D) It can be moved to another environment easily @
+
+Q163. Which of these is a non-functional requirement?
+A) The system shall store customer addresses
+B) The system shall let users reset passwords
+C) The system shall print monthly invoices
+D) The system shall respond within two seconds @
+
+Q164. What characterizes the Big Bang model?
+A) Testing that is carried out at each phase end
+B) Frequent risk analysis in each loop of work
+C) Detailed planning of every module at first
+D) Little planning, with coding started at once @
+
+Q165. Which is the worst (tightest) type of coupling?
+A) Content coupling @
+B) Message coupling
+C) Stamp coupling
+D) Data coupling
+
+Q166. What do function points measure?
+A) The number of lines of code in a program
+B) The functionality delivered to the user @
+C) The number of the testers who are needed
+D) The speed of the processor that is used
+
+Q167. What is risk mitigation?
+A) Reducing the probability or impact of a risk @
+B) Transferring the project to another team
+C) Increasing the impact of the risk further
+D) Ignoring the risk until it actually occurs
+
+Q168. What is a commit in Git?
+A) A recorded snapshot of changes @
+B) A deletion of the whole repository
+C) A copy of the code on a USB drive
+D) A list of the users of the repository
+
+Q169. What is the difference between alpha and beta testing?
+A) Alpha tests hardware, beta tests software
+B) Alpha tests the code, beta tests the cost
+C) Alpha is done in-house, beta by external users @
+D) Alpha is done by customers, beta by developers
+
+Q170. What does the Single Responsibility Principle state?
+A) A class should have exactly one method only
+B) A class should have one reason to change @
+C) A class should have only one object at a time
+D) A class should have no dependencies at all
+
+Q171. What does the incremental model deliver?
+A) The whole system in a single final release
+B) Only a prototype of the system for feedback
+C) Only the design documents for each phase
+D) The system in successive working parts @
+
+Q172. What is pair programming?
+A) A developer working with a customer on budget
+B) Two developers sharing one workstation @
+C) Two teams working on two separate products
+D) One developer reviewing code a month later
+
+Q173. What does a deployment diagram show?
+A) Sequence of messages between two objects
+B) Hardware nodes with their software @
+C) Classes and their inheritance links
+D) States of an object during its whole life
+
+Q174. What is reverse engineering?
+A) Analysing software to recover its design @
+B) Deleting software from a computer
+C) Writing software from the requirements
+D) Testing software using random inputs
+
+Q175. What is a design pattern?
+A) A rule that is used for naming variables in code
+B) A type of test that is used for a user interface
+C) A reusable solution to a common problem @
+D) A diagram that shows the database of a system
+
+Q176. What does MTBF stand for?
+A) Maximum Time Before Fixing
+B) Mean Time Between Failures @
+C) Minimum Test Before Finishing
+D) Mean Task Backlog Factor
+
+Q177. What is a monolithic architecture?
+A) The application has no user interface at all
+B) The application is split into many small services
+C) The application is deployed as a single unit @
+D) The application runs without needing a server
+
+Q178. What does a Data Flow Diagram (DFD) show?
+A) The layout of tables in a database
+B) The flow of control between classes
+C) The flow of data between processes @
+D) The timing of messages between objects
+
+Q179. What is slack (float) of an activity?
+A) Time that is spent on testing the activity
+B) Time it can slip without delaying the project @
+C) Time at which the activity is first started
+D) Time that is lost by errors in the activity
+
+Q180. What does the Adapter pattern do?
+A) Notifies many objects about a state change
+B) Creates a single instance of a class
+C) Adds responsibilities to an object at runtime
+D) Converts one interface into another expected one @
+
+Q181. How is risk exposure calculated?
+A) Impact of the risk divided by its cost
+B) Probability of the risk plus its impact
+C) Cost of the risk minus its probability
+D) Probability of the risk times its impact @
+
+Q182. What does the Factory pattern do?
+A) Deletes the objects that are no longer needed
+B) Creates objects without naming the exact class @
+C) Connects the objects through a network link
+D) Copies the state of an object that is running
+
+Q183. What are the three parts of the MVC architecture?
+A) Method, Variable and Constant
+B) Model, View and Controller @
+C) Memory, Visual and Compiler
+D) Module, Version and Class
+
+Q184. What is a benefit of software reuse?
+A) Lower development cost and time @
+B) No need for any testing
+C) More defects in each module
+D) Always larger source code size
+
+Q185. What is the main aim of a feasibility study?
+A) To write the final code of the project
+B) To decide whether the project is worth doing @
+C) To train the users of the project
+D) To test the user interface of the project
+
+Q186. What is a software requirement baseline used for?
+A) Controlling changes to agreed requirements @
+B) Measuring the speed of the final software
+C) Deleting the requirements that are old
+D) Estimating the cost of the hardware used
+
+Q187. Which of these is a practice of Extreme Programming (XP)?
+A) Formal inspections only
+B) Gantt chart scheduling
+C) Big bang integration
+D) Pair programming @
+
+Q188. Which is a characteristic of a good SRS?
+A) Vague and flexible
+B) Incomplete and short
+C) Technical and ambiguous
+D) Unambiguous and verifiable @
+
+Q189. What does performance testing check?
+A) Correctness of the business rules
+B) Colours and fonts of the interface
+C) The legal rights of the software
+D) Speed and responsiveness under load @
+
+Q190. How long is a Daily Scrum meeting intended to last?
+A) About 30 hours
+B) About 2 hours
+C) About 1 day
+D) About 15 minutes @
+
+Q191. What is software architecture?
+A) The high-level structure of the system @
+B) The list of all the variables in a program
+C) The schedule that is followed by the team
+D) The set of tests that are used on a system
+
+Q192. What is the sprint backlog?
+A) The list of risks of the entire project
+B) The list of all features of the product
+C) The items selected for the current sprint @
+D) The record of meetings held in the sprint
+
+Q193. What does reliability mean for software?
+A) Size of the source code of the software
+B) Number of the features in the software
+C) Probability of failure-free operation @
+D) Speed of the user interface of software
+
+Q194. Which are the four types of software maintenance?
+A) Hardware, software, data and people maintenance
+B) Initial, middle, final and extra maintenance
+C) Planned, urgent, daily and yearly maintenance
+D) Corrective, adaptive, perfective and preventive @
+
+Q195. What does an economic feasibility study check?
+A) Whether the team knows the technology
+B) Whether the benefits outweigh the costs @
+C) Whether the system will fit in a room
+D) Whether the schedule has any delay
+
+Q196. What is a layered architecture?
+A) A system organized into stacked layers @
+B) A system made only of equal peer nodes
+C) A system that is only a set of databases
+D) A system that is a single block with no parts
+
+Q197. What does Docker provide?
+A) Drawing of the class diagrams
+B) Containerization of applications @
+C) Estimation of the project costs
+D) Version control of the documents
+
+Q198. What does system testing check?
+A) The complete system against requirements @
+B) Only the user interface colours of the system
+C) Only a single module of the entire system
+D) Only the database part of the entire system
+
+Q199. When is prototyping especially helpful?
+A) When the requirements are completely fixed
+B) When no users are available at all
+C) When the requirements are unclear @
+D) When the product is already finished
+
+Q200. What does the Observer pattern define?
+A) A way of creating a copy of an object quickly
+B) A way of hiding a class from all the others
+C) A one-to-many dependency with notifications @
+D) A one-to-one link in which no updates are sent

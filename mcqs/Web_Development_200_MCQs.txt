@@ -1,0 +1,1199 @@
+Q1. What is Vue.js?
+A) A CSS library for styling components
+B) A progressive JavaScript framework @
+C) A document database for web storage
+D) A lightweight web server for Node apps
+
+Q2. What is the difference between == and === in JavaScript?
+A) == compares only the type of both sides
+B) === compares both value and type @
+C) There is no difference between the two
+D) === compares the value only and not the type
+
+Q3. Which flex property aligns items along the main axis?
+A) justify-content @
+B) main-align
+C) align-content-main
+D) flex-align
+
+Q4. Which pseudo-class applies when the mouse is over an element?
+A) :focus
+B) :hover @
+C) :active
+D) :over
+
+Q5. What does the child combinator (>) select?
+A) Direct children only @
+B) The parent element
+C) All descendants
+D) Only the next sibling
+
+Q6. What does the colspan attribute do?
+A) Sets the colour of a column
+B) Sets the width of a column
+C) Merges a cell across several rows
+D) Merges a cell across several columns @
+
+Q7. What does the rowspan attribute do?
+A) Sets the height of a row
+B) Sets the colour of a row
+C) Merges a cell across several columns
+D) Merges a cell across several rows @
+
+Q8. How are CSS custom properties (variables) declared?
+A) With a dollar sign such as $main-color
+B) With an at sign such as @main-color
+C) With a hash such as #main-color
+D) With a double dash such as --main-color @
+
+Q9. What is the front end of a website?
+A) The database that stores the site data
+B) The hosting company that serves the site
+C) The server hardware that runs the site
+D) The part that users see and use @
+
+Q10. What is JavaScript mainly used for on the web?
+A) Styling the layout of pages
+B) Defining the structure of pages
+C) Storing data on a server only
+D) Adding interactivity to web pages @
+
+Q11. Which attribute of the anchor tag specifies the link destination?
+A) link
+B) href @
+C) src
+D) target
+
+Q12. CSS Grid is mainly designed for which kind of layout?
+A) Only table layout
+B) One-dimensional layout
+C) Only text layout
+D) Two-dimensional layout @
+
+Q13. Which tag defines a table header cell?
+A) <hd>
+B) <th> @
+C) <td>
+D) <thead>
+
+Q14. What does HTTP status code 404 mean?
+A) Moved Permanently
+B) Not Found @
+C) Bad Request
+D) Forbidden
+
+Q15. Which form method sends data in the request body?
+A) READ
+B) URL
+C) POST @
+D) GET
+
+Q16. Which HTTP method removes a resource?
+A) CLEAR
+B) REMOVE
+C) DELETE @
+D) DROP
+
+Q17. Which element allows multi-line text input?
+A) <multiline>
+B) <input type="text">
+C) <textarea> @
+D) <textbox>
+
+Q18. Which tag plays video natively in HTML5?
+A) <video> @
+B) <media>
+C) <movie>
+D) <play>
+
+Q19. What does overflow: hidden do?
+A) Clips content that exceeds the box @
+B) Shows scrollbars on the box always
+C) Moves content outside of the page
+D) Shrinks the content to fit the box
+
+Q20. What is web hosting?
+A) A service that stores website files online @
+B) A language for writing structured pages
+C) A browser feature for saving bookmarks
+D) A tool for designing page layouts visually
+
+Q21. What does the map() method return?
+A) The first item that passes a given test
+B) Nothing, it only loops over every item
+C) A single value accumulated from all items
+D) A new array with a function applied to items @
+
+Q22. Which HTML tag is used to display an image?
+A) <image>
+B) <img> @
+C) <pic>
+D) <src>
+
+Q23. What is cross-site scripting (XSS)?
+A) Guessing passwords using a list of words
+B) Injecting malicious scripts into pages @
+C) Stealing a database file directly from disk
+D) Flooding a server with a huge number of requests
+
+Q24. Which pseudo-element inserts content before an element?
+A) ::before @
+B) ::prepend
+C) ::start
+D) ::first
+
+Q25. Which are the states of a Promise?
+A) Started, running and stopped
+B) Open, closed and waiting
+C) Pending, fulfilled and rejected @
+D) Created, loaded and failed
+
+Q26. Which attribute gives the file path of an image?
+A) src @
+B) alt
+C) path
+D) href
+
+Q27. Which method attaches an event handler to an element?
+A) bindHandler()
+B) addEventListener() @
+C) onEvent()
+D) attachEvent only
+
+Q28. Which flex property aligns items along the cross axis?
+A) justify-items-cross
+B) flex-cross
+C) cross-align
+D) align-items @
+
+Q29. Which property defines the columns of a grid?
+A) grid-column-list
+B) grid-template-columns @
+C) column-template-grid
+D) grid-columns-set
+
+Q30. What is the best defence against SQL injection?
+A) A larger database
+B) Parameterized queries @
+C) Longer passwords
+D) Using HTTP instead of HTTPS
+
+Q31. An absolutely positioned element is placed relative to what?
+A) Its previous sibling element
+B) Its nearest positioned ancestor @
+C) The browser's status bar
+D) Its first child element
+
+Q32. What is the purpose of the alt attribute on an image?
+A) Setting the alignment of the image on page
+B) Alternative text if the image fails to load @
+C) Setting the file size limit of the image
+D) Linking the image to a different web page
+
+Q33. Which framework is commonly used with Node.js to build web servers?
+A) Django
+B) Laravel
+C) Bootstrap
+D) Express @
+
+Q34. What is event bubbling?
+A) An event being repeated on every element
+B) An event moving up from the target to its ancestors @
+C) An event being cancelled by the browser
+D) An event moving down from the root to the target
+
+Q35. What is Git?
+A) A programming language for scripting
+B) A distributed version control system @
+C) A web browser developed for developers
+D) A database server for storing commits
+
+Q36. What is JSX?
+A) A package manager for browser scripts
+B) A syntax mixing HTML-like markup into JS @
+C) A new database query language for apps
+D) A style sheet format for page layouts
+
+Q37. What is CSRF?
+A) Sniffing the traffic flowing on a network
+B) Injecting scripts into stored user comments
+C) Cracking a hashed password using a wordlist
+D) Tricking a user into an unwanted request @
+
+Q38. Which HTTP method is typically used to replace a resource?
+A) CONNECT
+B) TRACE
+C) PUT @
+D) GET
+
+Q39. What is destructuring?
+A) Breaking out of a loop before it ends
+B) Splitting a string into parts by commas
+C) Unpacking values from arrays or objects @
+D) Deleting properties from a given object
+
+Q40. What does the required attribute do?
+A) Makes the field read-only for the users
+B) Forces the field to be filled in @
+C) Hides the field from the users on screen
+D) Sets a default value for the field
+
+Q41. Which rule defines the steps of a CSS animation?
+A) @animate
+B) @keyframes @
+C) @motion
+D) @steps
+
+Q42. What does getElementById() return?
+A) A single element @
+B) An array of elements
+C) A list of classes
+D) A string of HTML
+
+Q43. What does the fetch() function return?
+A) A string
+B) An array
+C) A DOM element
+D) A Promise @
+
+Q44. What are props in React?
+A) Methods used to update the database
+B) Events triggered by the browser window
+C) Styles that are written inside components
+D) Inputs passed from a parent to a child @
+
+Q45. What is the main idea of Tailwind CSS?
+A) Pre-built full page templates only
+B) A visual drag and drop page builder
+C) Server-side rendering of all styles
+D) Utility-first classes in the markup @
+
+Q46. Which hook adds state to a function component in React?
+A) useState @
+B) useProps
+C) useStyle
+D) useData
+
+Q47. What is the result of 2 + "2" in JavaScript?
+A) "4"
+B) 4
+C) NaN
+D) "22" @
+
+Q48. Who maintains the Angular framework?
+A) Amazon
+B) Microsoft
+C) Google @
+D) Meta
+
+Q49. What does visibility: hidden do?
+A) Deletes the element from the DOM
+B) Hides the element but keeps its space @
+C) Moves the element below others
+D) Hides the element and removes its space
+
+Q50. What is Node.js?
+A) A browser developed by the Google team
+B) A JavaScript runtime built on V8 @
+C) A relational database management system
+D) A CSS framework for building layouts
+
+Q51. What is true about a variable declared with const?
+A) It can be redeclared freely
+B) It is function scoped only
+C) It is hoisted as undefined
+D) It cannot be reassigned @
+
+Q52. What does CSS stand for?
+A) Computer Style Sheets
+B) Colorful Style Sheets
+C) Cascading Style Sheets @
+D) Creative Style System
+
+Q53. What is a callback function?
+A) A function that is always run two times
+B) A function passed into another function @
+C) A function that has been given no name
+D) A function that returns the function itself
+
+Q54. Which array method adds an element to the end?
+A) push() @
+B) unshift()
+C) pop()
+D) shift()
+
+Q55. Which function reads a CSS custom property?
+A) var() @
+B) use()
+C) calc-var()
+D) get()
+
+Q56. Which tag defines a normal table data cell?
+A) <tr>
+B) <cell>
+C) <td> @
+D) <tb>
+
+Q57. What is the purpose of ARIA attributes?
+A) Connecting a page to a remote database server
+B) Improving accessibility for assistive tools @
+C) Defining animation timing for elements
+D) Speeding up the loading time of pages
+
+Q58. Which approach designs for small screens first?
+A) Server-first design
+B) Desktop-first design
+C) Mobile-first design @
+D) Print-first design
+
+Q59. What is React?
+A) A JavaScript library for building user interfaces @
+B) A relational database management system
+C) An operating system for running web servers
+D) A preprocessor language for writing stylesheets
+
+Q60. Which method checks whether a value is an array?
+A) isArray.check()
+B) Array.type()
+C) Array.isArray() @
+D) typeof array
+
+Q61. Which input type hides the characters typed by the user?
+A) hidden
+B) secret
+C) text
+D) password @
+
+Q62. What does MVC stand for?
+A) Module Visual Compiler
+B) Model Variable Class
+C) Model View Controller @
+D) Main Version Control
+
+Q63. What is the syntax of an arrow function with no parameters?
+A) => () {}
+B) () => {} @
+C) -> {}
+D) function => {}
+
+Q64. What is a media query used for?
+A) Playing audio and video files on a page
+B) Loading images from a remote server
+C) Applying styles based on device conditions @
+D) Querying a database directly from the page
+
+Q65. Which default port does HTTPS use?
+A) 443 @
+B) 80
+C) 21
+D) 8080
+
+Q66. What does the filter() method return?
+A) The index of the first match
+B) The same array with items removed
+C) A single boolean value
+D) A new array of items passing a test @
+
+Q67. Which CSS selector targets elements with a given class?
+A) .name @
+B) *name
+C) #name
+D) &name
+
+Q68. What does 1vw equal?
+A) 1 pixel of width
+B) 1% of the viewport height
+C) 1% of the parent width
+D) 1% of the viewport width @
+
+Q69. What does !important do in a CSS declaration?
+A) Marks the rule as if it were a comment
+B) Applies the rule to the element only once
+C) Overrides the normal specificity rules @
+D) Disables the rule completely for the page
+
+Q70. What does JSON.stringify() do?
+A) Converts a JSON string into an object
+B) Sorts the keys of an object
+C) Counts the keys in an object
+D) Converts an object into a JSON string @
+
+Q71. What is the valid range of the opacity property?
+A) -1 to 1
+B) 0 to 100
+C) 0 to 1 @
+D) 1 to 10
+
+Q72. What does the adjacent sibling combinator (+) select?
+A) The parent element of another element
+B) The first child element of another element
+C) All of the elements that come after another
+D) The element right after another one @
+
+Q73. Which array method removes the last element?
+A) shift()
+B) push()
+C) pop() @
+D) splice(0)
+
+Q74. How are radio buttons grouped so only one can be chosen?
+A) By giving them the same name attribute @
+B) By placing them inside a table
+C) By giving them the same value
+D) By giving them the same id attribute
+
+Q75. What is the default value of the CSS position property?
+A) relative
+B) fixed
+C) absolute
+D) static @
+
+Q76. Which form method sends data in the URL?
+A) GET @
+B) PUT
+C) SEND
+D) POST
+
+Q77. What is npm?
+A) The package manager for Node.js @
+B) A testing framework for CSS
+C) A database for Node projects
+D) A text editor for JavaScript
+
+Q78. What does setInterval() do?
+A) Runs a function repeatedly at a fixed delay @
+B) Runs a function only once after some delay
+C) Pauses a function that is currently running
+D) Cancels a request that is still pending
+
+Q79. Which HTTP method applies a partial update?
+A) PUT
+B) MODIFY
+C) PATCH @
+D) UPDATE
+
+Q80. Which of these is a block-level element by default?
+A) <strong>
+B) <span>
+C) <a>
+D) <div> @
+
+Q81. What is a closure in JavaScript?
+A) A function that has no parameters at all
+B) A function that remembers its outer scope @
+C) A loop that keeps running without ending
+D) A way of closing the browser window
+
+Q82. What is the difference between innerHTML and textContent?
+A) They are exactly the same
+B) innerHTML reads text only while textContent parses HTML
+C) textContent can only be used on forms
+D) innerHTML parses HTML while textContent treats text only @
+
+Q83. What is the purpose of the form element?
+A) Displaying a table of data on screen
+B) Collecting input from the user @
+C) Embedding a video file in the page
+D) Defining the footer area of the page
+
+Q84. Which CSS selector selects all elements?
+A) .
+B) &
+C) * @
+D) #
+
+Q85. What is stored in package.json?
+A) The compiled output of the project code
+B) The records stored in the database
+C) Project metadata and dependencies @
+D) The images that are used in the project
+
+Q86. What does HTTPS add over HTTP?
+A) Larger cookies
+B) Encryption with TLS @
+C) Automatic caching
+D) Faster page loading
+
+Q87. What is WebSocket used for?
+A) Storing files inside the browser
+B) Styling dynamic pages at runtime
+C) Persistent two-way communication @
+D) Sending email messages to users
+
+Q88. What is TypeScript?
+A) A full replacement for HTML
+B) A typed superset of JavaScript @
+C) A query language for databases
+D) A preprocessor for CSS files
+
+Q89. What does DOM stand for?
+A) Document Object Model @
+B) Document Order Map
+C) Data Object Method
+D) Display Output Mode
+
+Q90. What is a component in React?
+A) A route handled by the web server
+B) A stylesheet that is linked to a page
+C) A table inside a relational database
+D) A reusable piece of the interface @
+
+Q91. What does the spread operator look like?
+A) =>
+B) ??
+C) ::
+D) ... @
+
+Q92. Which keywords are used in ES6 modules?
+A) import and export @
+B) using and provide
+C) load and save
+D) include and require
+
+Q93. What does HTML stand for?
+A) Hyper Transfer Markup Language
+B) High Text Machine Language
+C) HyperText Markup Language @
+D) HyperText Making Language
+
+Q94. What does the "use strict" directive do?
+A) Turns on static type checking for code
+B) Enables stricter parsing and error handling @
+C) Disables every warning shown by the browser
+D) Makes the code run noticeably faster
+
+Q95. What does event.preventDefault() do?
+A) Repeats the event one more time again
+B) Deletes the event listener from the element
+C) Stops the event from bubbling upwards
+D) Stops the default action of the event @
+
+Q96. What does margin control?
+A) Space outside the border of the element @
+B) Height of the element content
+C) Space between content and the border
+D) Colour of the element border
+
+Q97. Which HTML tag creates a hyperlink?
+A) <a> @
+B) <url>
+C) <link>
+D) <href>
+
+Q98. What does querySelector() return?
+A) All the elements matching a CSS selector
+B) The first element matching a CSS selector @
+C) The text content of the selected element
+D) The parent of the element that is selected
+
+Q99. What is SEO?
+A) Securing a site's traffic with encryption
+B) Speeding up the queries of a database
+C) Improving a site's visibility in searches @
+D) Styling the layout of a site with CSS
+
+Q100. What is async/await?
+A) A way to make code run on two CPUs at once
+B) Syntax that makes Promises easier to use @
+C) A method of encrypting network requests
+D) A loop that is used only for arrays
+
+Q101. Flexbox is mainly designed for which kind of layout?
+A) Two-dimensional grid layout
+B) Three-dimensional layout
+C) One-dimensional layout @
+D) Only table layout
+
+Q102. What is minification?
+A) Converting the code of pages into images
+B) Encrypting the source code of the pages
+C) Reducing the number of pages of a site
+D) Removing unnecessary characters from code @
+
+Q103. What is the result of "5" - 2 in JavaScript?
+A) 3 @
+B) NaN
+C) "52"
+D) "3"
+
+Q104. What are the three parts of a JWT?
+A) Header, payload and signature @
+B) Request, response and status
+C) Key, value and hash
+D) Title, body and footer
+
+Q105. What does the reduce() method produce?
+A) A single accumulated value @
+B) A new array of equal length
+C) A copy of the original array
+D) The sorted version of the array
+
+Q106. What does the meta charset tag define?
+A) The colour scheme used by the page
+B) The language of the server hosting it
+C) The character encoding of the page @
+D) The author who has written the page
+
+Q107. Which of these is a semantic HTML5 element?
+A) <footer> @
+B) <div>
+C) <b>
+D) <span>
+
+Q108. Which HTTP method is usually used to create a resource?
+A) POST @
+B) GET
+C) HEAD
+D) OPTIONS
+
+Q109. What is a session in web applications?
+A) A browser setting that changes the fonts
+B) Server-side data tied to a session ID @
+C) A cached copy of an image file on disk
+D) A list of the plugins installed in browser
+
+Q110. Which HTTP method is used to retrieve a resource?
+A) POST
+B) GET @
+C) PUT
+D) DELETE
+
+Q111. Which tags create a drop-down list?
+A) <input> with <list>
+B) <select> with <option> @
+C) <menu> with <li>
+D) <dropdown> with <item>
+
+Q112. What is an API?
+A) An interface letting software communicate @
+B) A tool that is used for editing images
+C) A language used for building web pages
+D) A type of web browser for developers
+
+Q113. Which has the highest specificity?
+A) Inline style @
+B) Class selector
+C) Element selector
+D) Universal selector
+
+Q114. Which of these is an inline element by default?
+A) <section>
+B) <span> @
+C) <table>
+D) <div>
+
+Q115. Which HTML tag defines the largest heading?
+A) <header>
+B) <head>
+C) <h6>
+D) <h1> @
+
+Q116. What is responsive web design?
+A) Pages that are built using only images
+B) Pages that need no JavaScript to work
+C) Pages that adapt to screen sizes @
+D) Pages that load only on mobile phones
+
+Q117. What does display: none do?
+A) Moves the element off screen
+B) Hides the element but keeps its space
+C) Hides the element and removes its space @
+D) Makes the element transparent
+
+Q118. What does HTTP stand for?
+A) HyperText Transmission Process
+B) High Transfer Text Protocol
+C) HyperText Transfer Protocol @
+D) Hyper Terminal Transfer Page
+
+Q119. What does padding control?
+A) Width of the element content
+B) Thickness of the element border
+C) Space outside the border of the element
+D) Space between content and the border @
+
+Q120. What does JSON.parse() do?
+A) Converts an object into a JSON string
+B) Validates an HTML file
+C) Converts a JSON string into an object @
+D) Sends JSON to the server
+
+Q121. What is the scope of a variable declared with var?
+A) Function scope @
+B) Module scope only
+C) Block scope
+D) Loop scope only
+
+Q122. Which of these values is falsy in JavaScript?
+A) "0"
+B) {}
+C) "" @
+D) []
+
+Q123. Which tag draws a horizontal line across the page?
+A) <hline>
+B) <rule>
+C) <hr> @
+D) <line>
+
+Q124. Which input type shows a tick box?
+A) radio
+B) select
+C) toggle
+D) checkbox @
+
+Q125. What does Object.keys() return?
+A) A string made by joining all of the keys
+B) Only the number of keys the object holds
+C) An array of an object's property names @
+D) An array of an object's property values
+
+Q126. What is the back end of a website?
+A) The page layout styles
+B) The fonts and images
+C) The server-side logic and database @
+D) The browser interface of the site
+
+Q127. When is sessionStorage data cleared?
+A) When the tab or window is closed @
+B) When the computer is restarted
+C) Never, it is permanent
+D) After exactly 24 hours
+
+Q128. What does the event loop do in JavaScript?
+A) Reloads the page whenever an error occurs
+B) Repeats the main code of the program forever
+C) Processes queued asynchronous callbacks @
+D) Loads all the scripts of a page in parallel
+
+Q129. Which property sets the size of the font?
+A) text-size
+B) size-font
+C) font-size @
+D) font-style
+
+Q130. What does HTTP status code 400 mean?
+A) Not Found
+B) Server Error
+C) Bad Request @
+D) Forbidden
+
+Q131. How is a label associated with an input?
+A) The type attribute matches the label
+B) The class attribute matches the form
+C) The for attribute matches the input id @
+D) The name attribute matches the label tag
+
+Q132. What does DNS do?
+A) Translates domain names into IP addresses @
+B) Compresses the images used on a page
+C) Stores copies of the pages of a site
+D) Encrypts all the web traffic of a site
+
+Q133. What is Bootstrap?
+A) A database system used for websites
+B) A compiler used for JavaScript code
+C) A server-side programming language
+D) A CSS framework for responsive design @
+
+Q134. Which element embeds another web page inside the current page?
+A) <embed-page>
+B) <include>
+C) <frame-set>
+D) <iframe> @
+
+Q135. Which tag defines a table row?
+A) <tr> @
+B) <th>
+C) <row>
+D) <td>
+
+Q136. What is the difference between authentication and authorization?
+A) Verifying identity versus granting permissions @
+B) Logging in versus logging out only
+C) Encrypting data versus compressing data
+D) Granting permissions versus verifying identity
+
+Q137. What are data-* attributes used for?
+A) Defining the size of the elements
+B) Adding a style to the element
+C) Connecting the page to a database
+D) Storing custom data on HTML elements @
+
+Q138. Which property controls the space between flex or grid items?
+A) item-margin
+B) space-between
+C) spacing-all
+D) gap @
+
+Q139. Which keyword declares a block-scoped variable that can be reassigned?
+A) let @
+B) const
+C) var
+D) static
+
+Q140. What is a single-page application (SPA)?
+A) A site with only one HTML file and no scripts
+B) A site that opens every link in a new tab
+C) A site that has no navigation
+D) An app that loads once and updates dynamically @
+
+Q141. Which element contains the visible content of a page?
+A) <body> @
+B) <head>
+C) <title>
+D) <meta>
+
+Q142. What is state in React?
+A) Data that changes over time in a component @
+B) A fixed configuration file for the project
+C) A server address used for the API calls
+D) A CSS class name assigned to the element
+
+Q143. What does the title element set?
+A) The first heading of the page
+B) The size of the browser window
+C) The text shown on the browser tab @
+D) The name of the server
+
+Q144. Which SQL statement retrieves data from a table?
+A) READ
+B) GET
+C) FETCH
+D) SELECT @
+
+Q145. What is the result of null == undefined?
+A) An error
+B) true @
+C) undefined
+D) false
+
+Q146. Which property sets the colour of text?
+A) color @
+B) fg-color
+C) text-color
+D) font-color
+
+Q147. Which HTML tag defines a paragraph?
+A) <para>
+B) <pg>
+C) <p> @
+D) <text>
+
+Q148. Which flex-direction value stacks items vertically?
+A) vertical
+B) wrap
+C) column @
+D) row
+
+Q149. Which property makes text bold?
+A) font-bold
+B) bold
+C) text-weight
+D) font-weight @
+
+Q150. What is the HTML5 document type declaration?
+A) <!HTML5>
+B) <!DOCTYPE html> @
+C) <html version="5">
+D) <doctype html5>
+
+Q151. Which tag is used to link an external stylesheet?
+A) <css>
+B) <style-link>
+C) <link> @
+D) <script>
+
+Q152. How is a comment written in HTML?
+A) # comment
+B) // comment
+C) /* comment */
+D) <!-- comment --> @
+
+Q153. What is JSON?
+A) A relational database engine for websites
+B) A lightweight text format for data exchange @
+C) A stylesheet language for page layouts
+D) A server-side language for dynamic pages
+
+Q154. A fixed positioned element is positioned relative to what?
+A) Its nearest sibling
+B) Its parent element
+C) The browser viewport @
+D) The document body only
+
+Q155. What does the form action attribute specify?
+A) The method used to submit the form
+B) The name of the form fields
+C) The colour of the submit button
+D) The URL that receives the form data @
+
+Q156. Which array method adds an element to the beginning?
+A) shift()
+B) concat()
+C) unshift() @
+D) push()
+
+Q157. Which element is used for drawing graphics with scripts?
+A) <paint>
+B) <draw>
+C) <canvas> @
+D) <graphic>
+
+Q158. What is CORS?
+A) A way of compressing files before sending
+B) A browser policy for cross-origin requests @
+C) A database replication tool for servers
+D) A CSS layout technique for page columns
+
+Q159. What is the purpose of the viewport meta tag?
+A) Setting the keywords for search engines
+B) Defining the character set of the page
+C) Linking to an external stylesheet
+D) Controlling page scaling on mobile devices @
+
+Q160. What is REST?
+A) A tool used for testing web browsers
+B) A language used for styling web pages
+C) A database design technique for tables
+D) An architectural style built on HTTP @
+
+Q161. Which part of a URL names the protocol?
+A) The path, such as /home
+B) The fragment, such as #top
+C) The scheme, such as https @
+D) The query, such as ?id=5
+
+Q162. The em unit is relative to what?
+A) The height of the viewport in pixels
+B) The font size of the element or its parent @
+C) The width of the screen of the device
+D) The font size of the root element only
+
+Q163. How should passwords be stored in a database?
+A) As salted hashes @
+B) As image files
+C) As reversible encodings
+D) As plain text
+
+Q164. What is hoisting?
+A) Moving declarations to the top of their scope @
+B) Deleting the variables that are never used
+C) Sorting all the variables in alphabetical order
+D) Moving the script tag to the page footer
+
+Q165. Which property controls the space between lines of text?
+A) line-height @
+B) line-spacing
+C) font-gap
+D) text-height
+
+Q166. What does HTTP status code 401 mean?
+A) Forbidden for every kind of user
+B) Method not allowed for the resource
+C) Unauthorized (authentication needed) @
+D) Resource not found on the server
+
+Q167. Which property sets the background colour?
+A) color-background
+B) background-color @
+C) bg-color
+D) back-color
+
+Q168. What is AJAX used for?
+A) Encrypting passwords stored on a server
+B) Compiling code into machine language
+C) Styling pages with smooth animations
+D) Updating parts of a page without reloading @
+
+Q169. What does box-sizing: border-box do?
+A) Excludes the padding from the element width
+B) Includes padding and border in the width @
+C) Removes the margin from around the element
+D) Adds a visible border around the element
+
+Q170. Which tag creates an ordered (numbered) list?
+A) <ul>
+B) <li>
+C) <dl>
+D) <ol> @
+
+Q171. Which property animates a smooth change between style values?
+A) transition @
+B) animate-style
+C) change
+D) motion
+
+Q172. Which syntax is used for template literals?
+A) Angle brackets
+B) Backticks @
+C) Double quotes
+D) Single quotes
+
+Q173. Which tag creates an unordered (bulleted) list?
+A) <ol>
+B) <ul> @
+C) <dl>
+D) <list>
+
+Q174. How does `this` behave in an arrow function?
+A) It always refers to the window object
+B) It is taken from the surrounding scope @
+C) It is always undefined in every case
+D) It always refers to the arrow function itself
+
+Q175. What is the order of the CSS box model from inside to outside?
+A) Padding, content, margin, border
+B) Border, content, padding, margin
+C) Content, margin, border, padding
+D) Content, padding, border, margin @
+
+Q176. Which HTML5 feature stores data that persists after the browser closes?
+A) sessionStorage
+B) window.name only
+C) a session cookie
+D) localStorage @
+
+Q177. Which are the three ways of adding CSS to a page?
+A) Header, body and footer
+B) Local, global and remote
+C) Inline, internal and external @
+D) Class, id and element ones
+
+Q178. Which property centres text horizontally?
+A) text-center: true
+B) align-text: middle
+C) font-align: center
+D) text-align: center @
+
+Q179. What does the placeholder attribute do?
+A) Shows a hint inside an empty input @
+B) Locks the input from editing
+C) Sets the name of an input
+D) Sets the maximum value of an input
+
+Q180. What does typeof null return in JavaScript?
+A) "object" @
+B) "null"
+C) "undefined"
+D) "number"
+
+Q181. What does forEach() return?
+A) The original array
+B) A boolean
+C) undefined @
+D) A new array
+
+Q182. What is PHP mainly used for?
+A) Network packet routing
+B) Page styling and layout
+C) Server-side scripting @
+D) Image and photo editing
+
+Q183. What does the head element normally contain?
+A) The main visible text shown on the page
+B) Metadata, the title and resource links @
+C) Only the images that are shown on the page
+D) The footer links shown on the website
+
+Q184. What does HTTP status code 201 mean?
+A) Created @
+B) No Content
+C) Accepted without change
+D) OK
+
+Q185. What does CRUD stand for?
+A) Create, Read, Update, Delete @
+B) Copy, Run, Upload, Download
+C) Compile, Render, Update, Deploy
+D) Connect, Request, Use, Disconnect
+
+Q186. What type of data can localStorage store?
+A) Binary files only
+B) Any JavaScript object directly
+C) Functions only
+D) Strings @
+
+Q187. What does HTTP status code 500 mean?
+A) Service Moved Elsewhere
+B) Request Timeout Error
+C) Bad Gateway Error
+D) Internal Server Error @
+
+Q188. The rem unit is relative to what?
+A) The parent element font size
+B) The element's own width
+C) The viewport width
+D) The root element font size @
+
+Q189. Which is a popular relational database used with web apps?
+A) Nginx
+B) Photoshop
+C) MySQL @
+D) Figma
+
+Q190. What does setTimeout() do?
+A) Stops a function that is running now
+B) Runs a function once after a delay @
+C) Runs a function repeatedly after delays
+D) Measures the time taken to load the page
+
+Q191. What is the virtual DOM?
+A) A server-side database used for caching
+B) An in-memory copy used to optimize updates @
+C) A second browser window used for testing
+D) A CSS layout system used for grids
+
+Q192. Which element defines a block of navigation links?
+A) <links>
+B) <navigate>
+C) <menu-bar>
+D) <nav> @
+
+Q193. What is a cookie?
+A) A small piece of data kept by the browser @
+B) A file that controls the style of the page
+C) A type of table inside the database
+D) A script that is executed on the server
+
+Q194. What does the z-index property control?
+A) The stacking order of overlapping elements @
+B) The overall size of the element's box area
+C) The zoom level applied to the element
+D) The speed at which an animation runs fully
+
+Q195. Which tag inserts a line break?
+A) <lb>
+B) <br> @
+C) <break>
+D) <nl>
+
+Q196. What is SQL injection?
+A) Inserting malicious SQL through user input @
+B) Writing SQL queries in a faster manner
+C) Joining two tables together using a key
+D) Encrypting every table of an SQL database
+
+Q197. Which CSS selector targets an element with a given id?
+A) $name
+B) .name
+C) #name @
+D) @name
+
+Q198. What is a CDN?
+A) A database of registered domain names
+B) A network of servers close to users @
+C) A tool for compiling large code bases
+D) A browser extension for blocking ads
+
+Q199. What is the semantic difference between strong and b?
+A) Strong is a block element, b is inline
+B) Strong marks importance, b only bolds text @
+C) There is no difference between them at all
+D) Strong makes text italic, b makes text bold
+
+Q200. Which tag defines an item inside a list?
+A) <li> @
+B) <list>
+C) <it>
+D) <item>

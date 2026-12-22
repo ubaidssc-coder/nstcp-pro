@@ -1,0 +1,1199 @@
+Q1. What is the IPv6 loopback address?
+A) FE80::1
+B) 127::1
+C) ::0
+D) ::1 @
+
+Q2. What is a man-in-the-middle attack?
+A) The attacker floods a server with requests
+B) The attacker guesses weak passwords offline
+C) The attacker secretly intercepts communication between two parties @
+D) The attacker physically steals a router
+
+Q3. How many hexadecimal digits are in a MAC address?
+A) 6
+B) 8
+C) 12 @
+D) 16
+
+Q4. How many layers does the classic TCP/IP model have?
+A) 7
+B) 5
+C) 3
+D) 4 @
+
+Q5. Which application typically uses UDP?
+A) File download using FTP
+B) Web page loading using HTTP
+C) Email sending using SMTP
+D) Live video streaming @
+
+Q6. A telephone conversation is an example of which transmission mode?
+A) Broadcast
+B) Full duplex @
+C) Simplex
+D) Half duplex
+
+Q7. What is a proxy server?
+A) A device that assigns MAC addresses
+B) A cable that connects two LANs
+C) A type of switch
+D) An intermediary between clients and servers @
+
+Q8. What is the formula for propagation delay?
+A) Link rate times RTT
+B) Packet length times hops
+C) Packet length divided by link rate
+D) Distance divided by propagation speed @
+
+Q9. At which layer does IPsec operate?
+A) Physical layer
+B) Data link layer
+C) Application layer
+D) Network layer @
+
+Q10. How many links are needed for a full mesh of n nodes?
+A) n - 1
+B) n(n-1)/2 @
+C) n^2
+D) 2n
+
+Q11. What is attenuation?
+A) Delay caused by queuing
+B) Loss of signal strength over distance @
+C) Increase in signal speed
+D) Mixing of two signals
+
+Q12. What is the maximum hop count allowed in RIP?
+A) 15 @
+B) 255
+C) 30
+D) 16
+
+Q13. How is each port on a switch regarded in terms of collisions?
+A) As a broadcast domain only
+B) As a separate collision domain @
+C) As part of one big collision domain
+D) As a routing domain
+
+Q14. What is the length of a MAC address?
+A) 32 bits
+B) 64 bits
+C) 48 bits @
+D) 128 bits
+
+Q15. What does a hub do with an incoming signal?
+A) Sends it out of all other ports @
+B) Sends it only to the destination port
+C) Stores it until a router approves
+D) Drops it if the destination is unknown
+
+Q16. What is the main function of a firewall?
+A) Assigning IP addresses
+B) Amplifying signals
+C) Translating domain names
+D) Filtering traffic according to security rules @
+
+Q17. How many root server names (a to m) exist in the DNS root system?
+A) 3
+B) 26
+C) 7
+D) 13 @
+
+Q18. Why is Telnet considered insecure?
+A) It sends data including passwords in plaintext @
+B) It uses too many ports
+C) It requires a fast connection
+D) It cannot run over TCP
+
+Q19. What is the broadcast address of 192.168.1.0/24?
+A) 192.168.1.255 @
+B) 192.168.1.254
+C) 192.168.0.255
+D) 192.168.255.255
+
+Q20. An address in which range is an APIPA address?
+A) 172.16.0.0/12
+B) 192.168.0.0/16
+C) 169.254.0.0/16 @
+D) 10.0.0.0/8
+
+Q21. Which network type typically covers a city?
+A) PAN
+B) MAN @
+C) SAN
+D) LAN
+
+Q22. In which TCP state does a closing endpoint wait to ensure delayed packets expire?
+A) SYN_SENT
+B) LISTEN
+C) CLOSED
+D) TIME_WAIT @
+
+Q23. How many bits are in an IPv6 address?
+A) 128 @
+B) 256
+C) 64
+D) 32
+
+Q24. What is the bandwidth-delay product?
+A) Number of hops multiplied by MTU
+B) Link bandwidth multiplied by delay @
+C) Link bandwidth divided by delay
+D) Packet size divided by RTT
+
+Q25. What does store-and-forward mean in a router?
+A) The router stores packets permanently
+B) The router forwards each bit immediately
+C) The router receives the whole packet before forwarding it @
+D) The router forwards only if the destination is local
+
+Q26. What minimum Hamming distance is needed to correct up to d bit errors?
+A) d + 1
+B) d
+C) 2d
+D) 2d + 1 @
+
+Q27. What does AIMD stand for in TCP congestion control?
+A) Additive increase, minimum delay
+B) Additive increase, multiplicative decrease @
+C) Adaptive increase, minimum decrease
+D) Automatic increase, multiple decrease
+
+Q28. What does a socket consist of?
+A) Port and protocol version only
+B) MAC address and IP address
+C) Domain name and MAC
+D) IP address and port number @
+
+Q29. Which protocol provides a best-effort, unreliable delivery service at the network layer?
+A) TCP
+B) SMTP
+C) SSH
+D) IP @
+
+Q30. Which DNS record maps a name to an IPv6 address?
+A) AAAA @
+B) CNAME
+C) A
+D) NS
+
+Q31. The Internet checksum uses which arithmetic?
+A) Binary multiplication
+B) Two's complement product
+C) One's complement sum @
+D) Modulo 7 division
+
+Q32. What is the main function of DNS?
+A) Assigning MAC addresses
+B) Routing packets
+C) Encrypting web pages
+D) Translating domain names to IP addresses @
+
+Q33. Which of these is an example of peer-to-peer file sharing?
+A) DNS resolving
+B) HTTP web browsing
+C) BitTorrent @
+D) SMTP email
+
+Q34. Which HTTP method is normally used to retrieve a resource?
+A) DELETE
+B) GET @
+C) PUT
+D) POST
+
+Q35. What is phishing?
+A) Flooding a network with packets
+B) Scanning ports of a server
+C) Tricking users into revealing sensitive information @
+D) Encrypting a user's files for ransom
+
+Q36. Which port is used by IMAP?
+A) 110
+B) 143 @
+C) 25
+D) 443
+
+Q37. Which OSI layer provides end-to-end delivery and port addressing?
+A) Presentation layer
+B) Network layer
+C) Transport layer @
+D) Data link layer
+
+Q38. What is a gateway used for?
+A) Assigning MAC addresses
+B) Boosting a weak signal
+C) Connecting networks that use different protocols @
+D) Splitting a collision domain only
+
+Q39. How many usable host addresses does a /24 network have?
+A) 254 @
+B) 252
+C) 256
+D) 255
+
+Q40. Which topology provides the highest fault tolerance?
+A) Star
+B) Mesh @
+C) Bus
+D) Ring
+
+Q41. How are IPv6 addresses written?
+A) Decimal octets separated by dots
+B) Binary groups separated by dashes
+C) Octal groups separated by slashes
+D) Hexadecimal groups separated by colons @
+
+Q42. What is SNMP used for?
+A) Resolving domains
+B) Network management and monitoring @
+C) Browsing websites
+D) Sending email
+
+Q43. Which port is used by FTP for control connections?
+A) 21 @
+B) 23
+C) 20
+D) 22
+
+Q44. How does a switch learn the MAC addresses of connected devices?
+A) By reading the destination IP of every packet
+B) By broadcasting an ICMP message
+C) By reading the source MAC address of incoming frames @
+D) By asking the DNS server
+
+Q45. What is the PDU of TCP at the transport layer?
+A) Packet
+B) Segment @
+C) Datagram header
+D) Frame
+
+Q46. Which metric does RIP use to choose the best route?
+A) Bandwidth
+B) Delay
+C) Hop count @
+D) Cost based on link speed
+
+Q47. Which IEEE standard defines Wi-Fi?
+A) 802.5
+B) 802.3
+C) 802.1Q
+D) 802.11 @
+
+Q48. Which DNS record identifies the mail server for a domain?
+A) TXT
+B) MX @
+C) NS
+D) PTR
+
+Q49. What does CIDR stand for?
+A) Central Internet Domain Registry
+B) Classless Inter-Domain Routing @
+C) Connected Interface Domain Rule
+D) Classful Internet Data Routing
+
+Q50. Which IPv4-to-IPv6 transition technique runs both protocols on the same device?
+A) Port forwarding
+B) Fragmentation
+C) NAT only
+D) Dual stack @
+
+Q51. What is the fixed header length of IPv6?
+A) 40 bytes @
+B) 60 bytes
+C) 128 bytes
+D) 20 bytes
+
+Q52. OSPF and RIP are examples of which type of protocols?
+A) Application protocols
+B) Link layer protocols
+C) Interior gateway protocols @
+D) Exterior gateway protocols
+
+Q53. What is the typical maximum payload (MTU) of an Ethernet frame?
+A) 576 bytes
+B) 1024 bytes
+C) 9000 bytes
+D) 1500 bytes @
+
+Q54. OSPF is which type of routing protocol?
+A) Static
+B) Path-vector
+C) Link-state @
+D) Distance-vector
+
+Q55. Why are the wires in twisted-pair cable twisted?
+A) To make it carry light signals
+B) To increase the cable's weight
+C) To increase its length limit
+D) To reduce interference and crosstalk @
+
+Q56. Which network type spans a large geographical area such as countries?
+A) CAN
+B) WAN @
+C) LAN
+D) PAN
+
+Q57. What does HTTP/1.1 add compared with HTTP/1.0 by default?
+A) Persistent connections @
+B) A connection per request
+C) Mandatory encryption
+D) UDP transport
+
+Q58. Which protocol secures HTTPS connections?
+A) TLS @
+B) RIP
+C) ICMP
+D) ARP
+
+Q59. Which algorithm does OSPF use to compute shortest paths?
+A) Dijkstra's algorithm @
+B) Floyd's algorithm
+C) Bellman-Ford algorithm
+D) Kruskal's algorithm
+
+Q60. Which three channels are non-overlapping in the 2.4 GHz Wi-Fi band?
+A) 3, 6 and 9
+B) 2, 5 and 8
+C) 1, 6 and 11 @
+D) 1, 2 and 3
+
+Q61. Which network type covers a small area such as a building?
+A) GAN
+B) MAN
+C) WAN
+D) LAN @
+
+Q62. How long does it take to transmit a 1000-bit packet over a 1 Mbps link?
+A) 1 millisecond @
+B) 1 microsecond
+C) 10 milliseconds
+D) 100 milliseconds
+
+Q63. How long does it take to transmit 1 MB (8,000,000 bits) over an 8 Mbps link?
+A) 0.1 seconds
+B) 1 second @
+C) 8 seconds
+D) 10 seconds
+
+Q64. What is the first-octet range of Class B IPv4 addresses?
+A) 192 to 223
+B) 240 to 255
+C) 128 to 191 @
+D) 1 to 126
+
+Q65. What is the receiver window size in Go-Back-N?
+A) Unlimited
+B) N
+C) 1 @
+D) 2N
+
+Q66. Which feature is NOT present in IPv6?
+A) Broadcast addresses @
+B) Extension headers
+C) Multicast addresses
+D) Anycast addresses
+
+Q67. Which device operates mainly at the data link layer?
+A) Repeater
+B) Router
+C) Hub
+D) Switch @
+
+Q68. How many layers does the OSI reference model have?
+A) 5
+B) 7 @
+C) 6
+D) 4
+
+Q69. Which protocol typically downloads email and removes it from the server?
+A) POP3 @
+B) IMAP
+C) HTTP
+D) SMTP
+
+Q70. Which command checks connectivity to a remote host using ICMP echo?
+A) ipconfig
+B) ping @
+C) nslookup
+D) netstat
+
+Q71. What is the minimum length of a TCP header?
+A) 40 bytes
+B) 20 bytes @
+C) 32 bytes
+D) 8 bytes
+
+Q72. What is the purpose of Nagle's algorithm?
+A) Increase the size of the window
+B) Reduce the number of small packets sent @
+C) Encrypt TCP segments
+D) Detect lost packets using ICMP
+
+Q73. Distance-vector routing is based on which algorithm?
+A) Bellman-Ford @
+B) Huffman
+C) Dijkstra
+D) Prim
+
+Q74. Which of the following is a symmetric encryption algorithm?
+A) RSA
+B) DSA
+C) Diffie-Hellman
+D) AES @
+
+Q75. What is the default port of HTTP?
+A) 21
+B) 80 @
+C) 25
+D) 443
+
+Q76. What does a router use to decide where to forward a packet?
+A) Source MAC address only
+B) Source domain name
+C) Destination IP address @
+D) Destination port only
+
+Q77. A keyboard sending data to a computer is an example of which mode?
+A) Duplex with ACK
+B) Full duplex
+C) Half duplex
+D) Simplex @
+
+Q78. What is the network address of 192.168.10.77/26?
+A) 192.168.10.0
+B) 192.168.10.128
+C) 192.168.10.76
+D) 192.168.10.64 @
+
+Q79. Which protocol provides secure remote login?
+A) FTP
+B) Telnet
+C) SSH @
+D) TFTP
+
+Q80. Which transmission medium is immune to electromagnetic interference?
+A) Coaxial cable
+B) Unshielded twisted pair
+C) Fiber optic cable @
+D) Wireless radio
+
+Q81. A modem is named from which two operations?
+A) Modulation and demodulation @
+B) Modification and demand
+C) Multiplexing and decoding
+D) Memory and decryption
+
+Q82. What does the sliding window protocol allow?
+A) Multiple frames to be outstanding before an acknowledgement @
+B) Only one frame at a time
+C) Frames to skip error checking
+D) Frames to be sent without sequence numbers
+
+Q83. Which port is used by DNS?
+A) 67
+B) 53 @
+C) 161
+D) 80
+
+Q84. What is the default subnet mask of a Class C network?
+A) 255.0.0.0
+B) 255.255.255.0 @
+C) 255.255.0.0
+D) 255.255.255.255
+
+Q85. What does HTTP status code 500 mean?
+A) Internal Server Error @
+B) Bad Request
+C) Not Modified
+D) Created
+
+Q86. Which OSI layer is mainly responsible for routing packets between networks?
+A) Session layer
+B) Transport layer
+C) Network layer @
+D) Data link layer
+
+Q87. A walkie-talkie is an example of which transmission mode?
+A) Multiplex
+B) Simplex
+C) Full duplex
+D) Half duplex @
+
+Q88. In Selective Repeat, what is retransmitted after an error?
+A) All frames in the window
+B) The entire message
+C) All frames after the error
+D) Only the lost or damaged frame @
+
+Q89. What does HTTP status code 404 mean?
+A) Forbidden
+B) Server Error
+C) Not Found @
+D) Unauthorized
+
+Q90. Which TCP flag is used to gracefully close a connection?
+A) FIN @
+B) URG
+C) SYN
+D) PSH
+
+Q91. What does TLS provide for communication?
+A) Only compression
+B) Only routing
+C) Only addressing
+D) Encryption, integrity and authentication @
+
+Q92. What does ICMP mainly provide?
+A) Domain name resolution
+B) Error reporting and diagnostic messages @
+C) Dynamic address assignment
+D) File transfer
+
+Q93. Which protocol does the ping command use?
+A) DHCP
+B) FTP
+C) ICMP @
+D) ARP
+
+Q94. What is jitter?
+A) Maximum throughput of a link
+B) Total loss of packets
+C) Size of a packet
+D) Variation in packet delay @
+
+Q95. Which problem is typical of distance-vector routing?
+A) Head-of-line blocking
+B) Silly window
+C) Count-to-infinity @
+D) Hidden terminal
+
+Q96. Which Wi-Fi security protocol is considered the weakest?
+A) WPA2 with AES
+B) WPA2
+C) WEP @
+D) WPA3
+
+Q97. How many subnets are created by borrowing 3 bits from the host portion?
+A) 8 @
+B) 16
+C) 6
+D) 3
+
+Q98. What does latency measure?
+A) Number of devices on a network
+B) Maximum capacity of a link
+C) Total amount of data stored in a buffer
+D) Time taken for data to travel from source to destination @
+
+Q99. Which error-control technique can correct errors without retransmission?
+A) Hamming code @
+B) CRC
+C) Checksum
+D) Simple parity
+
+Q100. A crossover cable is normally used to connect what?
+A) A PC to a switch
+B) Two similar devices such as PC to PC @
+C) A fibre link to a switch
+D) A router to a modem only
+
+Q101. Which IPv4 header field detects corruption in the header?
+A) Identification
+B) Header checksum @
+C) Options
+D) Flags
+
+Q102. What is multiplexing?
+A) Splitting one signal into encrypted copies
+B) Combining multiple signals for transmission over a single medium @
+C) Amplifying a weak signal
+D) Converting analog signals into digital ones
+
+Q103. How does the transport layer distinguish multiple applications on one host?
+A) By subnet masks
+B) By port numbers @
+C) By TTL values
+D) By MAC addresses
+
+Q104. What is the typical range of classic Bluetooth?
+A) About 1 kilometre
+B) About 100 kilometres
+C) About 10 metres @
+D) About 1 metre only
+
+Q105. How many usable host addresses does a /30 network have?
+A) 4
+B) 1
+C) 6
+D) 2 @
+
+Q106. Which range is known as well-known ports?
+A) 1024 to 49151
+B) 49152 to 65535
+C) 0 to 255
+D) 0 to 1023 @
+
+Q107. Which IPv4 class is reserved for multicast?
+A) Class C
+B) Class E
+C) Class D @
+D) Class A
+
+Q108. Which port is used by Remote Desktop Protocol (RDP)?
+A) 5900
+B) 3389 @
+C) 8080
+D) 3306
+
+Q109. What does ARP do?
+A) Maps an IP address to a MAC address @
+B) Assigns IP addresses to hosts
+C) Maps a MAC address to a domain name
+D) Encrypts frames
+
+Q110. How many bits are in an IPv4 address?
+A) 48
+B) 32 @
+C) 64
+D) 128
+
+Q111. How does TCP perform flow control?
+A) Using the receiver's advertised window @
+B) Using the DNS server
+C) Using ICMP messages only
+D) Using fixed-size frames only
+
+Q112. Which technique helps prevent routing loops in distance-vector protocols?
+A) Subnetting
+B) Fragmentation
+C) Multiplexing
+D) Split horizon @
+
+Q113. Which UDP port does a DHCP server listen on?
+A) 80
+B) 67 @
+C) 53
+D) 25
+
+Q114. In a ring topology, each device is connected to how many neighbours?
+A) Exactly two @
+B) All other devices
+C) A central hub only
+D) Exactly one
+
+Q115. What is Round Trip Time (RTT)?
+A) Time taken to establish a TCP window
+B) Time for a packet to reach the destination and its acknowledgement to return @
+C) Time spent waiting in a router queue
+D) Time for a packet to reach the destination only
+
+Q116. What is the main function of a repeater?
+A) Assign IP addresses
+B) Regenerate and amplify the signal @
+C) Translate between protocols
+D) Filter packets by port number
+
+Q117. What are the steps of the TCP three-way handshake?
+A) SYN, FIN, ACK
+B) ACK, SYN, RST
+C) SYN, ACK, FIN
+D) SYN, SYN-ACK, ACK @
+
+Q118. What is the purpose of the TTL field in an IP packet?
+A) Defines the packet's priority
+B) Stores the destination port
+C) Limits the packet's lifetime in hops @
+D) Stores the checksum of the data
+
+Q119. Which access method is used by Wi-Fi (IEEE 802.11)?
+A) TDMA only
+B) CSMA/CA @
+C) CSMA/CD
+D) Token ring
+
+Q120. Which transport protocol is connection-oriented and reliable?
+A) ICMP
+B) TCP @
+C) IP
+D) UDP
+
+Q121. Which port is used by Telnet?
+A) 25
+B) 23 @
+C) 110
+D) 22
+
+Q122. What is the subnet mask for a /28 prefix?
+A) 255.255.255.192
+B) 255.255.255.224
+C) 255.255.255.240 @
+D) 255.255.255.248
+
+Q123. Time division multiplexing (TDM) assigns what to each user?
+A) A separate IP address
+B) A frequency band
+C) A time slot @
+D) A separate cable
+
+Q124. HTTP is considered what kind of protocol?
+A) Stateless @
+B) Connection-less at the network layer only
+C) Stateful
+D) Encrypted by default
+
+Q125. How does a router choose among several matching routes in its table?
+A) Shortest prefix match
+B) Longest prefix match @
+C) Alphabetical order
+D) Lowest MAC address
+
+Q126. What does fiber optic cable use to transmit data?
+A) Electrical voltage
+B) Magnetic fields
+C) Light pulses @
+D) Radio waves
+
+Q127. Which DNS record identifies the authoritative name servers of a zone?
+A) NS @
+B) PTR
+C) A
+D) MX
+
+Q128. Which protocol is used for routing between autonomous systems on the Internet?
+A) ARP
+B) RIP
+C) OSPF
+D) BGP @
+
+Q129. What does NAT do?
+A) Translates MAC addresses to IP addresses
+B) Translates domain names to IPs
+C) Translates private addresses to public addresses @
+D) Translates HTTP to HTTPS
+
+Q130. What can a single parity bit detect?
+A) Errors and their exact position
+B) Only errors in the header
+C) All burst errors
+D) Single-bit errors @
+
+Q131. Which switching technique does the Internet mainly use?
+A) Message switching
+B) Circuit switching
+C) Packet switching @
+D) Wavelength switching only
+
+Q132. What is the maximum sender window size in Go-Back-N with n-bit sequence numbers?
+A) 2^n
+B) n
+C) 2^n - 1 @
+D) 2^(n-1)
+
+Q133. What does TCP use to number the data in a connection?
+A) Frame counters in the IP header
+B) Sequence numbers for frames
+C) Sequence numbers for bytes @
+D) Port numbers
+
+Q134. What is the first-octet range of Class C IPv4 addresses?
+A) 224 to 239
+B) 1 to 126
+C) 192 to 223 @
+D) 128 to 191
+
+Q135. How many connections does FTP use?
+A) Three: control, data, and ACK
+B) One: only data
+C) Two: control and data @
+D) None, it uses UDP only
+
+Q136. In which unit is bandwidth commonly measured?
+A) Bits per second @
+B) Hertz per packet
+C) Metres per second
+D) Bytes only
+
+Q137. Which algorithm is an example of asymmetric (public-key) cryptography?
+A) RC4
+B) AES
+C) RSA @
+D) DES
+
+Q138. What is the main weakness of a bus topology?
+A) It cannot support more than two nodes
+B) Every node needs a link to every other node
+C) A fault in the backbone cable can bring down the network @
+D) It needs a central switch for every node
+
+Q139. Which port is used by SNMP agents for queries?
+A) 25
+B) 69
+C) 161 @
+D) 162
+
+Q140. What is the goal of a denial-of-service (DoS) attack?
+A) Speed up a website
+B) Install antivirus software
+C) Steal encrypted keys silently
+D) Make a service unavailable to users @
+
+Q141. Which port is used by POP3?
+A) 25
+B) 110 @
+C) 993
+D) 143
+
+Q142. What is the purpose of DHCP?
+A) Encrypting web traffic
+B) Mapping IPs to MACs
+C) Automatically assigning IP configuration to hosts @
+D) Resolving domain names
+
+Q143. Which DNS record maps a name to an IPv4 address?
+A) AAAA
+B) MX
+C) PTR
+D) A @
+
+Q144. Which protocol keeps emails on the server and synchronizes across devices?
+A) POP3
+B) IMAP @
+C) TFTP
+D) SMTP
+
+Q145. Cyclic Redundancy Check (CRC) is based on what?
+A) Simple addition of bytes only
+B) Random number generation
+C) Polynomial division @
+D) Public-key encryption
+
+Q146. What is the length of a UDP header?
+A) 8 bytes @
+B) 16 bytes
+C) 4 bytes
+D) 20 bytes
+
+Q147. The traceroute tool relies mainly on which field?
+A) Identification
+B) TTL @
+C) Protocol
+D) Checksum
+
+Q148. What is the PDU at the network layer?
+A) Segment
+B) Message
+C) Frame
+D) Packet @
+
+Q149. Which connector is commonly used for Ethernet twisted-pair cables?
+A) RJ-45 @
+B) RJ-11
+C) USB
+D) BNC only
+
+Q150. What does VLSM allow?
+A) Only equal-sized subnets
+B) Use of only Class A addresses
+C) Routing without any masks
+D) Subnets of different sizes within one network @
+
+Q151. Shannon's capacity formula for a noisy channel is what?
+A) C = 2B log2 L
+B) C = B log2 (1 + SNR) @
+C) C = B / SNR
+D) C = B + SNR
+
+Q152. What is the purpose of a CDN?
+A) Block all incoming traffic
+B) Deliver content from servers closer to users @
+C) Encrypt user passwords
+D) Assign addresses to hosts
+
+Q153. Which IEEE standard defines Ethernet?
+A) 802.11
+B) 802.16
+C) 802.3 @
+D) 802.15
+
+Q154. What does HTTP status code 301 mean?
+A) Accepted
+B) Not Modified
+C) Temporary Redirect
+D) Moved Permanently @
+
+Q155. What is the Ethernet broadcast MAC address?
+A) AA:AA:AA:AA:AA:AA
+B) 00:00:00:00:00:00
+C) FF:FF:FF:FF:FF:FF @
+D) 01:00:5E:00:00:00
+
+Q156. What is the maximum window size in Selective Repeat with n-bit sequence numbers?
+A) n
+B) 2^n
+C) 2^(n-1) @
+D) 2^n - 1
+
+Q157. Which of the following is a private IPv4 address?
+A) 192.169.1.1
+B) 172.32.0.1
+C) 11.20.30.40
+D) 10.20.30.40 @
+
+Q158. What is the formula for transmission delay?
+A) Distance divided by propagation speed
+B) Window size times RTT
+C) Number of hops times TTL
+D) Packet length divided by link rate @
+
+Q159. What is the maximum recommended length of an Ethernet twisted-pair segment?
+A) 10 metres
+B) 500 metres
+C) 100 metres @
+D) 1000 metres
+
+Q160. What does HTTP status code 403 mean?
+A) Not Found
+B) Unauthorized because credentials are missing
+C) Forbidden @
+D) Gateway Timeout
+
+Q161. What is the range of port numbers?
+A) 0 to 65535 @
+B) 0 to 255
+C) 1 to 1023
+D) 0 to 32767
+
+Q162. What is the minimum size of an Ethernet frame?
+A) 1500 bytes
+B) 128 bytes
+C) 64 bytes @
+D) 46 bytes
+
+Q163. Which port is used by SMTP?
+A) 25 @
+B) 143
+C) 53
+D) 110
+
+Q164. Which transport protocol is connectionless?
+A) SCTP only
+B) FTP
+C) UDP @
+D) TCP
+
+Q165. At which OSI layer does a hub operate?
+A) Data link layer
+B) Physical layer @
+C) Transport layer
+D) Network layer
+
+Q166. When does IP fragmentation occur?
+A) When a packet is larger than the link MTU @
+B) When the TTL becomes zero
+C) When a packet has errors
+D) When the destination is unreachable
+
+Q167. Which device operates mainly at the network layer?
+A) Switch
+B) Hub
+C) Repeater
+D) Router @
+
+Q168. Which TCP flag is used to abruptly reset a connection?
+A) ACK
+B) FIN
+C) RST @
+D) SYN
+
+Q169. When is stop-and-wait protocol least efficient?
+A) When the link is half duplex only
+B) When the frame size is large and delay is tiny
+C) When the network has no errors
+D) When propagation delay is large compared to transmission time @
+
+Q170. Which OSI layer handles encryption, compression and data translation?
+A) Session layer
+B) Application layer
+C) Transport layer
+D) Presentation layer @
+
+Q171. What is the main purpose of cookies?
+A) Maintaining state between HTTP requests @
+B) Encrypting the connection
+C) Speeding up the DNS lookup
+D) Compressing images
+
+Q172. Which port is used by SSH?
+A) 21
+B) 25
+C) 22 @
+D) 23
+
+Q173. Which OSI layer establishes, manages and terminates sessions between applications?
+A) Network layer
+B) Transport layer
+C) Presentation layer
+D) Session layer @
+
+Q174. Which protocol is used mainly to send email between servers?
+A) SMTP @
+B) POP3
+C) IMAP
+D) FTP
+
+Q175. What is the Spanning Tree Protocol (STP) used for?
+A) Assigning IP addresses
+B) Securing wireless links
+C) Preventing loops in switched networks @
+D) Translating private addresses
+
+Q176. What does a recursive DNS resolver do?
+A) Stores only local files
+B) Queries other servers on behalf of the client until it finds an answer @
+C) Translates IPv4 to IPv6
+D) Only returns referrals to the client
+
+Q177. Which HTTP method is commonly used to submit form data?
+A) POST @
+B) GET
+C) HEAD
+D) TRACE
+
+Q178. What is the purpose of a default gateway?
+A) To reach hosts outside the local network @
+B) To assign MAC addresses
+C) To resolve domain names
+D) To translate ports
+
+Q179. What is the default port of HTTPS?
+A) 22
+B) 443 @
+C) 8080
+D) 80
+
+Q180. Which DNS record creates an alias for another domain name?
+A) A
+B) MX
+C) CNAME @
+D) SOA
+
+Q181. What does SSID stand for?
+A) Secure Socket ID
+B) Server Side Identifier
+C) Service Set Identifier @
+D) System Signal ID
+
+Q182. What minimum Hamming distance is needed to detect up to d bit errors?
+A) 2d + 1
+B) d + 1 @
+C) d
+D) d - 1
+
+Q183. What does a VPN provide?
+A) A free public IP address
+B) An encrypted tunnel over a public network @
+C) A faster public Internet
+D) A DNS server
+
+Q184. Which DNS record is used for reverse lookup from IP to name?
+A) CNAME
+B) A
+C) MX
+D) PTR @
+
+Q185. What is the first-octet range of Class A IPv4 addresses?
+A) 224 to 239
+B) 1 to 126 @
+C) 128 to 191
+D) 192 to 223
+
+Q186. What is MIME used for?
+A) Sending non-text content in email @
+B) Encrypting email
+C) Resolving domain names
+D) Routing email
+
+Q187. What is the protocol data unit (PDU) at the data link layer?
+A) Bit
+B) Frame @
+C) Segment
+D) Packet
+
+Q188. What is the minimum length of an IPv4 header?
+A) 8 bytes
+B) 20 bytes @
+C) 60 bytes
+D) 40 bytes
+
+Q189. During slow start, how does the congestion window grow?
+A) Stays constant
+B) Roughly doubles every RTT @
+C) Decreases every RTT
+D) Increases by 1 every RTT
+
+Q190. What does throughput measure?
+A) Actual rate of successful data transfer @
+B) Theoretical maximum capacity of a link
+C) Number of hops in a route
+D) Time delay of one packet
+
+Q191. How many usable host addresses does a /26 network have?
+A) 62 @
+B) 30
+C) 64
+D) 60
+
+Q192. What does a VLAN do?
+A) Increases the physical cable length
+B) Assigns public IP addresses
+C) Encrypts all traffic
+D) Logically segments a LAN into separate broadcast domains @
+
+Q193. Which topology uses a central device to connect all nodes?
+A) Tree without a root
+B) Ring
+C) Star @
+D) Bus
+
+Q194. What does HTTP status code 200 mean?
+A) Forbidden
+B) Not Found
+C) OK @
+D) Moved Permanently
+
+Q195. Frequency division multiplexing (FDM) divides what among the users?
+A) The time into equal slots
+B) The addresses into subnets
+C) The available bandwidth into frequency bands @
+D) The data into frames
+
+Q196. According to Nyquist, the maximum data rate of a noiseless channel with bandwidth B and L signal levels is what?
+A) B log2 (1 + SNR)
+B) 2B + L
+C) B / L
+D) 2B log2 L @
+
+Q197. Which access method is used by classic wired half-duplex Ethernet?
+A) Polling
+B) CSMA/CA
+C) CSMA/CD @
+D) Token passing
+
+Q198. Which TCP congestion control phase starts with a small window and grows quickly?
+A) Slow start @
+B) Silly window
+C) Fast retransmit
+D) Time wait
+
+Q199. Which command is used to query DNS records manually?
+A) ping
+B) tracert
+C) arp -a
+D) nslookup @
+
+Q200. Which address is the IPv4 loopback address?
+A) 0.0.0.0
+B) 255.255.255.255
+C) 192.168.0.1
+D) 127.0.0.1 @
