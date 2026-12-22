@@ -14,7 +14,7 @@ NSCT PRO is a full-stack, PostgreSQL-backed national skill competency test prepa
 
 1. Install Node.js 20+ and PostgreSQL.
 2. Run `npm install`.
-3. Copy `server/.env.example` to `server/.env` and set `DATABASE_URL` and `JWT_SECRET`.
+3. Copy `server/.env.example` to `server/.env` and set `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, and `JWT_SECRET`.
 4. Copy `client/.env.example` to `client/.env.local`.
 5. Run `npm run prisma:migrate -w server`.
 6. Run `npm run prisma:seed -w server`.
@@ -39,13 +39,15 @@ npm run prisma:seed -w server
 
 Set the Vercel project root directory to the repository root. `vercel.json` builds the Express API and React client, serves the Vite output from `client/dist`, and routes `/api/*` to the Express function.
 
-Configure these Vercel environment variables for each environment you deploy:
+Connect the Neon database resource to the Vercel project with the standard (unprefixed) environment variable names. Configure:
 
 - `DATABASE_URL`: Neon pooled connection string for application traffic.
-- `DIRECT_URL`: Neon direct (non-pooled) connection string for Prisma migrations.
+- `DATABASE_URL_UNPOOLED`: Neon direct (non-pooled) connection string for Prisma migrations.
 - `JWT_SECRET`: a private, randomly generated secret.
 
-After adding the Neon URLs to your local `server/.env`, apply committed migrations to the database with:
+The Vercel build command applies committed Prisma migrations before building the app. Enable Neon preview branching for Preview deployments so migrations run against an isolated branch; Production uses the Neon production branch. Add `JWT_SECRET` privately in Vercel for Production (and Preview if used).
+
+For manual local deployment, apply migrations with:
 
 ```bash
 npm run prisma:deploy -w server
