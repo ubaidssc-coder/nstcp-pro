@@ -14,7 +14,8 @@ const app = express();
 export const prisma = new PrismaClient();
 
 const port = Number(process.env.PORT || 4000);
-const jwtSecret = process.env.JWT_SECRET || "development-only-change-me";
+const jwtSecret = process.env.JWT_SECRET || (process.env.NODE_ENV === "production" ? "" : "development-only-change-me");
+if (!jwtSecret) throw new Error("JWT_SECRET must be configured in production");
 const clientOrigin = process.env.CLIENT_ORIGIN || "http://localhost:5173";
 
 app.use(helmet());
@@ -969,7 +970,7 @@ app.use((error: any, _req: express.Request, res: express.Response, _next: expres
   res.status(status).json({ error: status === 500 ? "An unexpected error occurred" : error.message });
 });
 
-if (process.env.NODE_ENV !== "test") {
+if (process.env.NODE_ENV !== "test" && !process.env.VERCEL) {
   app.listen(port, () => console.log(`NSCT PRO API listening on port ${port}`));
 }
 

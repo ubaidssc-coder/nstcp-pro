@@ -35,6 +35,24 @@ npm run prisma:migrate -w server
 npm run prisma:seed -w server
 ```
 
+## Vercel and Neon deployment
+
+Set the Vercel project root directory to the repository root. `vercel.json` builds the Express API and React client, serves the Vite output from `client/dist`, and routes `/api/*` to the Express function.
+
+Configure these Vercel environment variables for each environment you deploy:
+
+- `DATABASE_URL`: Neon pooled connection string for application traffic.
+- `DIRECT_URL`: Neon direct (non-pooled) connection string for Prisma migrations.
+- `JWT_SECRET`: a private, randomly generated secret.
+
+After adding the Neon URLs to your local `server/.env`, apply committed migrations to the database with:
+
+```bash
+npm run prisma:deploy -w server
+```
+
+Never commit database connection strings or production secrets.
+
 ## API overview
 
 - `POST /api/auth/register`
