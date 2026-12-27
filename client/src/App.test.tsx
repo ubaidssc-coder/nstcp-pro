@@ -83,6 +83,25 @@ it("sends an authenticated admin from admin sign-in to the admin dashboard", asy
   expect(JSON.parse(localStorage.getItem("nsct_user") || "{}").role).toBe("SUPER_ADMIN");
 });
 
+it("submits the admin recovery code and returns to the admin sign-in page", async () => {
+  const post = vi.spyOn(api, "post").mockResolvedValue({ data: { message: "Admin password reset." } } as never);
+  render(<MemoryRouter initialEntries={["/admin/reset-password"]}><App /></MemoryRouter>);
+
+  fireEvent.change(screen.getByLabelText("Admin email"), { target: { value: "admin@example.test" } });
+  fireEvent.change(screen.getByLabelText("One-time recovery code"), { target: { value: "ab".repeat(32) } });
+  fireEvent.change(screen.getByLabelText("New password"), { target: { value: "A-new-secure-password-123" } });
+  fireEvent.change(screen.getByLabelText("Confirm new password"), { target: { value: "A-new-secure-password-123" } });
+  fireEvent.click(screen.getByRole("button", { name: "Reset password" }));
+
+  expect(await screen.findByRole("heading", { name: "Administrator sign in" })).toBeInTheDocument();
+  expect(post).toHaveBeenCalledWith("/auth/admin/reset-password", {
+    email: "admin@example.test",
+    recoveryCode: "ab".repeat(32),
+    newPassword: "A-new-secure-password-123"
+  });
+  expect(showSuccessAlert).toHaveBeenCalledWith("Your password has been reset. Sign in with your new password.");
+});
+
 it("returns to sign-in after account creation without authenticating", async () => {
   const post = vi.spyOn(api, "post").mockResolvedValue({ data: { token: "new-token", user: { id: "student-1" } } } as never);
   const { container } = render(<MemoryRouter initialEntries={["/register"]}><App /></MemoryRouter>);

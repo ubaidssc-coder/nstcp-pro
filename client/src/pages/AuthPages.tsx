@@ -10,6 +10,15 @@ import { showSuccessAlert } from "../feedback";
 import { useState } from "react";
 
 const loginSchema = z.object({ email: z.string().email(), password: z.string().min(1) });
+const adminResetSchema = z.object({
+  email: z.string().email(),
+  recoveryCode: z.string().regex(/^[a-f0-9]{64}$/i, "Enter the 64-character recovery code."),
+  newPassword: z.string().min(16).max(72),
+  confirmPassword: z.string().min(16).max(72)
+}).refine((values) => values.newPassword === values.confirmPassword, {
+  path: ["confirmPassword"],
+  message: "Passwords do not match."
+});
 const registerSchema = z.object({
   fullName: z.string().min(2),
   email: z.string().email(),
@@ -61,8 +70,66 @@ function LoginForm({ adminOnly }: { adminOnly: boolean }) {
         <button className="button-primary w-full" disabled={isSubmitting}>{isSubmitting ? "Signing in..." : adminOnly ? "Sign in to admin dashboard" : "Sign in"}</button>
       </form>
       {adminOnly
-        ? <p className="mt-5 text-center text-sm text-slate-500">Student? <Link className="font-semibold text-indigo-600" to="/login">Sign in here</Link></p>
+        ? <><p className="mt-5 text-center text-sm text-slate-500"><Link className="font-semibold text-indigo-600" to="/admin/reset-password">Forgot your password? Use a recovery code</Link></p><p className="mt-3 text-center text-sm text-slate-500">Student? <Link className="font-semibold text-indigo-600" to="/login">Sign in here</Link></p></>
         : <><p className="mt-5 text-center text-sm text-slate-500">No account? <Link className="font-semibold text-indigo-600" to="/register">Create one</Link></p><p className="mt-3 text-center text-sm text-slate-500">Administrator? <Link className="font-semibold text-indigo-600" to="/admin/login">Sign in here</Link></p></>}
+    </AuthLayout>
+  );
+}
+
+export function AdminResetPasswordPage() {
+  const navigate = useNavigate();
+  const [error, setError] = useState("");
+  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<z.infer<typeof adminResetSchema>>({
+    resolver: zodResolver(adminResetSchema)
+  });
+  const isSecureContext = window.location.protocol === "https:"
+    || ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname);
+
+  const submit = async (values: z.infer<typeof adminResetSchema>) => {
+    setError("");
+    try {
+      await api.post("/auth/admin/reset-password", {
+        email: values.email,
+        recoveryCode: values.recoveryCode,
+        newPassword: values.newPassword
+      });
+      showSuccessAlert("Your password has been reset. Sign in with your new password.");
+      navigate("/admin/login", { replace: true });
+    } catch (error) {
+      setError(getApiErrorMessage(error, "Unable to reset password."));
+    }
+  };
+
+  return (
+    <AuthLayout title="Reset administrator password" subtitle="Use a one-time recovery code issued by an operator">
+      {!isSecureContext && <div role="alert" className="mb-4 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">Password recovery requires HTTPS. Configure HTTPS for this site before resetting a password.</div>}
+      <form onSubmit={handleSubmit(submit)} className="space-y-4">
+        {error && <div role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
+        <div>
+          <label htmlFor="admin-reset-email" className="mb-2 block text-sm font-medium text-slate-700">Admin email</label>
+          <input id="admin-reset-email" className="input" type="email" autoComplete="username" {...register("email")} />
+          {errors.email && <p className="mt-1 text-xs text-red-600">{errors.email.message}</p>}
+        </div>
+        <div>
+          <label htmlFor="admin-reset-code" className="mb-2 block text-sm font-medium text-slate-700">One-time recovery code</label>
+          <input id="admin-reset-code" className="input font-mono" autoComplete="off" {...register("recoveryCode")} />
+          {errors.recoveryCode && <p className="mt-1 text-xs text-red-600">{errors.recoveryCode.message}</p>}
+        </div>
+        <div>
+          <label htmlFor="admin-reset-new-password" className="mb-2 block text-sm font-medium text-slate-700">New password</label>
+          <input id="admin-reset-new-password" className="input" type="password" autoComplete="new-password" {...register("newPassword")} />
+          {errors.newPassword && <p className="mt-1 text-xs text-red-600">{errors.newPassword.message}</p>}
+        </div>
+        <div>
+          <label htmlFor="admin-reset-confirm-password" className="mb-2 block text-sm font-medium text-slate-700">Confirm new password</label>
+          <input id="admin-reset-confirm-password" className="input" type="password" autoComplete="new-password" {...register("confirmPassword")} />
+          {errors.confirmPassword && <p className="mt-1 text-xs text-red-600">{errors.confirmPassword.message}</p>}
+        </div>
+        <button className="button-primary w-full" disabled={isSubmitting || !isSecureContext}>
+          {isSubmitting ? "Resetting password..." : "Reset password"}
+        </button>
+      </form>
+      <p className="mt-5 text-center text-sm text-slate-500"><Link className="font-semibold text-indigo-600" to="/admin/login">Back to administrator sign in</Link></p>
     </AuthLayout>
   );
 }

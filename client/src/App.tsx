@@ -1,7 +1,7 @@
 import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
 import { createContext, useContext, useState } from "react";
 import { LandingPage } from "./pages/LandingPage";
-import { AdminLoginPage, LoginPage, RegisterPage } from "./pages/AuthPages";
+import { AdminLoginPage, AdminResetPasswordPage, LoginPage, RegisterPage } from "./pages/AuthPages";
 import { DashboardPage } from "./pages/DashboardPage";
 import { PracticePage } from "./pages/PracticePage";
 import { AdminPage } from "./pages/AdminPage";
@@ -63,6 +63,7 @@ export default function App() {
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/admin/login" element={<AdminLoginPage />} />
+        <Route path="/admin/reset-password" element={<AdminResetPasswordPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/dashboard" element={<DashboardRoute />} />
         <Route path="/practice" element={<Protected><PracticePage /></Protected>} />

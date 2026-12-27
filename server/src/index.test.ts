@@ -1,6 +1,11 @@
+import { createHash } from "node:crypto";
 import request from "supertest";
-import { describe, expect, it } from "vitest";
-import app from "./index";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import app, { prisma } from "./index";
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
 describe("NSCT API", () => {
   it("reports application health", async () => {
@@ -15,6 +20,65 @@ describe("NSCT API", () => {
 
     const loginResponse = await request(app).post("/api/auth/login").send({});
     expect(loginResponse.status).toBe(400);
+  });
+
+  it("rejects malformed admin password recovery data", async () => {
+    const response = await request(app).post("/api/auth/admin/reset-password").send({
+      email: "admin@example.test",
+      recoveryCode: "not-a-recovery-code",
+      newPassword: "short"
+    });
+
+    expect(response.status).toBe(400);
+    expect(response.body.error).toBe("Invalid or expired recovery code or reset request.");
+  });
+
+  it("resets an active admin password and consumes the recovery code", async () => {
+    const recoveryCode = "ab".repeat(32);
+    const tokenHash = createHash("sha256").update(recoveryCode).digest("hex");
+    const transaction = {
+      adminPasswordResetToken: {
+        findUnique: vi.fn().mockResolvedValue({
+          id: "reset-1",
+          userId: "admin-1",
+          tokenHash,
+          expiresAt: new Date(Date.now() + 60_000),
+          usedAt: null,
+          user: {
+            id: "admin-1",
+            email: "admin@example.test",
+            role: "SUPER_ADMIN",
+            active: true
+          }
+        }),
+        updateMany: vi.fn().mockResolvedValue({ count: 1 }),
+        deleteMany: vi.fn().mockResolvedValue({ count: 0 })
+      },
+      user: { update: vi.fn().mockResolvedValue({}) }
+    };
+    vi.spyOn(prisma, "$transaction").mockImplementation((async (callback: unknown) => {
+      if (typeof callback !== "function") throw new Error("Expected an interactive transaction.");
+      return callback(transaction);
+    }) as never);
+
+    const response = await request(app).post("/api/auth/admin/reset-password").send({
+      email: "ADMIN@example.test",
+      recoveryCode,
+      newPassword: "A-new-secure-password-123"
+    });
+
+    expect(response.status).toBe(200);
+    expect(transaction.adminPasswordResetToken.findUnique).toHaveBeenCalledWith({
+      where: { tokenHash },
+      include: { user: true }
+    });
+    expect(transaction.adminPasswordResetToken.updateMany).toHaveBeenCalledWith(expect.objectContaining({
+      where: expect.objectContaining({ id: "reset-1", usedAt: null })
+    }));
+    expect(transaction.user.update).toHaveBeenCalledWith(expect.objectContaining({
+      where: { id: "admin-1" },
+      data: { passwordHash: expect.any(String) }
+    }));
   });
 
   it("allows the EC2 frontend origin for API requests", async () => {

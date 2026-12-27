@@ -5,6 +5,7 @@ import rateLimit from "express-rate-limit";
 import helmet from "helmet";
 import bcrypt from "bcryptjs";
 import jwt, { JwtPayload, SignOptions } from "jsonwebtoken";
+import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -23,6 +24,14 @@ if (process.env.NODE_ENV !== "test" && !process.env.DATABASE_URL) {
 }
 
 const app = express();
+const trustProxyHops = process.env.TRUST_PROXY_HOPS;
+if (trustProxyHops) {
+  const parsedTrustProxyHops = Number(trustProxyHops);
+  if (!Number.isInteger(parsedTrustProxyHops) || parsedTrustProxyHops < 1) {
+    throw new Error("TRUST_PROXY_HOPS must be a positive integer.");
+  }
+  app.set("trust proxy", parsedTrustProxyHops);
+}
 export const prisma = new PrismaClient();
 
 const port = Number(process.env.PORT || 4000);
@@ -45,6 +54,12 @@ app.use(cors({
 }));
 app.use(express.json({ limit: "1mb" }));
 app.use("/api", rateLimit({ windowMs: 15 * 60 * 1000, limit: 300 }));
+const adminPasswordResetLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  standardHeaders: true,
+  legacyHeaders: false
+});
 
 app.get("/api/health", async (_req, res) => {
   try {
@@ -58,6 +73,7 @@ app.get("/api/health", async (_req, res) => {
 
 type AuthUser = { id: string; role: Role; email: string };
 type AuthedRequest = express.Request & { user: AuthUser };
+const adminRoles: Role[] = [Role.SUPER_ADMIN, Role.ADMINISTRATOR, Role.CONTENT_MANAGER];
 
 function signToken(user: AuthUser) {
   if (!jwtSecret) throw Object.assign(new Error("JWT_SECRET must be configured"), { statusCode: 500 });
@@ -99,6 +115,15 @@ const registrationSchema = z.object({
 const loginSchema = z.object({
   email: z.string().email(),
   password: z.string().min(1)
+});
+const adminPasswordResetSchema = z.object({
+  email: z.string().email().transform((value) => value.toLowerCase()),
+  recoveryCode: z.string().regex(/^[a-f0-9]{64}$/i).transform((value) => value.toLowerCase()),
+  newPassword: z.string().min(16).max(72)
+}).superRefine((data, context) => {
+  if (Buffer.byteLength(data.newPassword, "utf8") > 72) {
+    context.addIssue({ code: z.ZodIssueCode.custom, path: ["newPassword"], message: "Password is too long" });
+  }
 });
 
 app.post("/api/auth/register", async (req, res, next) => {
@@ -149,6 +174,61 @@ app.post("/api/auth/login", async (req, res, next) => {
       return res.status(401).json({ error: "Invalid email or password" });
     }
     res.json({ token: signToken({ id: user.id, role: user.role, email: user.email }), user: { id: user.id, fullName: user.fullName, email: user.email, role: user.role } });
+  } catch (error) { next(error); }
+});
+
+app.post("/api/auth/admin/reset-password", adminPasswordResetLimiter, async (req, res, next) => {
+  if (process.env.NODE_ENV === "production" && !req.secure) {
+    return res.status(426).json({ error: "Password recovery requires HTTPS." });
+  }
+
+  const parsed = adminPasswordResetSchema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({ error: "Invalid or expired recovery code or reset request." });
+  }
+
+  try {
+    const { email, recoveryCode, newPassword } = parsed.data;
+    const tokenHash = createHash("sha256").update(recoveryCode).digest("hex");
+    const passwordHash = await bcrypt.hash(newPassword, 12);
+    const now = new Date();
+
+    const reset = await prisma.$transaction(async (tx) => {
+      const resetToken = await tx.adminPasswordResetToken.findUnique({
+        where: { tokenHash },
+        include: { user: true }
+      });
+      if (
+        !resetToken
+        || resetToken.usedAt
+        || resetToken.expiresAt <= now
+        || resetToken.user.email !== email
+        || !resetToken.user.active
+        || !adminRoles.includes(resetToken.user.role)
+      ) {
+        return false;
+      }
+
+      const claimedToken = await tx.adminPasswordResetToken.updateMany({
+        where: { id: resetToken.id, usedAt: null, expiresAt: { gt: now } },
+        data: { usedAt: now }
+      });
+      if (claimedToken.count !== 1) return false;
+
+      await tx.user.update({
+        where: { id: resetToken.userId },
+        data: { passwordHash }
+      });
+      await tx.adminPasswordResetToken.deleteMany({
+        where: { userId: resetToken.userId, usedAt: null }
+      });
+      return true;
+    });
+
+    if (!reset) {
+      return res.status(400).json({ error: "Invalid or expired recovery code or reset request." });
+    }
+    res.json({ message: "Admin password reset. You can sign in with the new password." });
   } catch (error) { next(error); }
 });
 
@@ -352,7 +432,7 @@ app.get("/api/dashboard", authenticate, async (req, res, next) => {
   } catch (error) { next(error); }
 });
 
-const adminOnly = authorize("SUPER_ADMIN", "ADMINISTRATOR", "CONTENT_MANAGER");
+const adminOnly = authorize(...adminRoles);
 
 app.get("/api/admin/catalog", authenticate, adminOnly, async (_req, res, next) => {
   try {

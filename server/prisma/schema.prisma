@@ -57,6 +57,19 @@ model User {
   reviewedQuestions  QuestionReview[] @relation("QuestionReviewer")
   auditLogs          AuditLog[]
   recommendations    Recommendation[]
+  adminPasswordResetTokens AdminPasswordResetToken[]
+}
+
+model AdminPasswordResetToken {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String   @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime @default(now())
+
+  @@index([userId, expiresAt])
 }
 
 model StudentProfile {

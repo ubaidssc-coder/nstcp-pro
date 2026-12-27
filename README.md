@@ -101,23 +101,28 @@ The backend, build, seed, and migration scripts load the server environment rela
 npm run dev
 ```
 
-### Reset an existing admin password
+### Admin password recovery
 
-If an admin is locked out, run this one-time server-side command on the deployment host. It changes only the password of an existing, active administrator; it does not create accounts, enable accounts, or grant roles. By default it targets `admin@nsct.test`; set `ADMIN_RESET_EMAIL` in the shell first to target a different existing administrator.
+The admin login page links to `/admin/reset-password`. To use it, an operator must issue a one-time code on the deployment host. The code is shown only in that terminal, stored in the database as a SHA-256 hash, and expires after 15 minutes. Issuing a new code invalidates any earlier code for that admin.
 
-Enter a new, unique password at the hidden prompt. The value is passed only to the command environment and is not written to the repository or `.env`:
+By default, the command targets `admin@nsct.test`; set `ADMIN_RESET_EMAIL` in the shell to target another existing active administrator:
 
 ```bash
-read -r -s -p "New admin password: " ADMIN_RESET_PASSWORD
-printf '\n'
-export ADMIN_RESET_PASSWORD
-npm run admin:reset-password -w server
-reset_status=$?
-unset ADMIN_RESET_PASSWORD
-if [ "$reset_status" -ne 0 ]; then echo "Admin password reset failed."; fi
+ADMIN_RESET_EMAIL="admin@nsct.test" npm run admin:issue-reset-code -w server
 ```
 
-The command loads `server/.env` (or the root `.env` fallback) and must use the same database as the running backend. It requires a password of at least 16 characters. If the account is missing, inactive, or not already an administrator, it stops without changing the account. Never commit or send the password through chat.
+Enter the printed code and a new password of at least 16 characters on the reset page. The endpoint accepts only existing active admin roles, rate-limits attempts, consumes the code once, and does not create or promote users. Do not send the code or password in chat or store either in the repository.
+
+Password recovery is disabled over plain HTTP in production. Use an HTTPS URL for the frontend/API. If TLS terminates at a reverse proxy, configure `TRUST_PROXY_HOPS` to the known trusted proxy count and prevent direct public access to the backend; do not enable proxy trust for a directly exposed HTTP server. For a current HTTP-only EC2 setup, use the server-only `admin:reset-password` command until HTTPS is configured.
+
+The reset-code table is added by the committed Prisma migration. On EC2, after pulling the code and confirming migration status, apply it with:
+
+```bash
+npm exec -w server -- prisma migrate status --schema prisma/schema.prisma
+npm run prisma:deploy -w server
+```
+
+The existing `admin:reset-password` command remains available as a server-only fallback. It changes only the password of an existing active admin account and accepts the new password through `ADMIN_RESET_PASSWORD`; never put that value in Git or `.env`.
 
 For a production build, pass the public API URL at build time, then run the compiled backend and serve `client/dist` with a production web server:
 
