@@ -1,13 +1,13 @@
 import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
 import { createContext, useContext, useState } from "react";
 import { LandingPage } from "./pages/LandingPage";
-import { LoginPage, RegisterPage } from "./pages/AuthPages";
+import { AdminLoginPage, LoginPage, RegisterPage } from "./pages/AuthPages";
 import { DashboardPage } from "./pages/DashboardPage";
 import { PracticePage } from "./pages/PracticePage";
 import { AdminPage } from "./pages/AdminPage";
 import { AdminResultsPage } from "./pages/AdminResultsPage";
 import { ExaminationPage } from "./pages/ExaminationPage";
-import type { User } from "./api";
+import { hasAdminRole, type User } from "./api";
 import { showSuccessAlert } from "./feedback";
 
 type AuthContextValue = {
@@ -26,14 +26,14 @@ export function useAuth() {
 
 function Protected({ children, admin = false }: { children: React.ReactNode; admin?: boolean }) {
   const { user } = useAuth();
-  if (!user) return <Navigate to="/login" replace />;
-  if (admin && !["SUPER_ADMIN", "ADMINISTRATOR", "CONTENT_MANAGER"].includes(user.role)) return <Navigate to="/dashboard" replace />;
+  if (!user) return <Navigate to={admin ? "/admin/login" : "/login"} replace />;
+  if (admin && !hasAdminRole(user.role)) return <Navigate to="/dashboard" replace />;
   return <>{children}</>;
 }
 
 function DashboardRoute() {
   const { user } = useAuth();
-  const admin = ["SUPER_ADMIN", "ADMINISTRATOR", "CONTENT_MANAGER"].includes(user?.role || "");
+  const admin = hasAdminRole(user?.role);
   return <Protected>{admin ? <Navigate to="/admin" replace /> : <DashboardPage />}</Protected>;
 }
 
@@ -62,6 +62,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/admin/login" element={<AdminLoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/dashboard" element={<DashboardRoute />} />
         <Route path="/practice" element={<Protected><PracticePage /></Protected>} />

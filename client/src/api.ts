@@ -41,3 +41,7 @@ export type User = {
   email: string;
   role: string;
 };
+
+export function hasAdminRole(role: string | null | undefined): boolean {
+  return ["SUPER_ADMIN", "ADMINISTRATOR", "CONTENT_MANAGER"].includes(role || "");
+}

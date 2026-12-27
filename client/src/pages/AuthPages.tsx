@@ -1,9 +1,9 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import { z } from "zod";
 import { Eye, EyeOff } from "lucide-react";
-import { api, getApiErrorMessage } from "../api";
+import { api, getApiErrorMessage, hasAdminRole } from "../api";
 import { useAuth } from "../App";
 import { Brand } from "../components/Shell";
 import { showSuccessAlert } from "../feedback";
@@ -21,29 +21,48 @@ const registerSchema = z.object({
 });
 
 export function LoginPage() {
-  const { setAuth } = useAuth();
+  return <LoginForm adminOnly={false} />;
+}
+
+export function AdminLoginPage() {
+  return <LoginForm adminOnly />;
+}
+
+function LoginForm({ adminOnly }: { adminOnly: boolean }) {
+  const { setAuth, user } = useAuth();
   const navigate = useNavigate();
   const [error, setError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const { register, handleSubmit, formState: { isSubmitting } } = useForm<z.infer<typeof loginSchema>>({ resolver: zodResolver(loginSchema) });
+  if (adminOnly && hasAdminRole(user?.role)) return <Navigate to="/admin" replace />;
+
   const submit = async (values: z.infer<typeof loginSchema>) => {
     setError("");
     try {
       const { data } = await api.post("/auth/login", values);
+      if (adminOnly && !hasAdminRole(data.user?.role)) {
+        setError("This account does not have administrator access.");
+        return;
+      }
       setAuth(data.token, data.user);
       showSuccessAlert("Welcome back.");
-      navigate("/dashboard");
+      navigate(adminOnly ? "/admin" : "/dashboard");
     } catch (error) { setError(getApiErrorMessage(error, "Unable to sign in")); }
   };
   return (
-    <AuthLayout title="Welcome back" subtitle="Continue your NSCT preparation journey">
+    <AuthLayout
+      title={adminOnly ? "Administrator sign in" : "Welcome back"}
+      subtitle={adminOnly ? "Sign in to manage NSCT PRO content" : "Continue your NSCT preparation journey"}
+    >
       <form onSubmit={handleSubmit(submit)} className="space-y-4">
         {error && <div className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
-        <div><label className="mb-2 block text-sm font-medium text-slate-700">Email</label><input className="input" type="email" {...register("email")} /></div>
-        <div><label htmlFor="login-password" className="mb-2 block text-sm font-medium text-slate-700">Password</label><div className="relative"><input id="login-password" className="input pr-12" type={showPassword ? "text" : "password"} {...register("password")} /><button type="button" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword} className="absolute inset-y-0 right-0 inline-flex w-12 items-center justify-center rounded-r-xl text-slate-500 hover:text-indigo-600 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500">{showPassword ? <EyeOff size={18} /> : <Eye size={18} />}</button></div></div>
-        <button className="button-primary w-full" disabled={isSubmitting}>{isSubmitting ? "Signing in..." : "Sign in"}</button>
+        <div><label htmlFor={adminOnly ? "admin-login-email" : "login-email"} className="mb-2 block text-sm font-medium text-slate-700">Email</label><input id={adminOnly ? "admin-login-email" : "login-email"} className="input" type="email" {...register("email")} /></div>
+        <div><label htmlFor={adminOnly ? "admin-login-password" : "login-password"} className="mb-2 block text-sm font-medium text-slate-700">Password</label><div className="relative"><input id={adminOnly ? "admin-login-password" : "login-password"} className="input pr-12" type={showPassword ? "text" : "password"} {...register("password")} /><button type="button" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword} className="absolute inset-y-0 right-0 inline-flex w-12 items-center justify-center rounded-r-xl text-slate-500 hover:text-indigo-600 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500">{showPassword ? <EyeOff size={18} /> : <Eye size={18} />}</button></div></div>
+        <button className="button-primary w-full" disabled={isSubmitting}>{isSubmitting ? "Signing in..." : adminOnly ? "Sign in to admin dashboard" : "Sign in"}</button>
       </form>
-      <p className="mt-5 text-center text-sm text-slate-500">No account? <Link className="font-semibold text-indigo-600" to="/register">Create one</Link></p>
+      {adminOnly
+        ? <p className="mt-5 text-center text-sm text-slate-500">Student? <Link className="font-semibold text-indigo-600" to="/login">Sign in here</Link></p>
+        : <><p className="mt-5 text-center text-sm text-slate-500">No account? <Link className="font-semibold text-indigo-600" to="/register">Create one</Link></p><p className="mt-3 text-center text-sm text-slate-500">Administrator? <Link className="font-semibold text-indigo-600" to="/admin/login">Sign in here</Link></p></>}
     </AuthLayout>
   );
 }

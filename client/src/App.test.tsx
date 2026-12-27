@@ -38,6 +38,51 @@ it("toggles password visibility on the sign-in page", () => {
   expect(screen.getByRole("button", { name: "Hide password" })).toHaveAttribute("aria-pressed", "true");
 });
 
+it("redirects unauthenticated admin routes to the dedicated admin sign-in page", async () => {
+  render(<MemoryRouter initialEntries={["/admin"]}><App /></MemoryRouter>);
+
+  expect(await screen.findByRole("heading", { name: "Administrator sign in" })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Sign in to admin dashboard" })).toBeInTheDocument();
+});
+
+it("does not authenticate a non-admin account through admin sign-in", async () => {
+  const post = vi.spyOn(api, "post").mockResolvedValue({ data: {
+    token: "student-token",
+    user: { id: "student-1", fullName: "Student", email: "student@example.test", role: "STUDENT" }
+  } } as never);
+  render(<MemoryRouter initialEntries={["/admin/login"]}><App /></MemoryRouter>);
+
+  fireEvent.change(screen.getByLabelText("Email"), { target: { value: "student@example.test" } });
+  fireEvent.change(screen.getByLabelText("Password"), { target: { value: "StudentPass123" } });
+  fireEvent.click(screen.getByRole("button", { name: "Sign in to admin dashboard" }));
+
+  expect(await screen.findByText("This account does not have administrator access.")).toBeInTheDocument();
+  expect(post).toHaveBeenCalledWith("/auth/login", { email: "student@example.test", password: "StudentPass123" });
+  expect(localStorage.getItem("nsct_token")).toBeNull();
+  expect(localStorage.getItem("nsct_user")).toBeNull();
+});
+
+it("sends an authenticated admin from admin sign-in to the admin dashboard", async () => {
+  vi.spyOn(api, "post").mockResolvedValue({ data: {
+    token: "admin-token",
+    user: { id: "admin-1", fullName: "Admin", email: "admin@example.test", role: "SUPER_ADMIN" }
+  } } as never);
+  vi.spyOn(api, "get").mockImplementation(async (path) => ({
+    data: path === "/admin/analytics"
+      ? { students: 0, studentsByDepartment: [], studentsBySemester: [], questions: 0, subjects: 0, quizzes: 0, mocks: 0, averageAccuracy: 0 }
+      : { sections: [], subjects: [], examinations: [] }
+  } as never));
+  render(<MemoryRouter initialEntries={["/admin/login"]}><App /></MemoryRouter>);
+
+  fireEvent.change(screen.getByLabelText("Email"), { target: { value: "admin@example.test" } });
+  fireEvent.change(screen.getByLabelText("Password"), { target: { value: "AdminPass123!" } });
+  fireEvent.click(screen.getByRole("button", { name: "Sign in to admin dashboard" }));
+
+  expect(await screen.findByRole("heading", { name: "Administration" })).toBeInTheDocument();
+  expect(localStorage.getItem("nsct_token")).toBe("admin-token");
+  expect(JSON.parse(localStorage.getItem("nsct_user") || "{}").role).toBe("SUPER_ADMIN");
+});
+
 it("returns to sign-in after account creation without authenticating", async () => {
   const post = vi.spyOn(api, "post").mockResolvedValue({ data: { token: "new-token", user: { id: "student-1" } } } as never);
   const { container } = render(<MemoryRouter initialEntries={["/register"]}><App /></MemoryRouter>);
