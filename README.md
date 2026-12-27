@@ -101,6 +101,24 @@ The backend, build, seed, and migration scripts load the server environment rela
 npm run dev
 ```
 
+### Reset an existing admin password
+
+If an admin is locked out, run this one-time server-side command on the deployment host. It changes only the password of an existing, active administrator; it does not create accounts, enable accounts, or grant roles. By default it targets `admin@nsct.test`; set `ADMIN_RESET_EMAIL` in the shell first to target a different existing administrator.
+
+Enter a new, unique password at the hidden prompt. The value is passed only to the command environment and is not written to the repository or `.env`:
+
+```bash
+read -r -s -p "New admin password: " ADMIN_RESET_PASSWORD
+printf '\n'
+export ADMIN_RESET_PASSWORD
+npm run admin:reset-password -w server
+reset_status=$?
+unset ADMIN_RESET_PASSWORD
+if [ "$reset_status" -ne 0 ]; then echo "Admin password reset failed."; fi
+```
+
+The command loads `server/.env` (or the root `.env` fallback) and must use the same database as the running backend. It requires a password of at least 16 characters. If the account is missing, inactive, or not already an administrator, it stops without changing the account. Never commit or send the password through chat.
+
 For a production build, pass the public API URL at build time, then run the compiled backend and serve `client/dist` with a production web server:
 
 ```bash
