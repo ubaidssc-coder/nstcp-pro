@@ -1,8 +1,14 @@
-import "dotenv/config";
+import dotenv from "dotenv";
 import bcrypt from "bcryptjs";
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { PrismaClient, Difficulty, CognitiveLevel, VerificationStatus } from "@prisma/client";
+
+const serverDirectory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const serverEnvPath = path.resolve(serverDirectory, ".env");
+const projectEnvPath = path.resolve(serverDirectory, "..", ".env");
+dotenv.config({ path: fs.existsSync(serverEnvPath) ? serverEnvPath : projectEnvPath });
 
 const prisma = new PrismaClient();
 

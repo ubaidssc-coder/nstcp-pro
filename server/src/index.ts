@@ -1,14 +1,26 @@
-import "dotenv/config";
+import dotenv from "dotenv";
 import cors from "cors";
 import express from "express";
 import rateLimit from "express-rate-limit";
 import helmet from "helmet";
 import bcrypt from "bcryptjs";
 import jwt, { JwtPayload, SignOptions } from "jsonwebtoken";
+import { existsSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { z } from "zod";
 import { PrismaClient, Role } from "@prisma/client";
 import { shuffle } from "./shuffle.js";
 import { parseMcqText } from "./mcqImport.js";
+
+const serverDirectory = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const serverEnvPath = resolve(serverDirectory, ".env");
+const projectEnvPath = resolve(serverDirectory, "..", ".env");
+dotenv.config({ path: existsSync(serverEnvPath) ? serverEnvPath : projectEnvPath });
+
+if (process.env.NODE_ENV !== "test" && !process.env.DATABASE_URL) {
+  throw new Error("DATABASE_URL is required. Configure server/.env or the backend environment.");
+}
 
 const app = express();
 export const prisma = new PrismaClient();

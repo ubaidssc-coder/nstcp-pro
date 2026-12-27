@@ -1,7 +1,13 @@
-import "dotenv/config";
+import dotenv from "dotenv";
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { resolve } from "node:path";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const serverDirectory = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const serverEnvPath = resolve(serverDirectory, ".env");
+const projectEnvPath = resolve(serverDirectory, "..", ".env");
+dotenv.config({ path: existsSync(serverEnvPath) ? serverEnvPath : projectEnvPath });
 
 if (!process.env.DATABASE_URL && process.env.POSTGRES_PRISMA_URL) {
   process.env.DATABASE_URL = process.env.POSTGRES_PRISMA_URL;

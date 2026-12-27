@@ -14,7 +14,7 @@ NSCT PRO is a full-stack, PostgreSQL-backed national skill competency test prepa
 
 1. Install Node.js 20+ and PostgreSQL.
 2. Run `npm install`.
-3. Copy `server/.env.example` to `server/.env` and set `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, and `JWT_SECRET`.
+3. Copy `server/.env.example` to `server/.env` and replace its placeholders with your PostgreSQL connection strings and a private `JWT_SECRET`. Never commit `server/.env`.
 4. Copy `client/.env.example` to `client/.env.local`.
 5. Run `npm run prisma:migrate -w server`.
 6. Run `npm run prisma:seed -w server`.
@@ -34,6 +34,17 @@ npm run prisma:generate -w server
 npm run prisma:migrate -w server
 npm run prisma:seed -w server
 ```
+
+The Prisma schema at `server/prisma/schema.prisma` reads `DATABASE_URL` for application connections and `DATABASE_URL_UNPOOLED` for migrations. Backend startup loads `server/.env` relative to the server files, regardless of the process working directory; process environment variables take precedence. If `server/.env` is absent, a root `.env` is used as a fallback.
+
+Use this format in the backend environment, replacing every placeholder with values from your PostgreSQL provider:
+
+```dotenv
+DATABASE_URL="postgresql://USERNAME:PASSWORD@HOST:5432/DATABASE_NAME?schema=public"
+DATABASE_URL_UNPOOLED="postgresql://USERNAME:PASSWORD@HOST:5432/DATABASE_NAME?schema=public"
+```
+
+Do not use `localhost` unless PostgreSQL is running on the same machine as the backend. The repository cannot determine whether your EC2 database is local, RDS, Neon, or another external service; use the actual endpoint and credentials assigned to your deployment.
 
 ## Vercel and Neon deployment
 
@@ -58,25 +69,52 @@ Never commit database connection strings or production secrets.
 
 ## AWS EC2 deployment
 
-The production Vite build reads `client/.env.production`, which sets the public API URL to `http://52.64.182.140:4000/api`. The frontend uses `VITE_API_URL` when it points to a non-local API. If a copied local `.env.local` still points to `localhost`, the frontend uses the page hostname with port `4000` instead, so a Vite dev server opened through the EC2 public IP does not call the visitor's `localhost`.
+The frontend uses `VITE_API_URL` when it points to a non-local API. A Vite dev server opened through the EC2 public IP derives the API host from the page hostname, even if an old local `.env.local` still points to `localhost`. For a production Vite build, set the public API URL at build time:
 
-Keep PostgreSQL credentials and `JWT_SECRET` only in the backend environment (`server/.env` or the backend service configuration). On EC2, configure `CLIENT_ORIGIN=http://52.64.182.140:5173` and `PORT=4000`. `CLIENT_ORIGIN` also accepts comma-separated origins for local development. The API health check at `/api/health` verifies database connectivity.
+```bash
+VITE_API_URL="http://52.64.182.140:4000/api" npm run build -w client
+```
 
-From the repository root on EC2, build and start the services with:
+Keep PostgreSQL credentials and `JWT_SECRET` only in the backend environment (`server/.env` or the backend service configuration). On EC2, configure `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `JWT_SECRET`, `CLIENT_ORIGIN=http://52.64.182.140:5173`, and `PORT=4000`. `CLIENT_ORIGIN` also accepts comma-separated origins for local development. The API health check at `/api/health` executes a database query to verify connectivity.
+
+From the repository root on EC2, create the backend environment file only if it does not already exist:
+
+```bash
+if [ ! -f server/.env ]; then cp server/.env.example server/.env; fi
+nano server/.env
+```
+
+Replace the placeholders with the real values from your database provider. Do not copy local-development credentials to EC2. Then validate the schema, check the database/migration state, and apply pending migrations:
 
 ```bash
 npm install
-npm run build
-npm run dev -w server
-npm run dev -w client -- --host 0.0.0.0
+npm run prisma:generate -w server
+npm exec -w server -- prisma migrate status --schema prisma/schema.prisma
+npm run prisma:deploy -w server
 ```
 
-Run the two `npm run dev` commands in separate service processes/terminals. Allow inbound TCP traffic to ports `5173` and `4000` in the EC2 security group; restrict access to port `4000` to trusted sources where possible. For production, run the compiled backend with `npm run start -w server` and serve `client/dist` with a production web server.
+`prisma migrate status` checks connectivity and migration state; `prisma migrate deploy` applies only pending committed migrations and does not reset tables or delete records. If status reports an existing database with an untracked/baseline schema, stop and reconcile its migration history before deploying. The project has an initial migration at `server/prisma/migrations/20261222214000_init`; do not use `db push` or reset commands against a database containing data.
+
+The backend, build, seed, and migration scripts load the server environment relative to their own file locations, so they work when invoked from the repository root. To run the current Vite development setup, start both services with:
+
+```bash
+npm run dev
+```
+
+For a production build, pass the public API URL at build time, then run the compiled backend and serve `client/dist` with a production web server:
+
+```bash
+VITE_API_URL="http://52.64.182.140:4000/api" npm run build
+npm run start -w server
+```
+
+Allow inbound TCP traffic to ports `5173` and `4000` in the EC2 security group; restrict access to port `4000` to trusted sources where possible.
 
 Test the API and database from the instance with:
 
 ```bash
 curl http://127.0.0.1:4000/api/health
+curl http://52.64.182.140:4000/api/health
 curl -i -X POST http://127.0.0.1:4000/api/auth/login \
   -H "Content-Type: application/json" \
   -d "{}"
