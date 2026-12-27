@@ -1,7 +1,21 @@
 import axios from "axios";
 
+const localHostnames = new Set(["localhost", "127.0.0.1", "::1"]);
+const frontendHostname = window.location.hostname;
+const configuredApiUrl = import.meta.env.VITE_API_URL;
+const configuredApiHostname = configuredApiUrl
+  ? new URL(configuredApiUrl, window.location.origin).hostname
+  : "";
+const shouldUseConfiguredApi = configuredApiUrl
+  && (localHostnames.has(frontendHostname) || !localHostnames.has(configuredApiHostname));
+const apiBaseUrl = shouldUseConfiguredApi
+  ? configuredApiUrl
+  : import.meta.env.PROD
+    ? "/api"
+    : `${window.location.protocol}//${frontendHostname}:4000/api`;
+
 export const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || (import.meta.env.PROD ? "/api" : "http://localhost:4000/api")
+  baseURL: apiBaseUrl
 });
 
 api.interceptors.request.use((config) => {

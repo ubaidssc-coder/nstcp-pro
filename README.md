@@ -56,6 +56,34 @@ npm run prisma:deploy -w server
 
 Never commit database connection strings or production secrets.
 
+## AWS EC2 deployment
+
+The production Vite build reads `client/.env.production`, which sets the public API URL to `http://52.64.182.140:4000/api`. The frontend uses `VITE_API_URL` when it points to a non-local API. If a copied local `.env.local` still points to `localhost`, the frontend uses the page hostname with port `4000` instead, so a Vite dev server opened through the EC2 public IP does not call the visitor's `localhost`.
+
+Keep PostgreSQL credentials and `JWT_SECRET` only in the backend environment (`server/.env` or the backend service configuration). On EC2, configure `CLIENT_ORIGIN=http://52.64.182.140:5173` and `PORT=4000`. `CLIENT_ORIGIN` also accepts comma-separated origins for local development. The API health check at `/api/health` verifies database connectivity.
+
+From the repository root on EC2, build and start the services with:
+
+```bash
+npm install
+npm run build
+npm run dev -w server
+npm run dev -w client -- --host 0.0.0.0
+```
+
+Run the two `npm run dev` commands in separate service processes/terminals. Allow inbound TCP traffic to ports `5173` and `4000` in the EC2 security group; restrict access to port `4000` to trusted sources where possible. For production, run the compiled backend with `npm run start -w server` and serve `client/dist` with a production web server.
+
+Test the API and database from the instance with:
+
+```bash
+curl http://127.0.0.1:4000/api/health
+curl -i -X POST http://127.0.0.1:4000/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d "{}"
+```
+
+The login test should reach the route and return `400` for the intentionally invalid body, rather than `404`.
+
 ## API overview
 
 - `POST /api/auth/register`

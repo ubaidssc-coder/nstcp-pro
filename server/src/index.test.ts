@@ -12,6 +12,19 @@ describe("NSCT API", () => {
   it("rejects invalid registration data", async () => {
     const response = await request(app).post("/api/auth/register").send({ email: "invalid", password: "1" });
     expect(response.status).toBe(400);
+
+    const loginResponse = await request(app).post("/api/auth/login").send({});
+    expect(loginResponse.status).toBe(400);
+  });
+
+  it("allows the EC2 frontend origin for API requests", async () => {
+    const response = await request(app)
+      .options("/api/auth/login")
+      .set("Origin", "http://52.64.182.140:5173")
+      .set("Access-Control-Request-Method", "POST");
+
+    expect(response.status).toBe(204);
+    expect(response.headers["access-control-allow-origin"]).toBe("http://52.64.182.140:5173");
   });
 
   it("protects the content administration endpoints", async () => {

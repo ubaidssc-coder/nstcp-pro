@@ -15,14 +15,18 @@ export const prisma = new PrismaClient();
 
 const port = Number(process.env.PORT || 4000);
 const jwtSecret = process.env.JWT_SECRET || (process.env.NODE_ENV === "test" ? "development-only-change-me" : "");
-const clientOrigin = process.env.CLIENT_ORIGIN || "http://localhost:5173";
+const allowedClientOrigins = new Set([
+  "http://localhost:5173",
+  "http://52.64.182.140:5173",
+  ...(process.env.CLIENT_ORIGIN || "").split(",").map((origin) => origin.trim()).filter(Boolean)
+]);
 
 app.use(helmet());
 app.use(cors({
   credentials: true,
   origin(origin, callback) {
     if (!origin) return callback(null, true);
-    if (origin === clientOrigin) return callback(null, true);
+    if (allowedClientOrigins.has(origin)) return callback(null, true);
     if (/^https:\/\/([a-z0-9-]+\.)*vercel\.app$/i.test(origin)) return callback(null, true);
     return callback(new Error("Origin is not allowed"));
   }
@@ -988,7 +992,7 @@ app.use((error: any, _req: express.Request, res: express.Response, _next: expres
 });
 
 if (process.env.NODE_ENV !== "test" && !process.env.VERCEL) {
-  app.listen(port, () => console.log(`NSCT PRO API listening on port ${port}`));
+  app.listen(port, "0.0.0.0", () => console.log(`NSCT PRO API listening on port ${port}`));
 }
 
 export default app;
