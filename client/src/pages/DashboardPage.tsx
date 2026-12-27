@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Award, BookOpenCheck, Clock3, Sparkles, Target } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { api } from "../api";
+import { api, getApiErrorMessage } from "../api";
 import { AppShell } from "../components/Shell";
 
 type DashboardData = {
@@ -31,7 +31,7 @@ export function DashboardPage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    api.get("/dashboard").then(({ data }) => setData(data)).catch((error) => setError(error.response?.data?.error || "Unable to load dashboard")).finally(() => setLoading(false));
+    api.get("/dashboard").then(({ data }) => setData(data)).catch((error) => setError(getApiErrorMessage(error, "Unable to load dashboard"))).finally(() => setLoading(false));
   }, []);
 
   const subjectChart = (data?.subjectProgress || []).map((item) => ({

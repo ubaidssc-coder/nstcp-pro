@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import Swal from "sweetalert2";
+import { showWarningAlert } from "./feedback";
 
 type AssessmentStopHandler = () => void;
 
@@ -77,11 +78,5 @@ export function useAssessmentGuard(active: boolean, onFullscreenExit: Assessment
 }
 
 function showAssessmentWarning(message: string, confirmButtonText = "Return to assessment") {
-  void Swal.fire({
-    icon: "warning",
-    title: "Assessment still in progress",
-    text: message,
-    confirmButtonText,
-    allowOutsideClick: false
-  });
+  void showWarningAlert("Assessment still in progress", message, confirmButtonText);
 }

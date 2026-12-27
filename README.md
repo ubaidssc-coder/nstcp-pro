@@ -44,6 +44,7 @@ Connect the Neon database resource to the Vercel project with the standard (unpr
 - `DATABASE_URL`: Neon pooled connection string for application traffic.
 - `DATABASE_URL_UNPOOLED`: Neon direct (non-pooled) connection string for Prisma migrations.
 - `JWT_SECRET`: a private, randomly generated secret.
+- `CLIENT_ORIGIN`: optional; set the public frontend origin if CORS must allow a custom domain. Vercel preview domains and same-origin requests are allowed automatically.
 
 The Vercel build command applies committed Prisma migrations before building the app. Enable Neon preview branching for Preview deployments so migrations run against an isolated branch; Production uses the Neon production branch. Add `JWT_SECRET` privately in Vercel for Production (and Preview if used).
 

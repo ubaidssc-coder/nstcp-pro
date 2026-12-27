@@ -14,25 +14,44 @@ const app = express();
 export const prisma = new PrismaClient();
 
 const port = Number(process.env.PORT || 4000);
-const jwtSecret = process.env.JWT_SECRET || (process.env.NODE_ENV === "production" ? "" : "development-only-change-me");
-if (!jwtSecret) throw new Error("JWT_SECRET must be configured in production");
+const jwtSecret = process.env.JWT_SECRET || (process.env.NODE_ENV === "test" ? "development-only-change-me" : "");
 const clientOrigin = process.env.CLIENT_ORIGIN || "http://localhost:5173";
 
 app.use(helmet());
-app.use(cors({ origin: clientOrigin, credentials: true }));
+app.use(cors({
+  credentials: true,
+  origin(origin, callback) {
+    if (!origin) return callback(null, true);
+    if (origin === clientOrigin) return callback(null, true);
+    if (/^https:\/\/([a-z0-9-]+\.)*vercel\.app$/i.test(origin)) return callback(null, true);
+    return callback(new Error("Origin is not allowed"));
+  }
+}));
 app.use(express.json({ limit: "1mb" }));
 app.use("/api", rateLimit({ windowMs: 15 * 60 * 1000, limit: 300 }));
+
+app.get("/api/health", async (_req, res) => {
+  try {
+    await prisma.$queryRaw`SELECT 1`;
+    res.status(200).json({ status: "ok", database: "connected" });
+  } catch (error) {
+    console.error("Database health check failed", error);
+    res.status(503).json({ status: "error", database: "unavailable" });
+  }
+});
 
 type AuthUser = { id: string; role: Role; email: string };
 type AuthedRequest = express.Request & { user: AuthUser };
 
 function signToken(user: AuthUser) {
+  if (!jwtSecret) throw Object.assign(new Error("JWT_SECRET must be configured"), { statusCode: 500 });
   return jwt.sign(user, jwtSecret, { expiresIn: process.env.JWT_EXPIRES_IN || "7d" } as SignOptions);
 }
 
 function authenticate(req: express.Request, res: express.Response, next: express.NextFunction) {
   const header = req.headers.authorization;
   if (!header?.startsWith("Bearer ")) return res.status(401).json({ error: "Authentication required" });
+  if (!jwtSecret) return res.status(500).json({ error: "Server authentication is not configured" });
   try {
     const payload = jwt.verify(header.slice(7), jwtSecret) as JwtPayload & AuthUser;
     (req as AuthedRequest).user = { id: payload.id, role: payload.role, email: payload.email };
@@ -65,8 +84,6 @@ const loginSchema = z.object({
   email: z.string().email(),
   password: z.string().min(1)
 });
-
-app.get("/api/health", (_req, res) => res.json({ status: "ok" }));
 
 app.post("/api/auth/register", async (req, res, next) => {
   const parsed = registrationSchema.safeParse(req.body);

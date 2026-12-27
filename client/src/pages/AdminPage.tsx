@@ -5,7 +5,7 @@ import {
 } from "lucide-react";
 import { api } from "../api";
 import { AppShell } from "../components/Shell";
-import { showSuccessAlert } from "../feedback";
+import { confirmAction, showSuccessAlert } from "../feedback";
 
 type AdminAction = "subject" | "topic" | "manage" | "import" | "review" | "blueprint" | "publish";
 type Section = { id: string; name: string };
@@ -295,7 +295,12 @@ export function AdminPage() {
   };
 
   const deleteManagedQuestion = async (question: ManagedQuestion) => {
-    if (!window.confirm("Delete this MCQ? This action cannot be undone.")) return;
+    const confirmed = await confirmAction(
+      "Delete this MCQ?",
+      "This action cannot be undone.",
+      "Delete MCQ"
+    );
+    if (!confirmed) return;
     setBusy(true);
     setModalError("");
     try {

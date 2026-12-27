@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Flag, Timer, ArrowLeft, ArrowRight, CheckCircle2, XCircle } from "lucide-react";
-import { api } from "../api";
+import { api, getApiErrorMessage } from "../api";
 import { AppShell } from "../components/Shell";
 import { confirmAssessmentStart, requestAssessmentFullscreen, useAssessmentGuard } from "../assessmentGuard";
 import { showSuccessAlert } from "../feedback";
@@ -38,7 +38,7 @@ export function PracticePage() {
       const { data } = await api.post("/practice/start", { subjectId, topicId: topicId || undefined, difficulty: difficulty || undefined, limit });
       setSession(data); setCurrent(0); setAnswers({});
       showSuccessAlert("Practice session ready.");
-    } catch (error: any) { setError(error.response?.data?.error || "Unable to start practice"); }
+    } catch (error) { setError(getApiErrorMessage(error, "Unable to start practice")); }
     finally { setLoading(false); }
   };
 
@@ -58,7 +58,7 @@ export function PracticePage() {
       const { data } = await api.post("/practice/submit", payload);
       setReview(data.review); setScore(data.score);
       showSuccessAlert(`Practice completed with ${Math.round(data.score)}% accuracy.`);
-    } catch (error: any) { setError(error.response?.data?.error || "Unable to submit practice"); }
+    } catch (error) { setError(getApiErrorMessage(error, "Unable to submit practice")); }
     finally { submittingRef.current = false; setLoading(false); }
   };
 

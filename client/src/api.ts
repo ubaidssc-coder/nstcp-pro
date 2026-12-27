@@ -10,6 +10,17 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+export function getApiErrorMessage(error: unknown, fallback: string): string {
+  if (typeof error === "object" && error !== null) {
+    const response = (error as { response?: { data?: unknown } }).response;
+    if (typeof response?.data === "object" && response.data !== null) {
+      const apiError = (response.data as { error?: unknown }).error;
+      if (typeof apiError === "string") return apiError;
+    }
+  }
+  return fallback;
+}
+
 export type User = {
   id: string;
   fullName: string;

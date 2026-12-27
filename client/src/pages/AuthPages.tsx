@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
 import { z } from "zod";
 import { Eye, EyeOff } from "lucide-react";
-import { api } from "../api";
+import { api, getApiErrorMessage } from "../api";
 import { useAuth } from "../App";
 import { Brand } from "../components/Shell";
 import { showSuccessAlert } from "../feedback";
@@ -33,7 +33,7 @@ export function LoginPage() {
       setAuth(data.token, data.user);
       showSuccessAlert("Welcome back.");
       navigate("/dashboard");
-    } catch (error: any) { setError(error.response?.data?.error || "Unable to sign in"); }
+    } catch (error) { setError(getApiErrorMessage(error, "Unable to sign in")); }
   };
   return (
     <AuthLayout title="Welcome back" subtitle="Continue your NSCT preparation journey">
@@ -58,7 +58,7 @@ export function RegisterPage() {
       await api.post("/auth/register", values);
       showSuccessAlert("Your account has been created.");
       navigate("/login");
-    } catch (error: any) { setError(error.response?.data?.error || "Unable to create account"); }
+    } catch (error) { setError(getApiErrorMessage(error, "Unable to create account")); }
   };
   return (
     <AuthLayout title="Create your account" subtitle="Start tracking your preparation journey">
