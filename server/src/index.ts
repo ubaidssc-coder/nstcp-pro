@@ -1359,27 +1359,66 @@ app.get("/api/admin/students", authenticate, adminOnly, async (_req, res, next) 
 
 app.get("/api/admin/examination-results", authenticate, adminOnly, async (_req, res, next) => {
   try {
-    const attempts = await prisma.examinationAttempt.findMany({
-      where: { status: { in: ["SUBMITTED", "EXPIRED"] } },
-      include: {
-        profile: { include: { user: true, university: true, degreeProgram: true } },
-        examination: { select: { title: true } }
-      },
-      orderBy: { submittedAt: "desc" }
+    const [examAttempts, quizAttempts] = await Promise.all([
+      prisma.examinationAttempt.findMany({
+        where: { status: { in: ["SUBMITTED", "EXPIRED"] } },
+        include: {
+          profile: { include: { user: true, university: true, degreeProgram: true } },
+          examination: { select: { title: true } }
+        },
+        orderBy: { submittedAt: "desc" }
+      }),
+      prisma.quizAttempt.findMany({
+        where: { status: "SUBMITTED" },
+        include: {
+          profile: { include: { user: true, university: true, degreeProgram: true } },
+          quiz: { select: { title: true } },
+          answers: {
+            take: 1,
+            include: { question: { include: { subject: { select: { name: true } } } } }
+          }
+        },
+        orderBy: { submittedAt: "desc" }
+      })
+    ]);
+
+    const combined = [
+      ...examAttempts.map((attempt) => ({
+        id: attempt.id,
+        studentName: attempt.profile.user.fullName,
+        email: attempt.profile.user.email,
+        registrationNumber: attempt.profile.registrationNumber,
+        department: attempt.profile.degreeProgram?.name || "",
+        semester: attempt.profile.currentSemester,
+        university: attempt.profile.university?.name || "",
+        examination: attempt.examination.title,
+        score: attempt.score,
+        status: attempt.status,
+        submittedAt: attempt.submittedAt
+      })),
+      ...quizAttempts.map((attempt) => {
+        const subjectName = attempt.answers[0]?.question?.subject?.name;
+        return {
+          id: attempt.id,
+          studentName: attempt.profile.user.fullName,
+          email: attempt.profile.user.email,
+          registrationNumber: attempt.profile.registrationNumber,
+          department: attempt.profile.degreeProgram?.name || "",
+          semester: attempt.profile.currentSemester,
+          university: attempt.profile.university?.name || "",
+          examination: subjectName ? `Practice Quiz: ${subjectName}` : attempt.quiz.title,
+          score: attempt.score,
+          status: attempt.status,
+          submittedAt: attempt.submittedAt
+        };
+      })
+    ].sort((a, b) => {
+      const timeA = a.submittedAt ? new Date(a.submittedAt).getTime() : 0;
+      const timeB = b.submittedAt ? new Date(b.submittedAt).getTime() : 0;
+      return timeB - timeA;
     });
-    res.json(attempts.map((attempt) => ({
-      id: attempt.id,
-      studentName: attempt.profile.user.fullName,
-      email: attempt.profile.user.email,
-      registrationNumber: attempt.profile.registrationNumber,
-      department: attempt.profile.degreeProgram?.name || "",
-      semester: attempt.profile.currentSemester,
-      university: attempt.profile.university?.name || "",
-      examination: attempt.examination.title,
-      score: attempt.score,
-      status: attempt.status,
-      submittedAt: attempt.submittedAt
-    })));
+
+    res.json(combined);
   } catch (error) { next(error); }
 });
 
