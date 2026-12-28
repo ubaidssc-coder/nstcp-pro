@@ -503,6 +503,55 @@ app.get("/api/dashboard", authenticate, async (req, res, next) => {
 
 const adminOnly = authorize(...adminRoles);
 
+const DEFAULT_MCQ_SUBJECTS = [
+  { name: "Programming Fundamentals", slug: "programming-fundamentals", section: "Section I - Computing Core", sortOrder: 1, weightage: 10 },
+  { name: "Object-Oriented Programming", slug: "object-oriented-programming", section: "Section I - Computing Core", sortOrder: 1, weightage: 10 },
+  { name: "Database Systems", slug: "database-systems", section: "Section I - Computing Core", sortOrder: 1, weightage: 10 },
+  { name: "Data Structures", slug: "data-structures", section: "Section I - Computing Core", sortOrder: 1, weightage: 10 },
+  { name: "Information Security / Cyber Security", slug: "information-security-cyber-security", section: "Section I - Computing Core", sortOrder: 1, weightage: 10 },
+  { name: "Artificial Intelligence and Machine Learning", slug: "artificial-intelligence-and-machine-learning", section: "Section I - Computing Core", sortOrder: 1, weightage: 10 },
+  { name: "Computer Networks", slug: "computer-networks", section: "Section I - Computing Core", sortOrder: 1, weightage: 10 },
+  { name: "Software Engineering", slug: "software-engineering", section: "Section I - Computing Core", sortOrder: 1, weightage: 10 },
+  { name: "Operating Systems", slug: "operating-systems", section: "Section I - Computing Core", sortOrder: 1, weightage: 10 },
+  { name: "Analysis of Algorithms", slug: "analysis-of-algorithms", section: "Section I - Computing Core", sortOrder: 1, weightage: 10 },
+  { name: "Web Development", slug: "web-development", section: "Supporting Preparation", sortOrder: 2, weightage: 5 },
+  { name: "Problem Solving and Analytical Skills", slug: "problem-solving-and-analytical-skills", section: "Supporting Preparation", sortOrder: 2, weightage: 5 }
+] as const;
+
+async function resolveSubjectForImport(subjectId: string, topicId?: string) {
+  if (subjectId.startsWith("slug:")) {
+    const slug = subjectId.slice(5);
+    const preset = DEFAULT_MCQ_SUBJECTS.find((item) => item.slug === slug);
+    if (!preset) return null;
+    const syllabus = await prisma.syllabusVersion.upsert({
+      where: { name_effectiveYear: { name: "NSCT 2026", effectiveYear: 2026 } },
+      update: {},
+      create: { name: "NSCT 2026", effectiveYear: 2026, active: true }
+    });
+    const section = await prisma.section.upsert({
+      where: { syllabusVersionId_name: { syllabusVersionId: syllabus.id, name: preset.section } },
+      update: {},
+      create: { syllabusVersionId: syllabus.id, name: preset.section, sortOrder: preset.sortOrder }
+    });
+    return prisma.subject.upsert({
+      where: { slug: preset.slug },
+      update: { active: true },
+      create: {
+        name: preset.name,
+        slug: preset.slug,
+        overview: `Preparation coverage for ${preset.name}.`,
+        sectionId: section.id,
+        weightage: preset.weightage
+      },
+      include: { topics: { where: topicId ? { id: topicId } : undefined, select: { id: true, objective: true } } }
+    });
+  }
+  return prisma.subject.findFirst({
+    where: { id: subjectId, active: true },
+    include: { topics: { where: topicId ? { id: topicId } : undefined, select: { id: true, objective: true } } }
+  });
+}
+
 app.get("/api/admin/catalog", authenticate, adminOnly, async (_req, res, next) => {
   try {
     const [activeSyllabus, subjects, examinations, publishedCounts] = await Promise.all([
@@ -524,12 +573,26 @@ app.get("/api/admin/catalog", authenticate, adminOnly, async (_req, res, next) =
       })
     ]);
     const publishedCountBySubject = new Map(publishedCounts.map((item) => [item.subjectId, item._count._all]));
-    res.json({
-      sections: activeSyllabus?.sections || [],
-      subjects: subjects.map((subject) => ({
+    const existingSlugs = new Set(subjects.map((subject) => subject.slug));
+    const mergedSubjects = [
+      ...subjects.map((subject) => ({
         ...subject,
         publishedQuestionCount: publishedCountBySubject.get(subject.id) || 0
       })),
+      ...DEFAULT_MCQ_SUBJECTS
+        .filter((preset) => !existingSlugs.has(preset.slug))
+        .map((preset) => ({
+          id: `slug:${preset.slug}`,
+          name: preset.name,
+          slug: preset.slug,
+          topics: [],
+          publishedQuestionCount: 0
+        }))
+    ].sort((a, b) => a.name.localeCompare(b.name));
+
+    res.json({
+      sections: activeSyllabus?.sections || [],
+      subjects: mergedSubjects,
       examinations
     });
   } catch (error) { next(error); }
@@ -698,10 +761,7 @@ app.post("/api/admin/questions/import", authenticate, adminOnly, async (req, res
   if (tooShort) return res.status(400).json({ error: `Question ${tooShort.questionNumber} must contain at least 10 characters` });
 
   try {
-    const subject = await prisma.subject.findFirst({
-      where: { id: parsed.data.subjectId, active: true },
-      include: { topics: { where: { id: parsed.data.topicId }, select: { id: true, objective: true } } }
-    });
+    const subject = await resolveSubjectForImport(parsed.data.subjectId, parsed.data.topicId);
     if (!subject) return res.status(404).json({ error: "Active subject not found" });
     const topic = parsed.data.topicId ? subject.topics[0] : undefined;
     if (parsed.data.topicId && !topic) return res.status(400).json({ error: "Selected topic does not belong to this subject" });
