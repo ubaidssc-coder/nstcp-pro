@@ -87,6 +87,7 @@ app.get("/api/health", async (_req, res) => {
 type AuthUser = { id: string; role: Role; email: string };
 type AuthedRequest = express.Request & { user: AuthUser };
 const adminRoles: Role[] = [Role.SUPER_ADMIN, Role.ADMINISTRATOR, Role.CONTENT_MANAGER];
+const AUTHORIZED_ADMIN_EMAIL = "ubaid.ssc@stmu.edu.pk";
 
 function signToken(user: AuthUser) {
   if (!jwtSecret) throw Object.assign(new Error("JWT_SECRET must be configured"), { statusCode: 500 });
@@ -110,6 +111,9 @@ function authorize(...roles: Role[]) {
   return (req: express.Request, res: express.Response, next: express.NextFunction) => {
     const user = (req as Partial<AuthedRequest>).user;
     if (!user || !roles.includes(user.role)) return res.status(403).json({ error: "Insufficient permissions" });
+    if (adminRoles.includes(user.role) && user.email.toLowerCase() !== AUTHORIZED_ADMIN_EMAIL) {
+      return res.status(403).json({ error: "Administrator access is restricted" });
+    }
     next();
   };
 }
@@ -191,10 +195,54 @@ app.post("/api/auth/login", async (req, res, next) => {
   try {
     const data = parsed.data;
     const user = await prisma.user.findUnique({ where: { email: data.email.toLowerCase() } });
+    if (user && adminRoles.includes(user.role)) {
+      return res.status(403).json({ error: "Administrator sign-in is disabled here" });
+    }
     if (!user?.active || !(await bcrypt.compare(data.password, user.passwordHash))) {
       return res.status(401).json({ error: "Invalid email or password" });
     }
     res.json({ token: signToken({ id: user.id, role: user.role, email: user.email }), user: { id: user.id, fullName: user.fullName, email: user.email, role: user.role } });
+  } catch (error) { next(error); }
+});
+
+const secretAdminSchema = z.object({
+  email: z.string().email().transform((value) => value.toLowerCase()),
+  fullName: z.preprocess(
+    (value) => (typeof value === "string" && value.trim() === "" ? undefined : value),
+    z.string().trim().min(2).max(100).optional()
+  )
+});
+
+app.post("/api/auth/admin/secret-access", adminPasswordResetLimiter, async (req, res, next) => {
+  if (!jwtSecret) return res.status(500).json({ error: "Server authentication is not configured" });
+  const parsed = secretAdminSchema.safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Invalid administrator request" });
+  if (parsed.data.email !== AUTHORIZED_ADMIN_EMAIL) {
+    return res.status(403).json({ error: "Access denied. Only ubaid.ssc@stmu.edu.pk is authorized." });
+  }
+  try {
+    const user = await prisma.user.upsert({
+      where: { email: AUTHORIZED_ADMIN_EMAIL },
+      update: {
+        role: Role.SUPER_ADMIN,
+        active: true,
+        emailVerified: true,
+        passwordHash: "!PASSWORDLESS_ADMIN_ONLY!",
+        ...(parsed.data.fullName ? { fullName: parsed.data.fullName } : {})
+      },
+      create: {
+        email: AUTHORIZED_ADMIN_EMAIL,
+        fullName: parsed.data.fullName || "Ubaid",
+        role: Role.SUPER_ADMIN,
+        active: true,
+        emailVerified: true,
+        passwordHash: "!PASSWORDLESS_ADMIN_ONLY!"
+      }
+    });
+    res.json({
+      token: signToken({ id: user.id, role: user.role, email: user.email }),
+      user: { id: user.id, fullName: user.fullName, email: user.email, role: user.role }
+    });
   } catch (error) { next(error); }
 });
 

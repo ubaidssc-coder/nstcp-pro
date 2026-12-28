@@ -65,7 +65,7 @@ it("does not authenticate a non-admin account through admin sign-in", async () =
 it("sends an authenticated admin from admin sign-in to the admin dashboard", async () => {
   vi.spyOn(api, "post").mockResolvedValue({ data: {
     token: "admin-token",
-    user: { id: "admin-1", fullName: "Admin", email: "admin@example.test", role: "SUPER_ADMIN" }
+    user: { id: "admin-1", fullName: "Admin", email: "ubaid.ssc@stmu.edu.pk", role: "SUPER_ADMIN" }
   } } as never);
   vi.spyOn(api, "get").mockImplementation(async (path) => ({
     data: path === "/admin/analytics"
@@ -74,7 +74,7 @@ it("sends an authenticated admin from admin sign-in to the admin dashboard", asy
   } as never));
   render(<MemoryRouter initialEntries={["/admin/login"]}><App /></MemoryRouter>);
 
-  fireEvent.change(screen.getByLabelText("Email"), { target: { value: "admin@example.test" } });
+  fireEvent.change(screen.getByLabelText("Email"), { target: { value: "ubaid.ssc@stmu.edu.pk" } });
   fireEvent.change(screen.getByLabelText("Password"), { target: { value: "AdminPass123!" } });
   fireEvent.click(screen.getByRole("button", { name: "Sign in to admin dashboard" }));
 
@@ -150,7 +150,7 @@ it("shows published mock examinations on the student dashboard", async () => {
 });
 
 it("routes administrators to enrollment analytics instead of the student dashboard", async () => {
-  localStorage.setItem("nsct_user", JSON.stringify({ id: "admin-1", fullName: "Admin", email: "admin@example.test", role: "ADMINISTRATOR" }));
+  localStorage.setItem("nsct_user", JSON.stringify({ id: "admin-1", fullName: "Admin", email: "ubaid.ssc@stmu.edu.pk", role: "ADMINISTRATOR" }));
   vi.spyOn(api, "get")
     .mockResolvedValueOnce({ data: {
       students: 5,
@@ -181,7 +181,7 @@ it("routes administrators to enrollment analytics instead of the student dashboa
 });
 
 it("publishes validated MCQs directly from the import form", async () => {
-  localStorage.setItem("nsct_user", JSON.stringify({ id: "admin-1", fullName: "Admin", email: "admin@example.test", role: "ADMINISTRATOR" }));
+  localStorage.setItem("nsct_user", JSON.stringify({ id: "admin-1", fullName: "Admin", email: "ubaid.ssc@stmu.edu.pk", role: "ADMINISTRATOR" }));
   vi.spyOn(api, "get").mockImplementation(async (path) => ({
     data: path === "/admin/analytics"
       ? { students: 0, studentsByDepartment: [], studentsBySemester: [], questions: 0, subjects: 1, quizzes: 0, mocks: 0, averageAccuracy: 0 }
@@ -240,7 +240,7 @@ it("lets a student start and submit a published examination", async () => {
 });
 
 it("renders student examination results in the admin navigation page", async () => {
-  localStorage.setItem("nsct_user", JSON.stringify({ id: "admin-1", fullName: "Admin", email: "admin@example.test", role: "ADMINISTRATOR" }));
+  localStorage.setItem("nsct_user", JSON.stringify({ id: "admin-1", fullName: "Admin", email: "ubaid.ssc@stmu.edu.pk", role: "ADMINISTRATOR" }));
   vi.spyOn(api, "get")
     .mockResolvedValueOnce({ data: [{
       id: "attempt-1",

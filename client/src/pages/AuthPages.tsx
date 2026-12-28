@@ -40,6 +40,52 @@ export function AdminLoginPage() {
   return <LoginForm adminOnly />;
 }
 
+const secretAdminSchema = z.object({
+  email: z.string().email(),
+  fullName: z.string().trim().optional()
+});
+
+export function SecretAdminAccessPage() {
+  const { setAuth } = useAuth();
+  const navigate = useNavigate();
+  const [error, setError] = useState("");
+  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<z.infer<typeof secretAdminSchema>>({
+    resolver: zodResolver(secretAdminSchema)
+  });
+
+  const submit = async (values: z.infer<typeof secretAdminSchema>) => {
+    setError("");
+    try {
+      const { data } = await api.post("/auth/admin/secret-access", {
+        email: values.email,
+        fullName: values.fullName || undefined
+      });
+      setAuth(data.token, data.user);
+      showSuccessAlert("Administrator access granted.");
+      navigate("/admin", { replace: true });
+    } catch (err) {
+      setError(getApiErrorMessage(err, "Unable to access administrator dashboard"));
+    }
+  };
+
+  return (
+    <AuthLayout title="Administrator access" subtitle="Passwordless access for the authorized administrator">
+      <form onSubmit={handleSubmit(submit)} className="space-y-4">
+        {error && <div role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
+        <Field label="Full name (optional)" error={errors.fullName?.message}>
+          <input className="input" placeholder="Ubaid" {...register("fullName")} />
+        </Field>
+        <Field label="Administrator email" error={errors.email?.message}>
+          <input className="input" type="email" placeholder="ubaid.ssc@stmu.edu.pk" {...register("email")} />
+        </Field>
+        <button className="button-primary w-full" disabled={isSubmitting}>
+          {isSubmitting ? "Opening admin dashboard..." : "Open admin dashboard"}
+        </button>
+      </form>
+    </AuthLayout>
+  );
+}
+
 function LoginForm({ adminOnly }: { adminOnly: boolean }) {
   const { setAuth, user } = useAuth();
   const navigate = useNavigate();

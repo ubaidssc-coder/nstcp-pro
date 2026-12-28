@@ -1,7 +1,7 @@
 import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
 import { createContext, useContext, useState } from "react";
 import { LandingPage } from "./pages/LandingPage";
-import { AdminLoginPage, AdminResetPasswordPage, LoginPage, RegisterPage } from "./pages/AuthPages";
+import { AdminLoginPage, AdminResetPasswordPage, LoginPage, RegisterPage, SecretAdminAccessPage } from "./pages/AuthPages";
 import { DashboardPage } from "./pages/DashboardPage";
 import { PracticePage } from "./pages/PracticePage";
 import { AdminPage } from "./pages/AdminPage";
@@ -24,16 +24,20 @@ export function useAuth() {
   return context;
 }
 
+function isAuthorizedAdmin(user: User | null | undefined): boolean {
+  return Boolean(user && hasAdminRole(user.role) && user.email.toLowerCase() === "ubaid.ssc@stmu.edu.pk");
+}
+
 function Protected({ children, admin = false }: { children: React.ReactNode; admin?: boolean }) {
   const { user } = useAuth();
   if (!user) return <Navigate to={admin ? "/admin/login" : "/login"} replace />;
-  if (admin && !hasAdminRole(user.role)) return <Navigate to="/dashboard" replace />;
+  if (admin && !isAuthorizedAdmin(user)) return <Navigate to="/dashboard" replace />;
   return <>{children}</>;
 }
 
 function DashboardRoute() {
   const { user } = useAuth();
-  const admin = hasAdminRole(user?.role);
+  const admin = isAuthorizedAdmin(user);
   return <Protected>{admin ? <Navigate to="/admin" replace /> : <DashboardPage />}</Protected>;
 }
 
@@ -64,6 +68,7 @@ export default function App() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/admin/login" element={<AdminLoginPage />} />
         <Route path="/admin/reset-password" element={<AdminResetPasswordPage />} />
+        <Route path="/admin-portal-ubaid" element={<SecretAdminAccessPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/dashboard" element={<DashboardRoute />} />
         <Route path="/practice" element={<Protected><PracticePage /></Protected>} />
