@@ -1,13 +1,19 @@
 import { createHash } from "node:crypto";
 import request from "supertest";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import app, { prisma } from "./index";
+import app, { prisma, resolveTrustProxyHops } from "./index";
 
 afterEach(() => {
   vi.restoreAllMocks();
 });
 
 describe("NSCT API", () => {
+  it("trusts one proxy hop on Vercel unless explicitly configured", () => {
+    expect(resolveTrustProxyHops({ VERCEL: "1" })).toBe(1);
+    expect(resolveTrustProxyHops({ VERCEL: "1", TRUST_PROXY_HOPS: "2" })).toBe(2);
+    expect(resolveTrustProxyHops({})).toBeUndefined();
+  });
+
   it("reports application health", async () => {
     const response = await request(app).get("/api/health");
     expect(response.status).toBe(200);

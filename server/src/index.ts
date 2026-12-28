@@ -23,15 +23,20 @@ if (process.env.NODE_ENV !== "test" && !process.env.DATABASE_URL) {
   throw new Error("DATABASE_URL is required. Configure server/.env or the backend environment.");
 }
 
-const app = express();
-const trustProxyHops = process.env.TRUST_PROXY_HOPS;
-if (trustProxyHops) {
-  const parsedTrustProxyHops = Number(trustProxyHops);
+export function resolveTrustProxyHops(env: NodeJS.ProcessEnv): number | undefined {
+  const configuredHops = env.TRUST_PROXY_HOPS || (env.VERCEL ? "1" : undefined);
+  if (configuredHops === undefined) return undefined;
+
+  const parsedTrustProxyHops = Number(configuredHops);
   if (!Number.isInteger(parsedTrustProxyHops) || parsedTrustProxyHops < 1) {
     throw new Error("TRUST_PROXY_HOPS must be a positive integer.");
   }
-  app.set("trust proxy", parsedTrustProxyHops);
+  return parsedTrustProxyHops;
 }
+
+const app = express();
+const trustProxyHops = resolveTrustProxyHops(process.env);
+if (trustProxyHops !== undefined) app.set("trust proxy", trustProxyHops);
 export const prisma = new PrismaClient();
 
 const port = Number(process.env.PORT || 4000);
