@@ -12,7 +12,6 @@
     "prisma:deploy": "node scripts/prisma-deploy.mjs",
     "prisma:seed": "tsx prisma/seed.ts",
     "admin:reset-password": "node scripts/admin-reset-password.mjs",
-    "admin:issue-reset-code": "node scripts/admin-issue-reset-code.mjs",
     "admin:issue-reset-code": "node scripts/admin-issue-reset-code.mjs"
   },
   "dependencies": {

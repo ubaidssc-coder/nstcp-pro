@@ -20,14 +20,17 @@ const adminResetSchema = z.object({
   message: "Passwords do not match."
 });
 const registerSchema = z.object({
-  fullName: z.string().min(2),
+  fullName: z.string().trim().min(2),
   email: z.string().email(),
-  password: z.string().min(8),
-  university: z.string().optional(),
-  degreeProgramme: z.string().optional(),
-  currentSemester: z.coerce.number().min(1).max(12).optional(),
-  graduationYear: z.coerce.number().min(2024).max(2040).optional()
+  password: z.string().min(8).max(72),
+  university: z.string().trim().optional(),
+  degreeProgramme: z.string().trim().optional(),
+  currentSemester: z.coerce.number().int().min(1).max(12).optional(),
+  graduationYear: z.coerce.number().int().min(2024).max(2040).optional()
 });
+
+const emptyToUndefined = (value: unknown) =>
+  typeof value === "string" && value.trim() === "" ? undefined : value;
 
 export function LoginPage() {
   return <LoginForm adminOnly={false} />;
@@ -153,10 +156,10 @@ export function RegisterPage() {
         <Field label="Full name" error={errors.fullName?.message}><input className="input" {...register("fullName")} /></Field>
         <Field label="Email" error={errors.email?.message}><input className="input" type="email" {...register("email")} /></Field>
         <Field label="Password" error={errors.password?.message}><input className="input" type="password" {...register("password")} /></Field>
-        <Field label="University"><input className="input" {...register("university")} /></Field>
-        <Field label="Degree programme"><input className="input" placeholder="BS Computer Science" {...register("degreeProgramme")} /></Field>
-        <Field label="Current semester"><input className="input" type="number" {...register("currentSemester")} /></Field>
-        <Field label="Graduation year"><input className="input" type="number" {...register("graduationYear")} /></Field>
+        <Field label="University" error={errors.university?.message}><input className="input" {...register("university", { setValueAs: emptyToUndefined })} /></Field>
+        <Field label="Degree programme" error={errors.degreeProgramme?.message}><input className="input" placeholder="BS Computer Science" {...register("degreeProgramme", { setValueAs: emptyToUndefined })} /></Field>
+        <Field label="Current semester" error={errors.currentSemester?.message}><input className="input" type="number" {...register("currentSemester", { setValueAs: emptyToUndefined })} /></Field>
+        <Field label="Graduation year" error={errors.graduationYear?.message}><input className="input" type="number" {...register("graduationYear", { setValueAs: emptyToUndefined })} /></Field>
         <button className="button-primary sm:col-span-2" disabled={isSubmitting}>{isSubmitting ? "Creating account..." : "Create account"}</button>
       </form>
       <p className="mt-5 text-center text-sm text-slate-500">Already registered? <Link className="font-semibold text-indigo-600" to="/login">Sign in</Link></p>

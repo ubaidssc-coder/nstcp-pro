@@ -19,6 +19,14 @@ const serverEnvPath = resolve(serverDirectory, ".env");
 const projectEnvPath = resolve(serverDirectory, "..", ".env");
 dotenv.config({ path: existsSync(serverEnvPath) ? serverEnvPath : projectEnvPath });
 
+if (!process.env.DATABASE_URL && process.env.POSTGRES_PRISMA_URL) {
+  process.env.DATABASE_URL = process.env.POSTGRES_PRISMA_URL;
+}
+if (!process.env.DATABASE_URL_UNPOOLED) {
+  process.env.DATABASE_URL_UNPOOLED =
+    process.env.POSTGRES_URL_NON_POOLING || process.env.DATABASE_URL;
+}
+
 if (process.env.NODE_ENV !== "test" && !process.env.DATABASE_URL) {
   throw new Error("DATABASE_URL is required. Configure server/.env or the backend environment.");
 }
@@ -106,14 +114,20 @@ function authorize(...roles: Role[]) {
   };
 }
 
+const optionalIntField = (min: number, max: number) =>
+  z.preprocess(
+    (value) => (value === "" || value === null || value === undefined ? undefined : value),
+    z.coerce.number().int().min(min).max(max).optional()
+  );
+
 const registrationSchema = z.object({
   fullName: z.string().trim().min(2).max(100),
   email: z.string().email().transform((value) => value.toLowerCase()),
   password: z.string().min(8).max(72),
   university: z.string().trim().optional(),
   degreeProgramme: z.string().trim().optional(),
-  currentSemester: z.coerce.number().int().min(1).max(12).optional(),
-  graduationYear: z.coerce.number().int().min(2024).max(2040).optional(),
+  currentSemester: optionalIntField(1, 12),
+  graduationYear: optionalIntField(2024, 2040),
   registrationNumber: z.string().trim().max(50).optional()
 });
 

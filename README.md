@@ -122,7 +122,7 @@ npm exec -w server -- prisma migrate status --schema prisma/schema.prisma
 npm run prisma:deploy -w server
 ```
 
-The existing `admin:reset-password` command remains available as a server-only fallback. It changes only the password of an existing active admin account and accepts the new password through `ADMIN_RESET_PASSWORD`; never put that value in Git or `.env`.
+The `admin:reset-password` command is also available as a server-only fallback. Run `npm run admin:reset-password -w server` in an interactive terminal; it prompts twice for the new password without echoing it. It changes only the password of an existing active admin account and requires at least 16 characters. Do not pass the password as a command-line argument or store it in Git or `.env`.
 
 For a production build, pass the public API URL at build time, then run the compiled backend and serve `client/dist` with a production web server:
 
