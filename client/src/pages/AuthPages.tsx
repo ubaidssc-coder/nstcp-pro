@@ -120,7 +120,7 @@ function LoginForm({ adminOnly }: { adminOnly: boolean }) {
       </form>
       {adminOnly
         ? <><p className="mt-5 text-center text-sm text-slate-500"><Link className="font-semibold text-indigo-600" to="/admin/reset-password">Forgot your password? Use a recovery code</Link></p><p className="mt-3 text-center text-sm text-slate-500">Student? <Link className="font-semibold text-indigo-600" to="/login">Sign in here</Link></p></>
-        : <><p className="mt-5 text-center text-sm text-slate-500">No account? <Link className="font-semibold text-indigo-600" to="/register">Create one</Link></p><p className="mt-3 text-center text-sm text-slate-500">Administrator? <Link className="font-semibold text-indigo-600" to="/admin/login">Sign in here</Link></p></>}
+        : <p className="mt-5 text-center text-sm text-slate-500">No account? <Link className="font-semibold text-indigo-600" to="/register">Create one</Link></p>}
     </AuthLayout>
   );
 }
