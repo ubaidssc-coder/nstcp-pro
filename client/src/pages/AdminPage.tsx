@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import ExcelJS from "exceljs";
 import {
   ArrowUpRight, Check, FileQuestion, GraduationCap, Layers3, LoaderCircle, Pencil, Plus, ShieldCheck,
   Trash2, Upload, Users, X
@@ -7,7 +8,7 @@ import { api } from "../api";
 import { AppShell } from "../components/Shell";
 import { confirmAction, showSuccessAlert } from "../feedback";
 
-type AdminAction = "subject" | "topic" | "manage" | "import" | "review" | "blueprint" | "publish";
+type AdminAction = "subject" | "topic" | "manage" | "import" | "students" | "review" | "blueprint" | "publish";
 type Section = { id: string; name: string };
 type Subject = {
   id: string;
@@ -67,12 +68,22 @@ type Analytics = {
 };
 type BlueprintRow = { subjectId: string; questionCount: string };
 type BatchImportItem = { fileName: string; content: string; subjectId: string };
+type StudentImportRow = {
+  fullName: string;
+  email: string;
+  university?: string;
+  degreeProgramme?: string;
+  currentSemester?: number;
+  graduationYear?: number;
+  registrationNumber?: string;
+};
 
 const operationItems: Array<{ action: AdminAction; label: string }> = [
   { action: "subject", label: "Create subject" },
   { action: "topic", label: "Add topic" },
   { action: "manage", label: "Manage subject MCQs" },
   { action: "import", label: "Import MCQs" },
+  { action: "students", label: "Import students" },
   { action: "review", label: "Review questions" },
   { action: "blueprint", label: "Configure blueprint" },
   { action: "publish", label: "Publish examination" }
@@ -83,6 +94,7 @@ const actionDetails: Record<AdminAction, { title: string; description: string }>
   topic: { title: "Add a topic", description: "Organize practice content within a subject." },
   manage: { title: "Manage subject MCQs", description: "Create, edit, delete, or import questions for a subject." },
   import: { title: "Import MCQs", description: "Import questions as drafts so they can be reviewed before publication." },
+  students: { title: "Import students", description: "Upload an Excel (.xlsx) file to create passwordless student accounts for email-only sign-in." },
   review: { title: "Review questions", description: "Verify question quality and publish approved questions to practice." },
   blueprint: { title: "Configure examination blueprint", description: "Choose the subjects and question counts for a timed mock examination." },
   publish: { title: "Publish examination", description: "Make a configured mock examination available to the platform." }
@@ -113,6 +125,8 @@ export function AdminPage() {
   const [importContent, setImportContent] = useState("");
   const [importFileName, setImportFileName] = useState("");
   const [importBatch, setImportBatch] = useState<BatchImportItem[]>([]);
+  const [studentImportRows, setStudentImportRows] = useState<StudentImportRow[]>([]);
+  const [studentImportFileName, setStudentImportFileName] = useState("");
   const [difficulty, setDifficulty] = useState("INTERMEDIATE");
   const [cognitiveLevel, setCognitiveLevel] = useState("UNDERSTANDING");
   const [reviewQuestions, setReviewQuestions] = useState<ReviewQuestion[]>([]);
@@ -165,6 +179,10 @@ export function AdminPage() {
       setImportSubjectId("");
       setImportTopicId("");
       setImportBatch([]);
+    }
+    if (nextAction === "students") {
+      setStudentImportRows([]);
+      setStudentImportFileName("");
     }
     if (nextAction === "review") {
       setReviewLoading(true);
@@ -421,6 +439,89 @@ export function AdminPage() {
     } finally { setBusy(false); }
   };
 
+  const readStudentsExcel = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    setModalError("");
+    try {
+      const workbook = new ExcelJS.Workbook();
+      await workbook.xlsx.load(await file.arrayBuffer());
+      const sheet = workbook.worksheets[0];
+      if (!sheet) {
+        setModalError("The selected Excel workbook has no worksheets.");
+        return;
+      }
+      const headerRow = sheet.getRow(1);
+      const headers: string[] = [];
+      headerRow.eachCell({ includeEmpty: true }, (cell, colNumber) => {
+        headers[colNumber] = String(cell.text || cell.value || "").trim().toLowerCase();
+      });
+      const findCol = (aliases: string[]) => headers.findIndex((h) => h && aliases.some((a) => h === a || h.includes(a)));
+      const emailCol = findCol(["email", "e-mail"]);
+      if (emailCol < 1) {
+        setModalError("Excel file must include an 'Email' column in the header row.");
+        return;
+      }
+      const nameCol = findCol(["full name", "fullname", "student name", "name"]);
+      const universityCol = findCol(["university", "institute"]);
+      const programmeCol = findCol(["degree programme", "degree program", "programme", "program", "department"]);
+      const semesterCol = findCol(["current semester", "semester"]);
+      const gradCol = findCol(["graduation year", "graduation", "batch"]);
+      const regCol = findCol(["registration number", "reg no", "registration", "roll no", "roll number"]);
+
+      const cellText = (row: ExcelJS.Row, col: number) => {
+        if (col < 1) return "";
+        const val = row.getCell(col).value;
+        if (val && typeof val === "object" && "text" in val) return String(val.text || "").trim();
+        return String(row.getCell(col).text || val || "").trim();
+      };
+
+      const rows: StudentImportRow[] = [];
+      for (let r = 2; r <= sheet.rowCount; r++) {
+        const row = sheet.getRow(r);
+        const email = cellText(row, emailCol).toLowerCase();
+        if (!email || !email.includes("@")) continue;
+        const rawName = cellText(row, nameCol);
+        const fullName = rawName || email.split("@")[0];
+        const semesterNum = Number(cellText(row, semesterCol));
+        const gradNum = Number(cellText(row, gradCol));
+        rows.push({
+          email,
+          fullName,
+          university: cellText(row, universityCol) || undefined,
+          degreeProgramme: cellText(row, programmeCol) || undefined,
+          currentSemester: Number.isInteger(semesterNum) && semesterNum >= 1 && semesterNum <= 12 ? semesterNum : undefined,
+          graduationYear: Number.isInteger(gradNum) && gradNum >= 2024 && gradNum <= 2040 ? gradNum : undefined,
+          registrationNumber: cellText(row, regCol) || undefined
+        });
+      }
+      if (!rows.length) {
+        setModalError("No valid student email rows were found in the workbook.");
+        return;
+      }
+      setStudentImportFileName(file.name);
+      setStudentImportRows(rows);
+      showSuccessAlert(`${rows.length} student${rows.length === 1 ? "" : "s"} ready to import.`);
+    } catch {
+      setModalError("Unable to read Excel file. Upload a valid .xlsx workbook.");
+    }
+  };
+
+  const submitStudentImport = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!studentImportRows.length) return setModalError("Choose an Excel file with student records first.");
+    setBusy(true);
+    setModalError("");
+    try {
+      const { data: result } = await api.post("/admin/students/import", { students: studentImportRows });
+      setStudentImportRows([]);
+      setStudentImportFileName("");
+      await finish(`${result.importedCount} student${result.importedCount === 1 ? "" : "s"} imported for email-only login.`);
+    } catch (error) {
+      setModalError(getErrorMessage(error, "Unable to import students"));
+    } finally { setBusy(false); }
+  };
+
   const readImportFile = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(event.target.files || []);
     if (!files.length) return;
@@ -615,6 +716,28 @@ export function AdminPage() {
             <button type="submit" disabled={busy || !catalog?.subjects.length || (!importContent.trim() && importBatch.length === 0)} className="button-secondary !rounded-lg !px-4 !py-2.5 disabled:cursor-not-allowed disabled:opacity-60">{busy && <LoaderCircle size={15} className="animate-spin" />}Import as drafts</button>
             <button type="button" disabled={busy || !catalog?.subjects.length || (!importContent.trim() && importBatch.length === 0)} onClick={() => void importQuestions(true)} className="button-primary !rounded-lg !px-4 !py-2.5 disabled:cursor-not-allowed disabled:opacity-60">{busy && <LoaderCircle size={15} className="animate-spin" />}Publish MCQs</button>
           </div>
+        </form>}
+
+        {action === "students" && <form onSubmit={submitStudentImport} className="space-y-4">
+          <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50/50">
+            <Upload size={17} className="text-indigo-600" />
+            {studentImportFileName || "Choose an Excel (.xlsx) file"}
+            <input type="file" accept=".xlsx" className="sr-only" onChange={(event) => void readStudentsExcel(event)} />
+          </label>
+          <FieldHint>Include an Email column (and optional Full Name, University, Degree Programme, Semester, Graduation Year, Registration Number). Imported students can sign in with email only (no password).</FieldHint>
+          {studentImportRows.length > 0 && <div className="max-h-52 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50/70 p-3 text-xs">
+            <p className="mb-2 font-semibold text-slate-700">{studentImportRows.length} students parsed</p>
+            <ul className="space-y-1 text-slate-600">
+              {studentImportRows.slice(0, 8).map((student) => (
+                <li key={student.email} className="flex justify-between gap-2 rounded bg-white px-2.5 py-1.5">
+                  <span className="truncate font-medium text-slate-800">{student.fullName}</span>
+                  <span className="truncate text-slate-500">{student.email}</span>
+                </li>
+              ))}
+              {studentImportRows.length > 8 && <li className="pt-1 text-center text-slate-400">+{studentImportRows.length - 8} more</li>}
+            </ul>
+          </div>}
+          <DialogActions busy={busy} submitLabel="Import students" disabled={studentImportRows.length === 0} onCancel={() => setAction(null)} />
         </form>}
 
         {action === "review" && <div>

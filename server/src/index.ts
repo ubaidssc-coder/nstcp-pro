@@ -139,6 +139,9 @@ const loginSchema = z.object({
   email: z.string().email(),
   password: z.string().min(1)
 });
+const studentEmailLoginSchema = z.object({
+  email: z.string().email().transform((value) => value.toLowerCase())
+});
 const adminPasswordResetSchema = z.object({
   email: z.string().email().transform((value) => value.toLowerCase()),
   recoveryCode: z.string().regex(/^[a-f0-9]{64}$/i).transform((value) => value.toLowerCase()),
@@ -202,6 +205,24 @@ app.post("/api/auth/login", async (req, res, next) => {
       return res.status(401).json({ error: "Invalid email or password" });
     }
     res.json({ token: signToken({ id: user.id, role: user.role, email: user.email }), user: { id: user.id, fullName: user.fullName, email: user.email, role: user.role } });
+  } catch (error) { next(error); }
+});
+
+const PASSWORDLESS_STUDENT_HASH = "!PASSWORDLESS_STUDENT_ONLY!";
+
+app.post("/api/auth/student/email-login", async (req, res, next) => {
+  if (!jwtSecret) return res.status(500).json({ error: "Server authentication is not configured" });
+  const parsed = studentEmailLoginSchema.safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Enter a valid email address" });
+  try {
+    const user = await prisma.user.findUnique({ where: { email: parsed.data.email } });
+    if (!user?.active || user.role !== Role.STUDENT || user.passwordHash !== PASSWORDLESS_STUDENT_HASH) {
+      return res.status(401).json({ error: "Email-only sign-in is only enabled for imported student accounts" });
+    }
+    res.json({
+      token: signToken({ id: user.id, role: user.role, email: user.email }),
+      user: { id: user.id, fullName: user.fullName, email: user.email, role: user.role }
+    });
   } catch (error) { next(error); }
 });
 
@@ -799,6 +820,97 @@ app.post("/api/admin/questions/import", authenticate, adminOnly, async (req, res
       await tx.questionOption.createMany({ data: optionRows });
     }, { maxWait: 10_000, timeout: 25_000 });
     res.status(201).json({ importedCount: questions.length, status });
+  } catch (error) { next(error); }
+});
+
+const bulkStudentImportSchema = z.object({
+  students: z.array(z.object({
+    fullName: z.string().trim().min(1).max(100),
+    email: z.string().email().transform((value) => value.toLowerCase()),
+    university: z.string().trim().max(150).optional(),
+    degreeProgramme: z.string().trim().max(150).optional(),
+    currentSemester: optionalIntField(1, 12),
+    graduationYear: optionalIntField(2024, 2040),
+    registrationNumber: z.string().trim().max(50).optional()
+  })).min(1).max(2000)
+});
+
+app.post("/api/admin/students/import", authenticate, adminOnly, async (req, res, next) => {
+  const parsed = bulkStudentImportSchema.safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Invalid student import data", details: parsed.error.flatten() });
+
+  const uniqueStudents = Array.from(
+    new Map(parsed.data.students.map((student) => [student.email, student])).values()
+  );
+
+  try {
+    await prisma.$transaction(async (tx) => {
+      const universityNames = [...new Set(uniqueStudents.map((s) => s.university).filter((v): v is string => Boolean(v)))];
+      const programmeNames = [...new Set(uniqueStudents.map((s) => s.degreeProgramme).filter((v): v is string => Boolean(v)))];
+
+      const universityByName = new Map<string, string>();
+      for (const name of universityNames) {
+        const record = await tx.university.upsert({ where: { name }, update: {}, create: { name } });
+        universityByName.set(name, record.id);
+      }
+      const programmeByName = new Map<string, string>();
+      for (const name of programmeNames) {
+        const record = await tx.degreeProgram.upsert({ where: { name }, update: {}, create: { name } });
+        programmeByName.set(name, record.id);
+      }
+
+      for (const student of uniqueStudents) {
+        const universityId = student.university ? universityByName.get(student.university) : undefined;
+        const degreeProgramId = student.degreeProgramme ? programmeByName.get(student.degreeProgramme) : undefined;
+        await tx.user.upsert({
+          where: { email: student.email },
+          update: {
+            fullName: student.fullName,
+            role: Role.STUDENT,
+            active: true,
+            emailVerified: true,
+            passwordHash: PASSWORDLESS_STUDENT_HASH,
+            studentProfile: {
+              upsert: {
+                create: {
+                  universityId,
+                  degreeProgramId,
+                  currentSemester: student.currentSemester,
+                  graduationYear: student.graduationYear,
+                  registrationNumber: student.registrationNumber
+                },
+                update: {
+                  ...(universityId ? { universityId } : {}),
+                  ...(degreeProgramId ? { degreeProgramId } : {}),
+                  ...(student.currentSemester !== undefined ? { currentSemester: student.currentSemester } : {}),
+                  ...(student.graduationYear !== undefined ? { graduationYear: student.graduationYear } : {}),
+                  ...(student.registrationNumber ? { registrationNumber: student.registrationNumber } : {})
+                }
+              }
+            }
+          },
+          create: {
+            email: student.email,
+            passwordHash: PASSWORDLESS_STUDENT_HASH,
+            fullName: student.fullName,
+            role: Role.STUDENT,
+            active: true,
+            emailVerified: true,
+            studentProfile: {
+              create: {
+                universityId,
+                degreeProgramId,
+                currentSemester: student.currentSemester,
+                graduationYear: student.graduationYear,
+                registrationNumber: student.registrationNumber
+              }
+            }
+          }
+        });
+      }
+    }, { maxWait: 10_000, timeout: 25_000 });
+
+    res.status(201).json({ importedCount: uniqueStudents.length });
   } catch (error) { next(error); }
 });
 

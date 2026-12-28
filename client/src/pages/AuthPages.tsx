@@ -86,12 +86,16 @@ export function SecretAdminAccessPage() {
   );
 }
 
+const emailOnlyLoginSchema = z.object({ email: z.string().email() });
+
 function LoginForm({ adminOnly }: { adminOnly: boolean }) {
   const { setAuth, user } = useAuth();
   const navigate = useNavigate();
   const [error, setError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [emailOnlyMode, setEmailOnlyMode] = useState(false);
   const { register, handleSubmit, formState: { isSubmitting } } = useForm<z.infer<typeof loginSchema>>({ resolver: zodResolver(loginSchema) });
+  const { register: registerEmailOnly, handleSubmit: handleEmailOnlySubmit, formState: { isSubmitting: isEmailOnlySubmitting } } = useForm<z.infer<typeof emailOnlyLoginSchema>>({ resolver: zodResolver(emailOnlyLoginSchema) });
   if (adminOnly && hasAdminRole(user?.role)) return <Navigate to="/admin" replace />;
 
   const submit = async (values: z.infer<typeof loginSchema>) => {
@@ -107,20 +111,46 @@ function LoginForm({ adminOnly }: { adminOnly: boolean }) {
       navigate(adminOnly ? "/admin" : "/dashboard");
     } catch (error) { setError(getApiErrorMessage(error, "Unable to sign in")); }
   };
+
+  const submitEmailOnly = async (values: z.infer<typeof emailOnlyLoginSchema>) => {
+    setError("");
+    try {
+      const { data } = await api.post("/auth/student/email-login", values);
+      setAuth(data.token, data.user);
+      showSuccessAlert("Welcome back.");
+      navigate("/dashboard");
+    } catch (error) { setError(getApiErrorMessage(error, "Unable to sign in")); }
+  };
+
   return (
     <AuthLayout
       title={adminOnly ? "Administrator sign in" : "Welcome back"}
-      subtitle={adminOnly ? "Sign in to manage NSCT PRO content" : "Continue your NSCT preparation journey"}
+      subtitle={adminOnly ? "Sign in to manage NSCT PRO content" : emailOnlyMode ? "Sign in using only your imported student email" : "Continue your NSCT preparation journey"}
     >
-      <form onSubmit={handleSubmit(submit)} className="space-y-4">
-        {error && <div className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
-        <div><label htmlFor={adminOnly ? "admin-login-email" : "login-email"} className="mb-2 block text-sm font-medium text-slate-700">Email</label><input id={adminOnly ? "admin-login-email" : "login-email"} className="input" type="email" {...register("email")} /></div>
-        <div><label htmlFor={adminOnly ? "admin-login-password" : "login-password"} className="mb-2 block text-sm font-medium text-slate-700">Password</label><div className="relative"><input id={adminOnly ? "admin-login-password" : "login-password"} className="input pr-12" type={showPassword ? "text" : "password"} {...register("password")} /><button type="button" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword} className="absolute inset-y-0 right-0 inline-flex w-12 items-center justify-center rounded-r-xl text-slate-500 hover:text-indigo-600 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500">{showPassword ? <EyeOff size={18} /> : <Eye size={18} />}</button></div></div>
-        <button className="button-primary w-full" disabled={isSubmitting}>{isSubmitting ? "Signing in..." : adminOnly ? "Sign in to admin dashboard" : "Sign in"}</button>
-      </form>
+      {!adminOnly && emailOnlyMode ? (
+        <form onSubmit={handleEmailOnlySubmit(submitEmailOnly)} className="space-y-4">
+          {error && <div className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
+          <div><label htmlFor="student-email-only" className="mb-2 block text-sm font-medium text-slate-700">Student email</label><input id="student-email-only" className="input" type="email" placeholder="student@university.edu.pk" {...registerEmailOnly("email")} /></div>
+          <button className="button-primary w-full" disabled={isEmailOnlySubmitting}>{isEmailOnlySubmitting ? "Signing in..." : "Sign in with email"}</button>
+        </form>
+      ) : (
+        <form onSubmit={handleSubmit(submit)} className="space-y-4">
+          {error && <div className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
+          <div><label htmlFor={adminOnly ? "admin-login-email" : "login-email"} className="mb-2 block text-sm font-medium text-slate-700">Email</label><input id={adminOnly ? "admin-login-email" : "login-email"} className="input" type="email" {...register("email")} /></div>
+          <div><label htmlFor={adminOnly ? "admin-login-password" : "login-password"} className="mb-2 block text-sm font-medium text-slate-700">Password</label><div className="relative"><input id={adminOnly ? "admin-login-password" : "login-password"} className="input pr-12" type={showPassword ? "text" : "password"} {...register("password")} /><button type="button" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword} className="absolute inset-y-0 right-0 inline-flex w-12 items-center justify-center rounded-r-xl text-slate-500 hover:text-indigo-600 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500">{showPassword ? <EyeOff size={18} /> : <Eye size={18} />}</button></div></div>
+          <button className="button-primary w-full" disabled={isSubmitting}>{isSubmitting ? "Signing in..." : adminOnly ? "Sign in to admin dashboard" : "Sign in"}</button>
+        </form>
+      )}
       {adminOnly
         ? <><p className="mt-5 text-center text-sm text-slate-500"><Link className="font-semibold text-indigo-600" to="/admin/reset-password">Forgot your password? Use a recovery code</Link></p><p className="mt-3 text-center text-sm text-slate-500">Student? <Link className="font-semibold text-indigo-600" to="/login">Sign in here</Link></p></>
-        : <p className="mt-5 text-center text-sm text-slate-500">No account? <Link className="font-semibold text-indigo-600" to="/register">Create one</Link></p>}
+        : <>
+            <p className="mt-4 text-center text-sm text-slate-500">
+              <button type="button" onClick={() => { setError(""); setEmailOnlyMode((mode) => !mode); }} className="font-semibold text-indigo-600 hover:text-indigo-700">
+                {emailOnlyMode ? "Use email and password instead" : "Imported student? Sign in with email only"}
+              </button>
+            </p>
+            <p className="mt-3 text-center text-sm text-slate-500">No account? <Link className="font-semibold text-indigo-600" to="/register">Create one</Link></p>
+          </>}
     </AuthLayout>
   );
 }
