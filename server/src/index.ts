@@ -5,7 +5,7 @@ import rateLimit from "express-rate-limit";
 import helmet from "helmet";
 import bcrypt from "bcryptjs";
 import jwt, { JwtPayload, SignOptions } from "jsonwebtoken";
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { existsSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -707,27 +707,38 @@ app.post("/api/admin/questions/import", authenticate, adminOnly, async (req, res
     if (parsed.data.topicId && !topic) return res.status(400).json({ error: "Selected topic does not belong to this subject" });
 
     const user = (req as AuthedRequest).user;
-    await prisma.$transaction(async (tx) => {
-      for (const question of questions) {
-        const answer = question.options.find((option) => option.isCorrect);
-        await tx.question.create({
-          data: {
-            subjectId: subject.id,
-            topicId: topic?.id,
-            difficulty: parsed.data.difficulty,
-            cognitiveLevel: parsed.data.cognitiveLevel,
-            statement: question.statement,
-            explanation: question.explanation || `Correct answer: ${answer?.text}`,
-            learningObjective: topic?.objective || `Apply concepts in ${subject.name}.`,
-            sourceReference: parsed.data.sourceReference || `MCQ import, question ${question.questionNumber}`,
-            authorId: user.id,
-            verificationStatus: parsed.data.publish ? "PUBLISHED" : "DRAFT",
-            options: { create: question.options }
-          }
-        });
-      }
+    const status = parsed.data.publish ? "PUBLISHED" : "DRAFT";
+    const questionRows = questions.map((question) => {
+      const id = randomUUID();
+      const answer = question.options.find((option) => option.isCorrect);
+      return {
+        id,
+        subjectId: subject.id,
+        topicId: topic?.id ?? null,
+        difficulty: parsed.data.difficulty,
+        cognitiveLevel: parsed.data.cognitiveLevel,
+        statement: question.statement,
+        explanation: question.explanation || `Correct answer: ${answer?.text}`,
+        learningObjective: topic?.objective || `Apply concepts in ${subject.name}.`,
+        sourceReference: parsed.data.sourceReference || `MCQ import, question ${question.questionNumber}`,
+        authorId: user.id,
+        verificationStatus: status as "PUBLISHED" | "DRAFT"
+      };
     });
-    res.status(201).json({ importedCount: questions.length, status: parsed.data.publish ? "PUBLISHED" : "DRAFT" });
+    const optionRows = questions.flatMap((question, index) =>
+      question.options.map((option) => ({
+        questionId: questionRows[index].id,
+        label: option.label,
+        text: option.text,
+        isCorrect: option.isCorrect
+      }))
+    );
+
+    await prisma.$transaction(async (tx) => {
+      await tx.question.createMany({ data: questionRows });
+      await tx.questionOption.createMany({ data: optionRows });
+    }, { maxWait: 10_000, timeout: 25_000 });
+    res.status(201).json({ importedCount: questions.length, status });
   } catch (error) { next(error); }
 });
 
