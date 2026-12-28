@@ -77,10 +77,10 @@ const adminPasswordResetLimiter = rateLimit({
 app.get("/api/health", async (_req, res) => {
   try {
     await prisma.$queryRaw`SELECT 1`;
-    res.status(200).json({ status: "ok", database: "connected" });
+    res.status(200).json({ status: "ok", database: "connected", authConfigured: Boolean(jwtSecret) });
   } catch (error) {
     console.error("Database health check failed", error);
-    res.status(503).json({ status: "error", database: "unavailable" });
+    res.status(503).json({ status: "error", database: "unavailable", authConfigured: Boolean(jwtSecret) });
   }
 });
 
@@ -146,6 +146,7 @@ const adminPasswordResetSchema = z.object({
 });
 
 app.post("/api/auth/register", async (req, res, next) => {
+  if (!jwtSecret) return res.status(500).json({ error: "Server authentication is not configured" });
   const parsed = registrationSchema.safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: "Invalid registration data", details: parsed.error.flatten() });
   try {
@@ -184,6 +185,7 @@ app.post("/api/auth/register", async (req, res, next) => {
 });
 
 app.post("/api/auth/login", async (req, res, next) => {
+  if (!jwtSecret) return res.status(500).json({ error: "Server authentication is not configured" });
   const parsed = loginSchema.safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: "Invalid login data" });
   try {
