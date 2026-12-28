@@ -66,6 +66,7 @@ type Analytics = {
   averageAccuracy: number;
 };
 type BlueprintRow = { subjectId: string; questionCount: string };
+type BatchImportItem = { fileName: string; content: string; subjectId: string };
 
 const operationItems: Array<{ action: AdminAction; label: string }> = [
   { action: "subject", label: "Create subject" },
@@ -111,6 +112,7 @@ export function AdminPage() {
   const [importTopicId, setImportTopicId] = useState("");
   const [importContent, setImportContent] = useState("");
   const [importFileName, setImportFileName] = useState("");
+  const [importBatch, setImportBatch] = useState<BatchImportItem[]>([]);
   const [difficulty, setDifficulty] = useState("INTERMEDIATE");
   const [cognitiveLevel, setCognitiveLevel] = useState("UNDERSTANDING");
   const [reviewQuestions, setReviewQuestions] = useState<ReviewQuestion[]>([]);
@@ -159,7 +161,11 @@ export function AdminPage() {
       setEditingQuestionId(null);
       await loadManagedQuestions(catalog?.subjects[0]?.id || "");
     }
-    if (nextAction === "import") setImportSubjectId("");
+    if (nextAction === "import") {
+      setImportSubjectId("");
+      setImportTopicId("");
+      setImportBatch([]);
+    }
     if (nextAction === "review") {
       setReviewLoading(true);
       try {
@@ -214,6 +220,41 @@ export function AdminPage() {
 
   const importQuestions = async (publish: boolean) => {
     if (busy) return;
+    if (importBatch.length > 0) {
+      if (importBatch.some((item) => !item.subjectId)) {
+        setModalError("Select a subject for every uploaded file.");
+        return;
+      }
+      setBusy(true);
+      setModalError("");
+      try {
+        let totalImported = 0;
+        for (const item of importBatch) {
+          const { data: result } = await api.post("/admin/questions/import", {
+            subjectId: item.subjectId,
+            difficulty,
+            cognitiveLevel,
+            sourceReference: item.fileName,
+            content: item.content,
+            publish
+          });
+          totalImported += result.importedCount;
+        }
+        const outcome = publish ? "published" : "saved as drafts";
+        await finish(`${totalImported} questions imported across ${importBatch.length} subjects and ${outcome}.`);
+        setImportBatch([]);
+        setImportContent("");
+        setImportFileName("");
+      } catch (error) {
+        setModalError(getErrorMessage(error, "Unable to import questions"));
+      } finally { setBusy(false); }
+      return;
+    }
+
+    if (!importSubjectId) {
+      setModalError("Choose a subject first.");
+      return;
+    }
     setBusy(true);
     setModalError("");
     try {
@@ -317,6 +358,7 @@ export function AdminPage() {
   const startSubjectImport = () => {
     setImportSubjectId(managerSubjectId);
     setImportTopicId("");
+    setImportBatch([]);
     setImportContent("");
     setImportFileName("");
     setModalError("");
@@ -380,19 +422,42 @@ export function AdminPage() {
   };
 
   const readImportFile = async (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    if (file.size > 900_000) {
-      setModalError("Choose a text file smaller than 900 KB.");
+    const files = Array.from(event.target.files || []);
+    if (!files.length) return;
+    const oversized = files.find((file) => file.size > 900_000);
+    if (oversized) {
+      setModalError(`${oversized.name} exceeds 900 KB. Choose smaller text files.`);
       return;
     }
     try {
-      setImportFileName(file.name);
-      setImportContent(await file.text());
-      setModalError("");
-      showSuccessAlert(`${file.name} is ready to import.`);
+      if (files.length === 1) {
+        const file = files[0];
+        const content = await file.text();
+        setImportBatch([]);
+        setImportFileName(file.name);
+        setImportContent(content);
+        if (!importSubjectId) {
+          const matchedId = matchSubjectForFileName(file.name, catalog?.subjects || []);
+          if (matchedId) setImportSubjectId(matchedId);
+        }
+        setModalError("");
+        showSuccessAlert(`${file.name} is ready to import.`);
+      } else {
+        const items = await Promise.all(
+          files.map(async (file) => ({
+            fileName: file.name,
+            content: await file.text(),
+            subjectId: matchSubjectForFileName(file.name, catalog?.subjects || [])
+          }))
+        );
+        setImportBatch(items);
+        setImportFileName(`${items.length} files selected`);
+        setImportContent("");
+        setModalError("");
+        showSuccessAlert(`${items.length} files are ready to import.`);
+      }
     } catch {
-      setModalError("Unable to read this file. Choose a UTF-8 text file.");
+      setModalError("Unable to read one or more files. Choose UTF-8 text files.");
     }
   };
 
@@ -522,19 +587,33 @@ export function AdminPage() {
         </div>}
 
         {action === "import" && <form onSubmit={submitImport} className="space-y-4">
-          <FormField id="import-subject" label="Subject"><select id="import-subject" className="input" value={importSubjectId} onChange={(event) => { setImportSubjectId(event.target.value); setImportTopicId(""); }} required><option value="">Select a subject</option>{catalog?.subjects.map((subject) => <option key={subject.id} value={subject.id}>{subject.name}</option>)}</select></FormField>
-          {catalog?.subjects.find((subject) => subject.id === importSubjectId)?.topics.length ? <FormField id="import-topic" label="Topic (optional)"><select id="import-topic" className="input" value={importTopicId} onChange={(event) => setImportTopicId(event.target.value)}><option value="">No specific topic</option>{catalog.subjects.find((subject) => subject.id === importSubjectId)?.topics.map((topic) => <option key={topic.id} value={topic.id}>{topic.name}</option>)}</select></FormField> : null}
+          {importBatch.length === 0 && <>
+            <FormField id="import-subject" label="Subject"><select id="import-subject" className="input" value={importSubjectId} onChange={(event) => { setImportSubjectId(event.target.value); setImportTopicId(""); }} required><option value="">Select a subject</option>{catalog?.subjects.map((subject) => <option key={subject.id} value={subject.id}>{subject.name}</option>)}</select></FormField>
+            {catalog?.subjects.find((subject) => subject.id === importSubjectId)?.topics.length ? <FormField id="import-topic" label="Topic (optional)"><select id="import-topic" className="input" value={importTopicId} onChange={(event) => setImportTopicId(event.target.value)}><option value="">No specific topic</option>{catalog.subjects.find((subject) => subject.id === importSubjectId)?.topics.map((topic) => <option key={topic.id} value={topic.id}>{topic.name}</option>)}</select></FormField> : null}
+          </>}
           <div className="grid gap-4 sm:grid-cols-2">
             <FormField id="import-difficulty" label="Difficulty"><select id="import-difficulty" className="input" value={difficulty} onChange={(event) => setDifficulty(event.target.value)}><option value="INTERMEDIATE">Intermediate</option><option value="ADVANCED">Advanced</option><option value="EXPERT">Expert</option></select></FormField>
             <FormField id="import-cognitive-level" label="Cognitive level"><select id="import-cognitive-level" className="input" value={cognitiveLevel} onChange={(event) => setCognitiveLevel(event.target.value)}><option value="UNDERSTANDING">Understanding</option><option value="APPLICATION">Application</option><option value="ANALYSIS">Analysis</option></select></FormField>
           </div>
-          <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50/50"><Upload size={17} className="text-indigo-600" />{importFileName || "Choose a .txt file"}<input type="file" accept=".txt,text/plain" className="sr-only" onChange={(event) => void readImportFile(event)} /></label>
-          <FormField id="import-content" label="Question file content"><textarea id="import-content" className="input min-h-40 resize-y font-mono text-xs leading-5" value={importContent} onChange={(event) => setImportContent(event.target.value)} required placeholder={"Q1. Which option is correct?\nA) Option one\nB) Option two @\nC) Option three\nD) Option four\nExplanation: Optional explanation."} /></FormField>
-          <FieldHint>Use one Qn. question followed by options A)–D); mark the correct option with @. Import as drafts for review, or publish the validated questions immediately.</FieldHint>
+          <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50/50"><Upload size={17} className="text-indigo-600" />{importFileName || "Choose one or more .txt files"}<input type="file" accept=".txt,text/plain" multiple className="sr-only" onChange={(event) => void readImportFile(event)} /></label>
+          {importBatch.length > 0 ? <div className="max-h-60 space-y-2 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50/70 p-3">
+            <div className="flex items-center justify-between text-xs font-semibold text-slate-600">
+              <span>{importBatch.length} subject files queued</span>
+              <button type="button" onClick={() => { setImportBatch([]); setImportFileName(""); }} className="text-indigo-600 hover:text-indigo-800">Clear files</button>
+            </div>
+            {importBatch.map((item, index) => <div key={item.fileName} className="grid items-center gap-2 rounded-lg bg-white p-2.5 sm:grid-cols-[1fr_1.1fr]">
+              <span className="truncate text-xs font-medium text-slate-700" title={item.fileName}>{item.fileName}</span>
+              <select className="input !px-3 !py-2 text-xs" value={item.subjectId} onChange={(event) => setImportBatch((current) => current.map((entry, idx) => idx === index ? { ...entry, subjectId: event.target.value } : entry))} aria-label={`Subject for ${item.fileName}`}>
+                <option value="">Select a subject</option>
+                {catalog?.subjects.map((subject) => <option key={subject.id} value={subject.id}>{subject.name}</option>)}
+              </select>
+            </div>)}
+          </div> : <FormField id="import-content" label="Question file content"><textarea id="import-content" className="input min-h-40 resize-y font-mono text-xs leading-5" value={importContent} onChange={(event) => setImportContent(event.target.value)} required placeholder={"Q1. Which option is correct?\nA) Option one\nB) Option two @\nC) Option three\nD) Option four\nExplanation: Optional explanation."} /></FormField>}
+          <FieldHint>Use one Qn. question followed by options A)–D); mark the correct option with @. Select multiple .txt files to import across subjects at once.</FieldHint>
           <div className="flex flex-wrap justify-end gap-2 border-t border-slate-100 pt-4">
             <button type="button" disabled={busy} onClick={() => setAction(null)} className="button-secondary !rounded-lg !px-4 !py-2.5">Cancel</button>
-            <button type="submit" disabled={busy || !catalog?.subjects.length || !importContent.trim()} className="button-secondary !rounded-lg !px-4 !py-2.5 disabled:cursor-not-allowed disabled:opacity-60">{busy && <LoaderCircle size={15} className="animate-spin" />}Import as drafts</button>
-            <button type="button" disabled={busy || !catalog?.subjects.length || !importContent.trim()} onClick={() => void importQuestions(true)} className="button-primary !rounded-lg !px-4 !py-2.5 disabled:cursor-not-allowed disabled:opacity-60">{busy && <LoaderCircle size={15} className="animate-spin" />}Publish MCQs</button>
+            <button type="submit" disabled={busy || !catalog?.subjects.length || (!importContent.trim() && importBatch.length === 0)} className="button-secondary !rounded-lg !px-4 !py-2.5 disabled:cursor-not-allowed disabled:opacity-60">{busy && <LoaderCircle size={15} className="animate-spin" />}Import as drafts</button>
+            <button type="button" disabled={busy || !catalog?.subjects.length || (!importContent.trim() && importBatch.length === 0)} onClick={() => void importQuestions(true)} className="button-primary !rounded-lg !px-4 !py-2.5 disabled:cursor-not-allowed disabled:opacity-60">{busy && <LoaderCircle size={15} className="animate-spin" />}Publish MCQs</button>
           </div>
         </form>}
 
@@ -626,6 +705,24 @@ function EmptyState({ text }: { text: string }) {
 
 function slugify(value: string) {
   return value.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+}
+
+function matchSubjectForFileName(fileName: string, subjects: Subject[]): string {
+  const normalized = fileName
+    .replace(/\.txt$/i, "")
+    .replace(/_?\d*_?mcqs$/i, "")
+    .replace(/[_-]+/g, " ")
+    .replace(/\bai\b/gi, "artificial intelligence")
+    .trim()
+    .toLowerCase();
+  if (!normalized) return "";
+  const exact = subjects.find((subject) => subject.name.toLowerCase() === normalized);
+  if (exact) return exact.id;
+  const partial = subjects.find((subject) => {
+    const name = subject.name.toLowerCase();
+    return name.includes(normalized) || normalized.includes(name);
+  });
+  return partial?.id || "";
 }
 
 function emptyQuestionDraft(): QuestionDraft {
