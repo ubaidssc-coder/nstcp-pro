@@ -1,13 +1,15 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { z } from "zod";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, Moon, ShieldCheck, Sparkles, Sun } from "lucide-react";
 import { api, getApiErrorMessage, hasAdminRole } from "../api";
 import { useAuth } from "../App";
 import { Brand } from "../components/Shell";
 import { showSuccessAlert } from "../feedback";
 import { useState } from "react";
+import { useTheme } from "../ThemeContext";
 
 const loginSchema = z.object({ email: z.string().email(), password: z.string().min(1) });
 const adminResetSchema = z.object({
@@ -244,22 +246,47 @@ export function RegisterPage() {
 }
 
 function Field({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) {
-  return <div><label className="mb-2 block text-sm font-medium text-slate-700">{label}</label>{children}{error && <p className="mt-1 text-xs text-red-600">{error}</p>}</div>;
+  return <div><label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">{label}</label>{children}{error && <p className="mt-1 text-xs text-red-600 dark:text-red-400">{error}</p>}</div>;
 }
 
 function AuthLayout({ title, subtitle, children }: { title: string; subtitle: string; children: React.ReactNode }) {
+  const { theme, toggleTheme } = useTheme();
   return (
-    <div className="grid min-h-screen bg-slate-50 lg:grid-cols-2">
-      <div className="hidden bg-navy p-12 text-white lg:flex lg:flex-col lg:justify-between">
-        <Brand />
-        <div><p className="text-4xl font-bold leading-tight">Evidence-based preparation for every student.</p><p className="mt-5 max-w-lg text-slate-300">Track mastery, target weak topics and build confidence across the complete computing syllabus.</p></div>
-        <p className="text-sm text-white/50">NSCT PRO preparation platform</p>
-      </div>
-      <div className="flex items-center justify-center p-5">
-        <div className="w-full max-w-xl rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-9">
-          <div className="mb-8 lg:hidden"><Brand /></div>
-          <h1 className="text-2xl font-bold text-navy">{title}</h1><p className="mt-2 text-sm text-slate-500">{subtitle}</p><div className="mt-7">{children}</div>
+    <div className="grid min-h-screen bg-[var(--bg-canvas)] lg:grid-cols-2">
+      <div className="relative hidden overflow-hidden bg-gradient-to-br from-[#070d1f] via-[#0b1739] to-[#1a1f4d] p-12 text-white lg:flex lg:flex-col lg:justify-between">
+        <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-25" />
+        <div className="pointer-events-none absolute -right-24 top-20 h-72 w-72 rounded-full bg-indigo-500/20 blur-3xl" />
+        <div className="pointer-events-none absolute -left-24 bottom-12 h-72 w-72 rounded-full bg-cyan-500/15 blur-3xl" />
+        <div className="relative"><Brand inverse /></div>
+        <div className="relative">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-3 py-1.5 text-xs font-semibold text-cyan-200 backdrop-blur">
+            <Sparkles size={13} /> NSCT PRO Platform
+          </span>
+          <p className="mt-5 text-4xl font-bold leading-tight tracking-tight">Evidence-based preparation for every student.</p>
+          <p className="mt-5 max-w-lg text-slate-300">Track mastery, target weak topics and build confidence across the complete computing syllabus.</p>
         </div>
+        <p className="relative flex items-center gap-2 text-sm text-white/60"><ShieldCheck size={16} className="text-emerald-400" /> NSCT PRO preparation platform</p>
+      </div>
+      <div className="relative flex items-center justify-center p-5">
+        <button
+          type="button"
+          onClick={toggleTheme}
+          aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+          className="absolute right-5 top-5 grid h-9 w-9 place-items-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-sm transition hover:border-indigo-300 hover:text-indigo-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+        >
+          {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+        </button>
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.24 }}
+          className="card w-full max-w-xl rounded-3xl p-6 sm:p-9"
+        >
+          <div className="mb-8 lg:hidden"><Brand /></div>
+          <h1 className="text-2xl font-bold text-[#12223d] dark:text-white">{title}</h1>
+          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{subtitle}</p>
+          <div className="mt-7">{children}</div>
+        </motion.div>
       </div>
     </div>
   );

@@ -9,6 +9,7 @@ import { AdminResultsPage } from "./pages/AdminResultsPage";
 import { ExaminationPage } from "./pages/ExaminationPage";
 import { hasAdminRole, type User } from "./api";
 import { showSuccessAlert } from "./feedback";
+import { ThemeProvider } from "./ThemeContext";
 
 type AuthContextValue = {
   user: User | null;
@@ -62,21 +63,23 @@ export default function App() {
   };
 
   return (
-    <AuthContext.Provider value={{ user, setAuth, logout }}>
-      <Routes>
-        <Route path="/" element={<LandingPage />} />
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/admin/login" element={<AdminLoginPage />} />
-        <Route path="/admin/reset-password" element={<AdminResetPasswordPage />} />
-        <Route path="/admin-portal-ubaid" element={<SecretAdminAccessPage />} />
-        <Route path="/register" element={<RegisterPage />} />
-        <Route path="/dashboard" element={<DashboardRoute />} />
-        <Route path="/practice" element={<Protected><PracticePage /></Protected>} />
-        <Route path="/examinations/:examinationId" element={<Protected><ExaminationPage /></Protected>} />
-        <Route path="/admin" element={<Protected admin><AdminPage /></Protected>} />
-        <Route path="/admin/results" element={<Protected admin><AdminResultsPage /></Protected>} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </AuthContext.Provider>
+    <ThemeProvider>
+      <AuthContext.Provider value={{ user, setAuth, logout }}>
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/admin/login" element={<AdminLoginPage />} />
+          <Route path="/admin/reset-password" element={<AdminResetPasswordPage />} />
+          <Route path="/admin-portal-ubaid" element={<SecretAdminAccessPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/dashboard" element={<DashboardRoute />} />
+          <Route path="/practice" element={<Protected><PracticePage /></Protected>} />
+          <Route path="/examinations/:examinationId" element={<Protected><ExaminationPage /></Protected>} />
+          <Route path="/admin" element={<Protected admin><AdminPage /></Protected>} />
+          <Route path="/admin/results" element={<Protected admin><AdminResultsPage /></Protected>} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </AuthContext.Provider>
+    </ThemeProvider>
   );
 }

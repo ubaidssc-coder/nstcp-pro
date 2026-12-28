@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import ExcelJS from "exceljs";
+import { motion } from "framer-motion";
 import {
   ArrowUpRight, Check, FileQuestion, GraduationCap, Layers3, LoaderCircle, Pencil, Plus, ShieldCheck,
   Trash2, Upload, Users, X
 } from "lucide-react";
 import { api } from "../api";
 import { AppShell } from "../components/Shell";
+import { AnimatedNumber, PageTransition } from "../components/ui";
 import { confirmAction, showSuccessAlert } from "../feedback";
 
 type AdminAction = "subject" | "topic" | "manage" | "import" | "students" | "review" | "blueprint" | "publish";
@@ -842,28 +844,36 @@ export function AdminPage() {
 }
 
 function AdminMetric({ icon, label, value }: { icon: React.ReactNode; label: string; value: React.ReactNode }) {
-  return <div className="card p-5 transition hover:-translate-y-0.5 hover:shadow-md"><div className="grid h-10 w-10 place-items-center rounded-xl bg-indigo-50 text-indigo-600">{icon}</div><p className="mt-5 text-2xl font-bold tracking-tight text-[#12223d]">{value}</p><p className="mt-1 text-xs font-medium text-slate-500">{label}</p></div>;
+  return <div className="card-interactive p-5"><div className="grid h-10 w-10 place-items-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300">{icon}</div><p className="mt-5 text-2xl font-bold tracking-tight text-[#12223d] dark:text-white">{typeof value === "number" ? <AnimatedNumber value={value} /> : value}</p><p className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">{label}</p></div>;
 }
 
 function StatusRow({ label, value }: { label: string; value: React.ReactNode }) {
-  return <div className="flex items-center justify-between gap-4 rounded-xl border border-slate-100 bg-slate-50/70 px-4 py-3"><span className="text-sm text-slate-600">{label}</span><strong className="text-right text-sm text-[#12223d]">{value}</strong></div>;
+  return <div className="flex items-center justify-between gap-4 rounded-xl border border-slate-100 bg-slate-50/70 px-4 py-3 dark:border-slate-800 dark:bg-slate-900/60"><span className="text-sm text-slate-600 dark:text-slate-300">{label}</span><strong className="text-right text-sm text-[#12223d] dark:text-white">{value}</strong></div>;
 }
 
 function Dialog({ title, description, onClose, children }: { title: string; description: string; onClose: () => void; children: React.ReactNode }) {
-  return <div role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }} className="fixed inset-0 z-50 overflow-y-auto overscroll-y-contain bg-[#101a2d]/55 p-4 backdrop-blur-sm [-webkit-overflow-scrolling:touch] sm:p-6">
-    <section role="dialog" aria-modal="true" aria-labelledby="admin-dialog-title" className="mx-auto my-2 w-full max-w-2xl rounded-2xl border border-slate-100 bg-white p-5 shadow-2xl sm:my-4 sm:p-7">
-      <div className="mb-5 flex items-start justify-between gap-4"><div><h2 id="admin-dialog-title" className="text-xl font-bold tracking-tight text-[#12223d]">{title}</h2><p className="mt-1 text-sm text-slate-500">{description}</p></div><button type="button" onClick={onClose} aria-label="Close dialog" className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700"><X size={18} /></button></div>
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onClose]);
+
+  return <div role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }} className="fixed inset-0 z-50 overflow-y-auto overscroll-y-contain bg-[#060a17]/65 p-4 backdrop-blur-sm [-webkit-overflow-scrolling:touch] sm:p-6">
+    <motion.section initial={{ opacity: 0, scale: 0.97, y: 8 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 0.18 }} role="dialog" aria-modal="true" aria-labelledby="admin-dialog-title" className="mx-auto my-2 w-full max-w-2xl rounded-2xl border border-slate-100 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-[#0d1428] sm:my-4 sm:p-7">
+      <div className="mb-5 flex items-start justify-between gap-4"><div><h2 id="admin-dialog-title" className="text-xl font-bold tracking-tight text-[#12223d] dark:text-white">{title}</h2><p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{description}</p></div><button type="button" onClick={onClose} aria-label="Close dialog" className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"><X size={18} /></button></div>
       {children}
-    </section>
+    </motion.section>
   </div>;
 }
 
 function FormField({ id, label, children }: { id: string; label: string; children: React.ReactNode }) {
-  return <div><label htmlFor={id} className="mb-2 block text-sm font-semibold text-slate-700">{label}</label>{children}</div>;
+  return <div><label htmlFor={id} className="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300">{label}</label>{children}</div>;
 }
 
 function FieldHint({ children }: { children: React.ReactNode }) {
-  return <p className="mt-1.5 text-xs leading-5 text-slate-500">{children}</p>;
+  return <p className="mt-1.5 text-xs leading-5 text-slate-500 dark:text-slate-400">{children}</p>;
 }
 
 function DialogActions({ busy, submitLabel, disabled = false, onCancel }: { busy: boolean; submitLabel: string; disabled?: boolean; onCancel: () => void }) {

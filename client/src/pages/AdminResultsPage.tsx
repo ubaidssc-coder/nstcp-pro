@@ -3,6 +3,7 @@ import { ArrowLeft, Download, FileSpreadsheet, LoaderCircle } from "lucide-react
 import { Link } from "react-router-dom";
 import { api } from "../api";
 import { AppShell } from "../components/Shell";
+import { PageTransition } from "../components/ui";
 import { showSuccessAlert } from "../feedback";
 
 type ExaminationResult = {
@@ -80,8 +81,9 @@ export function AdminResultsPage() {
   };
 
   return <AppShell>
+    <PageTransition>
     <div className="flex flex-wrap items-end justify-between gap-4">
-      <div><Link to="/admin" className="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-indigo-700 hover:text-indigo-900"><ArrowLeft size={15} /> Administration</Link><p className="text-xs font-bold uppercase tracking-[.16em] text-indigo-600">Assessment results</p><h1 className="mt-2 text-3xl font-bold tracking-tight text-[#12223d] sm:text-4xl">Student examination performance</h1><p className="mt-2 text-sm text-slate-500">Results from submitted mock examinations, practice quizzes, and imported students.</p></div>
+      <div><Link to="/admin" className="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-indigo-700 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-300"><ArrowLeft size={15} /> Administration</Link><p className="text-xs font-bold uppercase tracking-[.16em] text-indigo-600 dark:text-indigo-400">Assessment results</p><h1 className="mt-2 text-3xl font-bold tracking-tight text-[#12223d] dark:text-white sm:text-4xl">Student examination performance</h1><p className="mt-2 text-sm text-slate-500 dark:text-slate-400">Results from submitted mock examinations, practice quizzes, and imported students.</p></div>
       <button type="button" disabled={(!results.length && !students.length) || loading || exporting} onClick={() => void exportWorkbook()} className="button-primary !rounded-lg !px-4 !py-2.5 disabled:cursor-not-allowed disabled:opacity-50"><Download size={16} />{exporting ? "Preparing Excel file..." : "Export Excel"}</button>
     </div>
     {error && <div role="alert" className="mt-5 rounded-xl border border-red-100 bg-red-50 p-4 text-sm text-red-700">{error}</div>}
@@ -121,6 +123,7 @@ export function AdminResultsPage() {
         </table>
       </div> : <div className="mt-4 rounded-xl border border-dashed border-slate-200 bg-slate-50/60 px-5 py-8 text-center text-sm text-slate-500">No students have been imported or registered yet.</div>}
     </section>
+    </PageTransition>
   </AppShell>;
 }
 
