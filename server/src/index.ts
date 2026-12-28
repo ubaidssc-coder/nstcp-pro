@@ -1303,6 +1303,60 @@ app.get("/api/admin/analytics", authenticate, adminOnly, async (_req, res, next)
   } catch (error) { next(error); }
 });
 
+app.get("/api/admin/students", authenticate, adminOnly, async (_req, res, next) => {
+  try {
+    const students = await prisma.user.findMany({
+      where: { role: Role.STUDENT },
+      include: {
+        studentProfile: {
+          include: {
+            university: true,
+            degreeProgram: true,
+            quizAttempts: {
+              where: { status: "SUBMITTED" },
+              orderBy: { submittedAt: "desc" },
+              select: { score: true, submittedAt: true }
+            },
+            examinationAttempts: {
+              where: { status: { in: ["SUBMITTED", "EXPIRED"] } },
+              orderBy: { submittedAt: "desc" },
+              select: { score: true, submittedAt: true }
+            }
+          }
+        }
+      },
+      orderBy: { createdAt: "desc" }
+    });
+
+    res.json(students.map((student) => {
+      const profile = student.studentProfile;
+      const quizzes = profile?.quizAttempts || [];
+      const exams = profile?.examinationAttempts || [];
+      const avgQuizScore = quizzes.length
+        ? quizzes.reduce((sum, q) => sum + (q.score || 0), 0) / quizzes.length
+        : null;
+      const bestExamScore = exams.length
+        ? Math.max(...exams.map((e) => e.score ?? 0))
+        : null;
+      return {
+        id: student.id,
+        studentName: student.fullName,
+        email: student.email,
+        registrationNumber: profile?.registrationNumber || null,
+        department: profile?.degreeProgram?.name || "",
+        semester: profile?.currentSemester ?? null,
+        university: profile?.university?.name || "",
+        completedQuizzes: quizzes.length,
+        averageQuizScore: avgQuizScore,
+        completedMocks: exams.length,
+        bestExamScore,
+        passwordless: student.passwordHash === PASSWORDLESS_STUDENT_HASH,
+        createdAt: student.createdAt
+      };
+    }));
+  } catch (error) { next(error); }
+});
+
 app.get("/api/admin/examination-results", authenticate, adminOnly, async (_req, res, next) => {
   try {
     const attempts = await prisma.examinationAttempt.findMany({
