@@ -127,6 +127,8 @@ export function AdminPage() {
   const [importBatch, setImportBatch] = useState<BatchImportItem[]>([]);
   const [studentImportRows, setStudentImportRows] = useState<StudentImportRow[]>([]);
   const [studentImportFileName, setStudentImportFileName] = useState("");
+  const [studentDepartment, setStudentDepartment] = useState("");
+  const [studentSemester, setStudentSemester] = useState("");
   const [difficulty, setDifficulty] = useState("INTERMEDIATE");
   const [cognitiveLevel, setCognitiveLevel] = useState("UNDERSTANDING");
   const [reviewQuestions, setReviewQuestions] = useState<ReviewQuestion[]>([]);
@@ -183,6 +185,8 @@ export function AdminPage() {
     if (nextAction === "students") {
       setStudentImportRows([]);
       setStudentImportFileName("");
+      setStudentDepartment("");
+      setStudentSemester("");
     }
     if (nextAction === "review") {
       setReviewLoading(true);
@@ -451,14 +455,35 @@ export function AdminPage() {
         setModalError("The selected Excel workbook has no worksheets.");
         return;
       }
-      const headerRow = sheet.getRow(1);
-      const headers: string[] = [];
-      headerRow.eachCell({ includeEmpty: true }, (cell, colNumber) => {
-        headers[colNumber] = String(cell.text || cell.value || "").trim().toLowerCase();
-      });
+      const cellText = (row: ExcelJS.Row, col: number) => {
+        if (col < 1) return "";
+        const val = row.getCell(col).value;
+        if (val && typeof val === "object" && "text" in val) return String(val.text || "").trim();
+        return String(row.getCell(col).text || val || "").trim();
+      };
+
+      let headerRowNumber = -1;
+      let headers: string[] = [];
+      const bannerTexts: string[] = [file.name];
+      const maxScanRow = Math.min(sheet.rowCount, 15);
+      for (let r = 1; r <= maxScanRow; r++) {
+        const row = sheet.getRow(r);
+        const rowHeaders: string[] = [];
+        row.eachCell({ includeEmpty: true }, (cell, colNumber) => {
+          const text = cellText(row, colNumber);
+          rowHeaders[colNumber] = text.toLowerCase();
+          if (text) bannerTexts.push(text);
+        });
+        if (rowHeaders.some((h) => h === "email" || h === "e-mail" || h.includes("email"))) {
+          headerRowNumber = r;
+          headers = rowHeaders;
+          break;
+        }
+      }
+
       const findCol = (aliases: string[]) => headers.findIndex((h) => h && aliases.some((a) => h === a || h.includes(a)));
       const emailCol = findCol(["email", "e-mail"]);
-      if (emailCol < 1) {
+      if (headerRowNumber < 1 || emailCol < 1) {
         setModalError("Excel file must include an 'Email' column in the header row.");
         return;
       }
@@ -467,17 +492,10 @@ export function AdminPage() {
       const programmeCol = findCol(["degree programme", "degree program", "programme", "program", "department"]);
       const semesterCol = findCol(["current semester", "semester"]);
       const gradCol = findCol(["graduation year", "graduation", "batch"]);
-      const regCol = findCol(["registration number", "reg no", "registration", "roll no", "roll number"]);
-
-      const cellText = (row: ExcelJS.Row, col: number) => {
-        if (col < 1) return "";
-        const val = row.getCell(col).value;
-        if (val && typeof val === "object" && "text" in val) return String(val.text || "").trim();
-        return String(row.getCell(col).text || val || "").trim();
-      };
+      const regCol = findCol(["registration number", "reg. no", "reg no", "registration", "roll no", "roll number"]);
 
       const rows: StudentImportRow[] = [];
-      for (let r = 2; r <= sheet.rowCount; r++) {
+      for (let r = headerRowNumber + 1; r <= sheet.rowCount; r++) {
         const row = sheet.getRow(r);
         const email = cellText(row, emailCol).toLowerCase();
         if (!email || !email.includes("@")) continue;
@@ -499,6 +517,18 @@ export function AdminPage() {
         setModalError("No valid student email rows were found in the workbook.");
         return;
       }
+      const contextText = bannerTexts.join(" ").toUpperCase();
+      if (!studentDepartment) {
+        if (contextText.includes("BSSE") || /\bSE[_\s-]/i.test(file.name)) setStudentDepartment("BS Software Engineering");
+        else if (contextText.includes("BSCS")) setStudentDepartment("BS Computer Science");
+        else if (contextText.includes("BSAI")) setStudentDepartment("BS Artificial Intelligence");
+        else if (contextText.includes("BSCY") || contextText.includes("CYBER")) setStudentDepartment("BS Cyber Security");
+      }
+      if (!studentSemester) {
+        const semMatch = /(?:^|[^0-9])([1-9]|1[0-2])(?:ST|ND|RD|TH)?\s*SEM/i.exec(contextText)
+          || /[_\s-]([1-9]|1[0-2])(?:[_\s-]|$)/.exec(file.name);
+        if (semMatch) setStudentSemester(semMatch[1]);
+      }
       setStudentImportFileName(file.name);
       setStudentImportRows(rows);
       showSuccessAlert(`${rows.length} student${rows.length === 1 ? "" : "s"} ready to import.`);
@@ -513,9 +543,17 @@ export function AdminPage() {
     setBusy(true);
     setModalError("");
     try {
-      const { data: result } = await api.post("/admin/students/import", { students: studentImportRows });
+      const selectedSemester = studentSemester ? Number(studentSemester) : undefined;
+      const students = studentImportRows.map((student) => ({
+        ...student,
+        degreeProgramme: student.degreeProgramme || studentDepartment || undefined,
+        currentSemester: student.currentSemester ?? selectedSemester
+      }));
+      const { data: result } = await api.post("/admin/students/import", { students });
       setStudentImportRows([]);
       setStudentImportFileName("");
+      setStudentDepartment("");
+      setStudentSemester("");
       await finish(`${result.importedCount} student${result.importedCount === 1 ? "" : "s"} imported for email-only login.`);
     } catch (error) {
       setModalError(getErrorMessage(error, "Unable to import students"));
@@ -719,18 +757,37 @@ export function AdminPage() {
         </form>}
 
         {action === "students" && <form onSubmit={submitStudentImport} className="space-y-4">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <FormField id="student-import-department" label="Department">
+              <select id="student-import-department" className="input" value={studentDepartment} onChange={(event) => setStudentDepartment(event.target.value)}>
+                <option value="">Select department (optional)</option>
+                <option value="BS Software Engineering">BS Software Engineering</option>
+                <option value="BS Computer Science">BS Computer Science</option>
+                <option value="BS Artificial Intelligence">BS Artificial Intelligence</option>
+                <option value="BS Cyber Security">BS Cyber Security</option>
+              </select>
+            </FormField>
+            <FormField id="student-import-semester" label="Semester">
+              <select id="student-import-semester" className="input" value={studentSemester} onChange={(event) => setStudentSemester(event.target.value)}>
+                <option value="">Select semester (optional)</option>
+                {Array.from({ length: 12 }, (_, index) => index + 1).map((sem) => (
+                  <option key={sem} value={String(sem)}>Semester {sem}</option>
+                ))}
+              </select>
+            </FormField>
+          </div>
           <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50/50">
             <Upload size={17} className="text-indigo-600" />
             {studentImportFileName || "Choose an Excel (.xlsx) file"}
             <input type="file" accept=".xlsx" className="sr-only" onChange={(event) => void readStudentsExcel(event)} />
           </label>
-          <FieldHint>Include an Email column (and optional Full Name, University, Degree Programme, Semester, Graduation Year, Registration Number). Imported students can sign in with email only (no password).</FieldHint>
+          <FieldHint>Supports sheets with banner rows (e.g. Reg. No., Student Name, Email). Selected Department and Semester apply to imported students.</FieldHint>
           {studentImportRows.length > 0 && <div className="max-h-52 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50/70 p-3 text-xs">
             <p className="mb-2 font-semibold text-slate-700">{studentImportRows.length} students parsed</p>
             <ul className="space-y-1 text-slate-600">
               {studentImportRows.slice(0, 8).map((student) => (
                 <li key={student.email} className="flex justify-between gap-2 rounded bg-white px-2.5 py-1.5">
-                  <span className="truncate font-medium text-slate-800">{student.fullName}</span>
+                  <span className="truncate font-medium text-slate-800">{student.fullName}{student.registrationNumber ? ` (${student.registrationNumber})` : ""}</span>
                   <span className="truncate text-slate-500">{student.email}</span>
                 </li>
               ))}
