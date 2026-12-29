@@ -500,10 +500,14 @@ app.get("/api/dashboard", authenticate, async (req, res, next) => {
       prisma.studySession.findMany({ where: { profileId: profile.id } }),
       prisma.mockExamination.findMany({
         where: { published: true },
-        select: { id: true, title: true, description: true, durationSeconds: true, createdAt: true },
+        select: { id: true, title: true, description: true, durationSeconds: true, createdAt: true, updatedAt: true },
         orderBy: { createdAt: "desc" }
       })
     ]);
+    const nowMs = Date.now();
+    const activeExaminations = availableExaminations.filter(
+      (exam) => nowMs <= exam.updatedAt.getTime() + exam.durationSeconds * 1000
+    );
     const correct = answers.filter((answer) => answer.isCorrect).length;
     res.json({
       totalAttempted: answers.length,
@@ -513,7 +517,7 @@ app.get("/api/dashboard", authenticate, async (req, res, next) => {
       completedQuizzes: quizzes,
       completedMocks: await prisma.examinationAttempt.count({ where: { profileId: profile.id, status: { in: ["SUBMITTED", "EXPIRED"] } } }),
       practiceTimeSeconds: sessions.reduce((sum, session) => sum + session.durationSeconds, 0),
-      availableExaminations,
+      availableExaminations: activeExaminations,
       subjectProgress,
       topicProgress,
       recentAttempts,
@@ -1056,9 +1060,12 @@ app.get("/api/examinations/:examinationId", authenticate, authorize("STUDENT"), 
     const examinationId = Array.isArray(req.params.examinationId) ? req.params.examinationId[0] : req.params.examinationId;
     const examination = await prisma.mockExamination.findFirst({
       where: { id: examinationId, published: true },
-      select: { id: true, title: true, description: true, durationSeconds: true, blueprint: true }
+      select: { id: true, title: true, description: true, durationSeconds: true, blueprint: true, updatedAt: true }
     });
     if (!examination) return res.status(404).json({ error: "Published examination not found" });
+    if (Date.now() > examination.updatedAt.getTime() + examination.durationSeconds * 1000) {
+      return res.status(410).json({ error: "This examination's scheduled time window has ended" });
+    }
     const blueprint = z.object({
       subjects: z.array(z.object({
         subjectId: z.string(),
@@ -1085,6 +1092,9 @@ app.post("/api/examinations/:examinationId/start", authenticate, authorize("STUD
     const examinationId = Array.isArray(req.params.examinationId) ? req.params.examinationId[0] : req.params.examinationId;
     const examination = await prisma.mockExamination.findFirst({ where: { id: examinationId, published: true } });
     if (!examination) return res.status(404).json({ error: "Published examination not found" });
+    if (Date.now() > examination.updatedAt.getTime() + examination.durationSeconds * 1000) {
+      return res.status(410).json({ error: "This examination's scheduled time window has ended" });
+    }
     const blueprint = z.object({
       subjects: z.array(z.object({
         subjectId: z.string().min(1),

@@ -25,6 +25,7 @@ type DashboardData = {
     description: string;
     durationSeconds: number;
     createdAt: string;
+    updatedAt?: string;
   }>;
   subjectProgress: Array<{ subject: { name: string }; attempts: number; correct: number }>;
   topicProgress: Array<{ topic: { name: string }; attempts: number; correct: number }>;
@@ -37,6 +38,7 @@ export function DashboardPage() {
   const [data, setData] = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [nowMs, setNowMs] = useState(() => Date.now());
 
   useEffect(() => {
     api
@@ -45,6 +47,15 @@ export function DashboardPage() {
       .catch((error) => setError(getApiErrorMessage(error, "Unable to load dashboard")))
       .finally(() => setLoading(false));
   }, []);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setNowMs(Date.now()), 5000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const visibleExaminations = (data?.availableExaminations || []).filter(
+    (exam) => !exam.updatedAt || nowMs <= new Date(exam.updatedAt).getTime() + exam.durationSeconds * 1000
+  );
 
   const subjectChart = (data?.subjectProgress || []).map((item) => ({
     name: item.subject.name
@@ -106,11 +117,11 @@ export function DashboardPage() {
                   <h2 className="text-base font-bold text-[#12223d] dark:text-white">Published mock examinations</h2>
                   <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Examinations available to all students</p>
                 </div>
-                <StatusPill tone="emerald">{data.availableExaminations.length} available</StatusPill>
+                <StatusPill tone="emerald">{visibleExaminations.length} available</StatusPill>
               </div>
-              {data.availableExaminations.length ? (
+              {visibleExaminations.length ? (
                 <div className="mt-4 grid gap-3 md:grid-cols-2">
-                  {data.availableExaminations.map((examination) => (
+                  {visibleExaminations.map((examination) => (
                     <article
                       key={examination.id}
                       className="card-interactive rounded-xl p-4"
