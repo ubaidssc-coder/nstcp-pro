@@ -13,8 +13,6 @@ type Question = { id: string; subject: string; topic?: string; difficulty: strin
 export function PracticePage() {
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [subjectId, setSubjectId] = useState("");
-  const [topicId, setTopicId] = useState("");
-  const [difficulty, setDifficulty] = useState("");
   const [limit, setLimit] = useState(10);
   const [session, setSession] = useState<{ attemptId: string; questions: Question[] } | null>(null);
   const [current, setCurrent] = useState(0);
@@ -30,8 +28,6 @@ export function PracticePage() {
     api.get("/subjects?pageSize=100").then(({ data }) => setSubjects(data.items));
   }, []);
 
-  const selectedSubject = subjects.find((subject) => subject.id === subjectId);
-
   const start = async () => {
     if (!subjectId) return setError("Choose a subject.");
     if (!await confirmAssessmentStart()) return;
@@ -41,7 +37,7 @@ export function PracticePage() {
     setScore(null);
     requestAssessmentFullscreen();
     try {
-      const { data } = await api.post("/practice/start", { subjectId, topicId: topicId || undefined, difficulty: difficulty || undefined, limit });
+      const { data } = await api.post("/practice/start", { subjectId, limit });
       setSession(data);
       setCurrent(0);
       setAnswers({});
@@ -157,7 +153,7 @@ export function PracticePage() {
                   Create a practice session
                 </h1>
                 <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-                  Choose your subject and customise the difficulty and question count.
+                  Choose your subject and question count.
                 </p>
               </div>
             </div>
@@ -177,10 +173,7 @@ export function PracticePage() {
                     id="practice-subject"
                     className="input"
                     value={subjectId}
-                    onChange={(event) => {
-                      setSubjectId(event.target.value);
-                      setTopicId("");
-                    }}
+                    onChange={(event) => setSubjectId(event.target.value)}
                   >
                     <option value="">Select subject</option>
                     {subjects.map((subject) => (
@@ -188,40 +181,6 @@ export function PracticePage() {
                         {subject.name}
                       </option>
                     ))}
-                  </select>
-                </div>
-                <div>
-                  <label htmlFor="practice-topic" className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                    Topic
-                  </label>
-                  <select
-                    id="practice-topic"
-                    className="input"
-                    value={topicId}
-                    onChange={(event) => setTopicId(event.target.value)}
-                  >
-                    <option value="">All topics</option>
-                    {selectedSubject?.topics.map((topic) => (
-                      <option key={topic.id} value={topic.id}>
-                        {topic.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label htmlFor="practice-difficulty" className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                    Difficulty
-                  </label>
-                  <select
-                    id="practice-difficulty"
-                    className="input"
-                    value={difficulty}
-                    onChange={(event) => setDifficulty(event.target.value)}
-                  >
-                    <option value="">Mixed</option>
-                    <option value="INTERMEDIATE">Intermediate</option>
-                    <option value="ADVANCED">Advanced</option>
-                    <option value="EXPERT">Expert</option>
                   </select>
                 </div>
                 <div>
@@ -255,10 +214,7 @@ export function PracticePage() {
                     <button
                       key={subject.id}
                       type="button"
-                      onClick={() => {
-                        setSubjectId(subject.id);
-                        setTopicId("");
-                      }}
+                      onClick={() => setSubjectId(subject.id)}
                       className={`card-interactive p-4 text-left ${
                         subjectId === subject.id ? "border-indigo-500 ring-2 ring-indigo-500/20" : ""
                       }`}

@@ -6,7 +6,7 @@ import { z } from "zod";
 import { Eye, EyeOff, Moon, ShieldCheck, Sparkles, Sun } from "lucide-react";
 import { api, getApiErrorMessage, hasAdminRole } from "../api";
 import { useAuth } from "../App";
-import { Brand } from "../components/Shell";
+import { Brand, PartnerLogos } from "../components/Shell";
 import { showSuccessAlert } from "../feedback";
 import { useState } from "react";
 import { useTheme } from "../ThemeContext";
@@ -265,7 +265,10 @@ function AuthLayout({ title, subtitle, children }: { title: string; subtitle: st
           <p className="mt-5 text-4xl font-bold leading-tight tracking-tight">Evidence-based preparation for every student.</p>
           <p className="mt-5 max-w-lg text-slate-300">Track mastery, target weak topics and build confidence across the complete computing syllabus.</p>
         </div>
-        <p className="relative flex items-center gap-2 text-sm text-white/60"><ShieldCheck size={16} className="text-emerald-400" /> NSCT PRO preparation platform</p>
+        <div className="relative space-y-4">
+          <PartnerLogos inverse />
+          <p className="flex items-center gap-2 text-sm text-white/60"><ShieldCheck size={16} className="text-emerald-400" /> NSCT PRO preparation platform</p>
+        </div>
       </div>
       <div className="relative flex items-center justify-center p-5">
         <button

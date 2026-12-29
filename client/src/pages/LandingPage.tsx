@@ -4,7 +4,7 @@ import {
   CheckCircle2, Clock3, Moon, ShieldCheck, Sparkles, Sun, Target, Zap
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Brand } from "../components/Shell";
+import { Brand, PartnerLogos } from "../components/Shell";
 import { useTheme } from "../ThemeContext";
 
 const subjects = [
@@ -83,6 +83,12 @@ export function LandingPage() {
               <span className="flex items-center gap-2">
                 <BarChart3 size={17} className="text-cyan-500" /> Progress that stays with you
               </span>
+            </div>
+            <div className="mt-8 border-t border-slate-200/70 pt-6 dark:border-slate-800/80">
+              <p className="mb-3 text-[11px] font-bold uppercase tracking-[.16em] text-slate-400">
+                Supported by
+              </p>
+              <PartnerLogos />
             </div>
           </motion.div>
 

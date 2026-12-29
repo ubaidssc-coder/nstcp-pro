@@ -24,6 +24,92 @@ export function Brand({ inverse = false, compact = false }: { inverse?: boolean;
   );
 }
 
+export function PartnerLogos({ inverse = false }: { inverse?: boolean }) {
+  const [stmuError, setStmuError] = useState(false);
+  const [tinyBlocksError, setTinyBlocksError] = useState(false);
+
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      {/* STMU Logo from stmu.edu.pk */}
+      <div
+        className={`flex items-center gap-2 rounded-xl border px-3 py-1.5 ${
+          inverse
+            ? "border-white/15 bg-white/95 text-slate-900"
+            : "border-slate-200/80 bg-white text-slate-800 dark:border-slate-800 dark:bg-white/95 dark:text-slate-900"
+        }`}
+      >
+        {!stmuError ? (
+          <img
+            src="https://stmu.edu.pk/wp-content/uploads/2025/11/STMU-Signature-scaled.png"
+            alt="Shifa Tameer-e-Millat University"
+            className="h-7 w-auto object-contain"
+            onError={() => setStmuError(true)}
+          />
+        ) : (
+          <span className="text-xs font-bold tracking-wide text-[#0b1739]">STMU</span>
+        )}
+      </div>
+
+      {/* SE Department Logo */}
+      <div
+        className={`flex items-center gap-2 rounded-xl border px-3 py-1.5 ${
+          inverse
+            ? "border-white/15 bg-white/10 text-white"
+            : "border-slate-200/80 bg-white text-slate-800 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
+        }`}
+      >
+        <svg viewBox="0 0 64 64" className="h-7 w-7 shrink-0" aria-hidden="true">
+          <polygon points="32,4 60,32 32,60 4,32" fill="#102a4c" />
+          <polygon points="32,4 60,32 32,60" fill="#1474b8" />
+          <path d="M46 14 L52 14 L52 20" fill="none" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" />
+          <circle cx="46" cy="14" r="1.8" fill="#38bdf8" />
+          <text
+            x="32"
+            y="40"
+            textAnchor="middle"
+            fontFamily="Inter, sans-serif"
+            fontWeight="900"
+            fontSize="24"
+            fill="#f8fafc"
+            letterSpacing="-1"
+          >
+            SE
+          </text>
+        </svg>
+        <span className="text-xs font-bold tracking-tight">Software Engineering</span>
+      </div>
+
+      {/* TinyBlocks Logo */}
+      <div
+        className={`flex items-center gap-2 rounded-xl border px-3 py-1.5 ${
+          inverse
+            ? "border-white/15 bg-white/10 text-white"
+            : "border-slate-200/80 bg-white text-slate-800 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
+        }`}
+      >
+        {!tinyBlocksError ? (
+          <img
+            src="/logos/tinyblocks.png"
+            alt="TinyBlocks"
+            className="h-7 w-auto object-contain"
+            onError={() => setTinyBlocksError(true)}
+          />
+        ) : (
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-tight">
+            <svg viewBox="0 0 24 24" className="h-5 w-5 text-indigo-500" fill="currentColor" aria-hidden="true">
+              <rect x="3" y="3" width="8" height="8" rx="2" />
+              <rect x="13" y="3" width="8" height="8" rx="2" opacity="0.7" />
+              <rect x="3" y="13" width="8" height="8" rx="2" opacity="0.7" />
+              <rect x="13" y="13" width="8" height="8" rx="2" />
+            </svg>
+            TinyBlocks
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export function AppShell({ children }: { children: React.ReactNode }) {
   const { user, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
