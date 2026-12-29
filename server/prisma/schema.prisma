@@ -59,6 +59,9 @@ model User {
   auditLogs          AuditLog[]
   recommendations    Recommendation[]
   adminPasswordResetTokens AdminPasswordResetToken[]
+  createdPromptScenarios   PromptScenario[]        @relation("ScenarioCreator")
+  createdPromptAssessments PromptAssessment[]      @relation("AssessmentCreator")
+  evaluationAuditLogs      EvaluationAuditLog[]    @relation("EvaluationAuditActor")
 }
 
 model AdminPasswordResetToken {
@@ -90,6 +93,7 @@ model StudentProfile {
   topicProgress      TopicProgress[]
   subjectProgress    SubjectProgress[]
   studySessions      StudySession[]
+  promptAttempts     StudentAssessmentAttempt[]
   createdAt          DateTime @default(now())
   updatedAt          DateTime @updatedAt
 }
@@ -406,4 +410,202 @@ model AuditLog {
   createdAt DateTime @default(now())
 
   @@index([entityType, entityId])
+}
+
+enum PromptScenarioDifficulty {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
+enum PromptScenarioStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum PromptAssessmentStatus {
+  DRAFT
+  SCHEDULED
+  PUBLISHED
+  ACTIVE
+  CLOSED
+  ARCHIVED
+}
+
+enum ScenarioAssignmentStrategy {
+  RANDOM
+  CATEGORY_BALANCED
+  DIFFICULTY_BALANCED
+}
+
+enum PromptAttemptStatus {
+  IN_PROGRESS
+  SUBMITTED
+  EXPIRED
+}
+
+enum PromptEvaluationStatus {
+  PENDING
+  EVALUATING
+  COMPLETED
+  FAILED
+}
+
+model EvaluationRubricVersion {
+  id           String         @id @default(cuid())
+  version      String         @unique
+  name         String
+  dimensions   Json
+  totalMarks   Int            @default(100)
+  systemPrompt String
+  active       Boolean        @default(true)
+  evaluations  AIEvaluation[]
+  createdAt    DateTime       @default(now())
+}
+
+model PromptScenario {
+  id                    String                   @id @default(cuid())
+  title                 String
+  category              String
+  difficulty            PromptScenarioDifficulty @default(INTERMEDIATE)
+  problemDescription    String
+  backgroundInfo        String                   @default("")
+  realWorldContext      String                   @default("")
+  stakeholders          String                   @default("")
+  availableData         String                   @default("")
+  constraints           String                   @default("")
+  expectedChallenges    String                   @default("")
+  evaluationExpectations String                  @default("")
+  aiGenerated           Boolean                  @default(false)
+  status                PromptScenarioStatus     @default(DRAFT)
+  createdById           String?
+  createdBy             User?                    @relation("ScenarioCreator", fields: [createdById], references: [id])
+  assessmentPools       AssessmentScenarioPool[]
+  assignedAttempts      StudentAssessmentAttempt[]
+  createdAt             DateTime                 @default(now())
+  updatedAt             DateTime                 @updatedAt
+
+  @@index([status, category, difficulty])
+}
+
+model PromptAssessment {
+  id                    String                     @id @default(cuid())
+  title                 String
+  description           String                     @default("")
+  instructions          String                     @default("")
+  durationMinutes       Int                        @default(30)
+  totalMarks            Int                        @default(100)
+  assignmentStrategy    ScenarioAssignmentStrategy @default(RANDOM)
+  startAt               DateTime?
+  endAt                 DateTime?
+  maxAttempts           Int                        @default(1)
+  allowLateSubmission   Boolean                    @default(false)
+  resultVisibility      String                     @default("IMMEDIATE")
+  status                PromptAssessmentStatus     @default(DRAFT)
+  createdById           String?
+  createdBy             User?                      @relation("AssessmentCreator", fields: [createdById], references: [id])
+  scenarioPool          AssessmentScenarioPool[]
+  attempts              StudentAssessmentAttempt[]
+  createdAt             DateTime                   @default(now())
+  updatedAt             DateTime                   @updatedAt
+
+  @@index([status, startAt, endAt])
+}
+
+model AssessmentScenarioPool {
+  id           String           @id @default(cuid())
+  assessmentId String
+  assessment   PromptAssessment @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  scenarioId   String
+  scenario     PromptScenario   @relation(fields: [scenarioId], references: [id], onDelete: Cascade)
+  createdAt    DateTime         @default(now())
+
+  @@unique([assessmentId, scenarioId])
+  @@index([assessmentId])
+}
+
+model StudentAssessmentAttempt {
+  id             String                  @id @default(cuid())
+  assessmentId   String
+  assessment     PromptAssessment        @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  profileId      String
+  profile        StudentProfile          @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  scenarioId     String
+  scenario       PromptScenario          @relation(fields: [scenarioId], references: [id], onDelete: Restrict)
+  attemptNumber  Int                     @default(1)
+  status         PromptAttemptStatus     @default(IN_PROGRESS)
+  draftPrompt    String                  @default("")
+  startedAt      DateTime                @default(now())
+  deadlineAt     DateTime
+  submittedAt    DateTime?
+  submission     StudentPromptSubmission?
+  createdAt      DateTime                @default(now())
+  updatedAt      DateTime                @updatedAt
+
+  @@unique([assessmentId, profileId, attemptNumber])
+  @@index([profileId, assessmentId])
+  @@index([assessmentId, status])
+}
+
+model StudentPromptSubmission {
+  id             String                   @id @default(cuid())
+  attemptId      String                   @unique
+  attempt        StudentAssessmentAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  promptText     String
+  wordCount      Int                      @default(0)
+  charCount      Int                      @default(0)
+  tokenEstimate  Int                      @default(0)
+  isLate         Boolean                  @default(false)
+  submittedAt    DateTime                 @default(now())
+  evaluation     AIEvaluation?
+}
+
+model AIEvaluation {
+  id               String                  @id @default(cuid())
+  submissionId     String                  @unique
+  submission       StudentPromptSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  rubricVersionId  String
+  rubricVersion    EvaluationRubricVersion @relation(fields: [rubricVersionId], references: [id])
+  status           PromptEvaluationStatus  @default(PENDING)
+  modelUsed        String                  @default("")
+  aiTotalScore     Float?
+  finalTotalScore  Float?
+  maximumMarks     Int                     @default(100)
+  percentage       Float?
+  overallGrade     String?
+  evaluationSummary String?
+  dimensions       Json?
+  overallStrengths Json?
+  overallWeaknesses Json?
+  priorityImprovements Json?
+  missingElements  Json?
+  recommendedSteps Json?
+  improvementSuggestion Json?
+  examinerComments String?
+  resultsPublished Boolean                 @default(true)
+  errorMessage     String?
+  evaluatedAt      DateTime?
+  auditLogs        EvaluationAuditLog[]
+  createdAt        DateTime                @default(now())
+  updatedAt        DateTime                @updatedAt
+
+  @@index([status])
+}
+
+model EvaluationAuditLog {
+  id              String       @id @default(cuid())
+  evaluationId    String
+  evaluation      AIEvaluation @relation(fields: [evaluationId], references: [id], onDelete: Cascade)
+  actorId         String?
+  actor           User?        @relation("EvaluationAuditActor", fields: [actorId], references: [id])
+  action          String
+  previousAiScore Float?
+  previousFinalScore Float?
+  newFinalScore   Float?
+  reason          String
+  metadata        Json?
+  createdAt       DateTime     @default(now())
+
+  @@index([evaluationId, createdAt])
 }

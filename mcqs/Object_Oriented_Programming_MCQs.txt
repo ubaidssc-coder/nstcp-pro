@@ -1,0 +1,119 @@
+Q1. Which OOP principle bundles data and the methods that operate on that data into a single unit while restricting direct access?
+A) Polymorphism
+B) Encapsulation @
+C) Inheritance
+D) Overloading
+
+Q2. What is a constructor in a class?
+A) A method that destroys objects when out of scope
+B) A special method automatically invoked when an object is instantiated @
+C) A static variable shared by all classes
+D) An operator for comparing two pointers
+
+Q3. Which feature allows a subclass to provide its own implementation of a method already defined in its superclass?
+A) Method overriding @
+B) Method hiding
+C) Constructor chaining
+D) Encapsulation
+
+Q4. What is the difference between a class and an object?
+A) A class is an instance, and an object is a blueprint
+B) A class is a blueprint/template, and an object is an instance of that class @
+C) Both terms mean the exact same thing at runtime
+D) Objects cannot have methods, only classes can
+
+Q5. Which access modifier restricts a member so it is accessible only within its own class?
+A) public
+B) protected
+C) private @
+D) internal
+
+Q6. What is compile-time (static) polymorphism commonly achieved through?
+A) Virtual method dispatch
+B) Method overloading and operator overloading @
+C) Dynamic casting
+D) Garbage collection
+
+Q7. What does the abstract keyword on a class indicate?
+A) The class cannot be inherited
+B) The class cannot be instantiated directly and is meant to be subclassed @
+C) All fields in the class are global
+D) The class has no methods
+
+Q8. Which relationship is best modeled by inheritance?
+A) Has-a relationship
+B) Uses-a relationship
+C) Is-a relationship @
+D) Owns-a relationship
+
+Q9. Which relationship is modeled by composition?
+A) Is-a relationship
+B) Has-a (part-of) relationship @
+C) Friend relationship
+D) Static-only relationship
+
+Q10. What is an interface in object-oriented programming?
+A) A concrete class with only private fields
+B) A contract specifying method signatures that implementing classes must provide @
+C) A memory allocator for arrays
+D) A debugging tool in the IDE
+
+Q11. What is the purpose of a destructor in C++?
+A) To initialize static fields
+B) To release resources acquired by an object before it is destroyed @
+C) To copy an object's fields
+D) To overload the assignment operator
+
+Q12. What does the super (or base) keyword refer to?
+A) The current object's private fields only
+B) The parent/superclass of the current class @
+C) A global namespace
+D) The main entry point of the program
+
+Q13. What is dynamic dispatch (runtime polymorphism)?
+A) Resolving which overridden method to call at runtime based on the actual object type @
+B) Choosing a variable name at compile time
+C) Inlining all functions during linking
+D) Allocating stack frames in reverse order
+
+Q14. Which SOLID principle states that a class should have only one reason to change?
+A) Open/Closed Principle
+B) Single Responsibility Principle @
+C) Liskov Substitution Principle
+D) Dependency Inversion Principle
+
+Q15. What does the Liskov Substitution Principle require?
+A) Subtypes must be substitutable for their base types without altering correctness @
+B) Every class must have at least two constructors
+C) Base classes must depend on concrete subclasses
+D) All methods must be static
+
+Q16. What is a static method in a class?
+A) A method that belongs to the class itself rather than any specific object instance @
+B) A method that can only be called once
+C) A method that cannot take parameters
+D) A method that is always private
+
+Q17. What is abstraction in OOP?
+A) Exposing all internal implementation details to callers
+B) Hiding complex implementation details and exposing only essential features @
+C) Duplicating code across multiple classes
+D) Converting all integers to strings
+
+Q18. Which keyword in Java/C# prevents a class from being subclassed (final/sealed)?
+A) static
+B) final / sealed @
+C) abstract
+D) virtual
+
+Q19. What is a copy constructor used for?
+A) Creating a new object as a copy of an existing object of the same class @
+B) Deleting two objects simultaneously
+C) Converting a string to an integer
+D) Preventing inheritance
+
+Q20. Why is composition often preferred over deep inheritance hierarchies?
+A) Composition reduces tight coupling and allows behavior to be changed flexibly @
+B) Composition eliminates the need for classes
+C) Inheritance cannot be used with interfaces
+D) Composition runs without memory allocation

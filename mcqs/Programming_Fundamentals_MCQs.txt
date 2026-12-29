@@ -1,0 +1,119 @@
+Q1. Which control structure executes a block of code at least once before checking the condition?
+A) for loop
+B) while loop
+C) do-while loop @
+D) switch statement
+
+Q2. What is the purpose of the break statement inside a loop?
+A) Skips the current iteration only
+B) Terminates the loop immediately @
+C) Restarts the loop from the first iteration
+D) Pauses execution until user input
+
+Q3. Which data type is most appropriate for storing a single true or false value?
+A) int
+B) char
+C) float
+D) bool @
+
+Q4. What does the continue statement do inside a for loop?
+A) Exits the entire program
+B) Terminates the loop permanently
+C) Skips the remaining body of the current iteration and moves to the next iteration @
+D) Resets the loop counter to zero
+
+Q5. In C-style languages, what is the index of the first element of an array of size 10?
+A) 0 @
+B) 1
+C) -1
+D) 10
+
+Q6. What is a function prototype (declaration) used for?
+A) Allocating heap memory for variables
+B) Informing the compiler about a function's name, return type, and parameters before its definition @
+C) Executing a function automatically at startup
+D) Deleting unused variables from memory
+
+Q7. What happens when a function calls itself without a reachable base case?
+A) The compiler optimizes it into a switch statement
+B) The program runs in constant O(1) space
+C) Infinite recursion leading to a stack overflow @
+D) The function returns null automatically
+
+Q8. Which operator returns the remainder of an integer division?
+A) /
+B) % @
+C) *
+D) ^
+
+Q9. What is the difference between passing an argument by value and passing by reference?
+A) Pass by value copies the argument, while pass by reference passes access to the original variable @
+B) Pass by value is only for strings
+C) Pass by reference always prevents modification
+D) There is no difference in behavior
+
+Q10. Which error is caught by the compiler before the program runs?
+A) Division by zero at runtime
+B) Array index out of bounds at runtime
+C) Missing semicolon syntax error @
+D) Infinite loop logic error
+
+Q11. What is the scope of a local variable declared inside a function?
+A) Accessible throughout all files in the project
+B) Accessible only within the block or function where it is declared @
+C) Persists in global memory after the program exits
+D) Shared across all functions automatically
+
+Q12. Which logical operator returns true only when both operands are true?
+A) ||
+B) !
+C) && @
+D) !=
+
+Q13. What is a sentinel value in a while loop?
+A) A special input value used to signal the end of input @
+B) The maximum integer value supported by the CPU
+C) A compiler flag for optimization
+D) A syntax keyword for declaring constants
+
+Q14. Which statement is best suited for multi-way branching based on discrete constant values of a single expression?
+A) do-while
+B) switch @
+C) for
+D) goto
+
+Q15. What does a two-dimensional array represent conceptually?
+A) A single scalar number
+B) A table of rows and columns @
+C) A linked list with one pointer
+D) A binary tree with two roots
+
+Q16. What is the value of the expression 5 + 3 * 2 using standard operator precedence?
+A) 16
+B) 11 @
+C) 13
+D) 10
+
+Q17. Why are constants (e.g. const) used in programs?
+A) To allow a value to change randomly during execution
+B) To prevent accidental modification of fixed values and improve readability @
+C) To bypass type checking
+D) To slow down memory access
+
+Q18. What is off-by-one error in loop programming?
+A) Using a floating-point number as a string
+B) Iterating one time too many or one time too few due to boundary conditions @
+C) Declaring a variable twice
+D) Forgetting to include a header file
+
+Q19. What does a void return type on a function indicate?
+A) The function returns an integer zero
+B) The function returns no value @
+C) The function takes no parameters
+D) The function cannot be called
+
+Q20. Which step comes first in structured problem solving before writing code?
+A) Deploying to production
+B) Understanding the problem and designing an algorithm @
+C) Minifying source files
+D) Running load tests

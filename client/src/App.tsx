@@ -6,7 +6,10 @@ import { DashboardPage } from "./pages/DashboardPage";
 import { PracticePage } from "./pages/PracticePage";
 import { AdminPage } from "./pages/AdminPage";
 import { AdminResultsPage } from "./pages/AdminResultsPage";
+import { AdminPromptAssessmentPage } from "./pages/AdminPromptAssessmentPage";
 import { ExaminationPage } from "./pages/ExaminationPage";
+import { PromptAssessmentListPage, PromptAssessmentWorkspacePage } from "./pages/PromptAssessmentPage";
+import { PromptResultPage } from "./pages/PromptResultPage";
 import { hasAdminRole, type User } from "./api";
 import { showSuccessAlert } from "./feedback";
 import { ThemeProvider } from "./ThemeContext";
@@ -74,9 +77,13 @@ export default function App() {
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/dashboard" element={<DashboardRoute />} />
           <Route path="/practice" element={<Protected><PracticePage /></Protected>} />
+          <Route path="/prompt-assessments" element={<Protected><PromptAssessmentListPage /></Protected>} />
+          <Route path="/prompt-assessments/:assessmentId" element={<Protected><PromptAssessmentWorkspacePage /></Protected>} />
+          <Route path="/prompt-assessments/attempts/:attemptId/result" element={<Protected><PromptResultPage /></Protected>} />
           <Route path="/examinations/:examinationId" element={<Protected><ExaminationPage /></Protected>} />
           <Route path="/admin" element={<Protected admin><AdminPage /></Protected>} />
           <Route path="/admin/results" element={<Protected admin><AdminResultsPage /></Protected>} />
+          <Route path="/admin/prompt-assessments" element={<Protected admin><AdminPromptAssessmentPage /></Protected>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </AuthContext.Provider>

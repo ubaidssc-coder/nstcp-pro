@@ -1,0 +1,599 @@
+Q1. A PDF exporter calls a formatter but keeps no reference to it. Which UML notation can show that the exporter may be affected by changes to the formatter?
+A) Dashed arrow from exporter to formatter @
+B) Dashed arrow from formatter to exporter
+C) Solid arrow from exporter to formatter
+D) Solid arrow from formatter to exporter
+
+Q2. A tester wants to show that two specific tickets are assigned to the same agent at 9 a.m. Which model best records that situation?
+A) Component diagram with ticket and agent interfaces
+B) Use case diagram with ticket and agent actions
+C) Object diagram with ticket and agent instances @
+D) Class diagram with ticket and agent types
+
+Q3. A reviewer needs to check imports among the UI, billing, and storage namespaces. Which UML diagram should show the namespaces and their dependencies?
+A) Package diagram @
+B) Composite structure diagram
+C) Component diagram
+D) Deployment diagram
+
+Q4. A class diagram shows a solid association with an open arrowhead pointing from Driver to Vehicle. What information does this arrowhead convey?
+A) Vehicle owns the Driver lifecycle.
+B) Driver inherits from Vehicle.
+C) Driver can navigate to Vehicle. @
+D) Vehicle can navigate to Driver.
+
+Q5. A clinic can have several doctors but cannot operate with none. A doctor may be assigned to at most one clinic. Which multiplicity goes at the Doctor end?
+A) Exactly one doctor
+B) Zero or one doctor
+C) Zero or more doctors
+D) One or more doctors @
+
+Q6. A music ensemble lists instruments it borrows. Instruments remain independent and can transfer to other ensembles. If a UML model explicitly wants shared aggregation, where should its symbol go?
+A) Hollow diamond beside Instrument
+B) Filled diamond beside Ensemble
+C) Hollow diamond beside Ensemble @
+D) Filled diamond beside Instrument
+
+Q7. Slides belong to one presentation in a design. Deleting that presentation deletes its slide objects. Which marked association expresses the lifecycle rule?
+A) Filled diamond at Presentation @
+B) Hollow diamond at Presentation
+C) Hollow diamond at Slide
+D) Filled diamond at Slide
+
+Q8. A validator receives a Clock as an argument, uses it during validation, and does not store it. Which UML relationship best represents the validator's use of Clock?
+A) Generalization from Validator to Clock
+B) Composition from Validator to Clock
+C) Dependency from Validator to Clock @
+D) Dependency from Clock to Validator
+
+Q9. A defect occurs when basket b7 and basket b8 both refer to the same discount instance, d3. Which diagram best documents the observed links and values?
+A) Package diagram of the discount module
+B) State machine of the discount lifecycle
+C) Object diagram at the failure point @
+D) Class diagram of valid object types
+
+Q10. A CsvReader implements the FileReader interface. How should the class-to-interface relationship appear in UML?
+A) Dashed line with triangle at FileReader @
+B) Dashed line with open arrow at FileReader
+C) Solid line with triangle at FileReader
+D) Solid line with open arrow at FileReader
+
+Q11. A scheduling module changes its room-selection algorithm. Clients still call the same operation and receive the same result format. Which principle enables this change?
+A) Interface inheritance
+B) Shared data coupling
+C) Information hiding @
+D) Temporal cohesion
+
+Q12. A module calculates employee leave balances and communicates through two small interfaces. Which combination best describes the design?
+A) Low cohesion and high coupling
+B) High cohesion and low coupling @
+C) High cohesion and high coupling
+D) Low cohesion and low coupling
+
+Q13. Two modules calculate delivery fees. One also sends receipts and reads global settings. The other takes weight and zone as inputs and returns a fee. Which observation favors the second module?
+A) Its purpose is shared and its inputs are central.
+B) Its callers supply inputs and control its internal steps.
+C) Its purpose is focused and its inputs are explicit. @
+D) Its callers supply inputs and share its internal state.
+
+Q14. Four modules group operations by random placement, startup time, output-to-input processing, and one clear task. Which order ranks cohesion from weakest to strongest?
+A) Random, processing, startup, one task
+B) Random, startup, one task, processing
+C) Startup, random, processing, one task
+D) Random, startup, processing, one task @
+
+Q15. A startup module originally groups jobs only because they run at launch. The jobs are now grouped because they must execute in a fixed order, and they share no data. What is the new cohesion type?
+A) Procedural cohesion @
+B) Functional cohesion
+C) Communicational cohesion
+D) Sequential cohesion
+
+Q16. A library UI has one interface for both reading and editing records. The public catalog only searches. What change prevents search clients from depending on edit operations?
+A) Add an editing flag to each search request.
+B) Split search and editing interfaces. @
+C) Split search and editing implementations.
+D) Give the public catalog a read-only database.
+
+Q17. A checkout class directly constructs a tax provider. Which change lets unit tests supply a fake provider?
+A) Keep the provider in a process-wide singleton.
+B) Move provider construction to a private method.
+C) Derive the tax provider from the checkout class.
+D) Inject a tax provider through an interface. @
+
+Q18. A weather screen needs to refresh when new readings arrive. Several screens can subscribe independently. Which pattern fits?
+A) Iterator
+B) Strategy
+C) Command
+D) Observer @
+
+Q19. A form builder allows optional sections to be added in steps before producing a finished form. Which pattern fits?
+A) Builder @
+B) Factory Method
+C) Prototype
+D) Abstract Factory
+
+Q20. A drawing tool should treat a shape and a group of shapes through the same draw operation. Which pattern fits?
+A) Adapter
+B) Composite @
+C) Facade
+D) Bridge
+
+Q21. A caller needs one simple operation that coordinates an existing validation, storage, and notification subsystem. Which pattern fits?
+A) Decorator
+B) Facade @
+C) Proxy
+D) Adapter
+
+Q22. A class changes whenever tax rules or receipt layout changes. Which refactoring most directly addresses the two reasons to change?
+A) Extract formatting into a private calculation method.
+B) Separate retail and wholesale tax calculations.
+C) Separate tax calculation and receipt formatting. @
+D) Move both responsibilities into a shared utility class.
+
+Q23. A student can register for several sections on different dates, and each section has several students. Where should the registration date be modeled?
+A) In an Enrollment class @
+B) In the Registrar interface
+C) In the Section class
+D) In the Student class
+
+Q24. In a sequence diagram, a search returns either matches or an empty-result message. Which fragment shows the mutually exclusive branches?
+A) loop fragment with a condition
+B) par fragment with two operands
+C) alt fragment with two guards @
+D) opt fragment with one guard
+
+Q25. A grading policy must support both a percentage scheme and a points scheme selected at runtime. The grading workflow stays the same. Which pattern fits?
+A) Template Method
+B) Observer
+C) State
+D) Strategy @
+
+Q26. A nightly job backs up invoices, sends staff reminders, and purges temporary files. The steps share no data and may be reordered freely. What justifies grouping them in the current design?
+A) Sequential cohesion from passing step outputs
+B) Temporal cohesion from a common schedule @
+C) Procedural cohesion from an execution order
+D) Communicational cohesion from shared input data
+
+Q27. A reservation module confirms bookings, prints payroll slips, and sends library reminders. Which change most directly achieves functional cohesion for the module?
+A) Run all three jobs through one nightly scheduler.
+B) Create one option flag to select a job.
+C) Give all three jobs the same shared data file.
+D) Keep booking confirmation steps within the module. @
+
+Q28. A base image resizer accepts any positive output width. A subtype accepts only even widths. What changes for callers that rely on the base contract?
+A) The subtype weakens the output guarantee.
+B) The subtype strengthens the output guarantee.
+C) The subtype weakens the input requirement.
+D) The subtype strengthens the input requirement. @
+
+Q29. A stock alert may go to chat, email, or a mobile app. Users switch channels while the system runs, and retry limits change independently. Which design localizes both kinds of change?
+A) Encode a retry policy inside each concrete channel class.
+B) Put channel selection inside a shared retry utility method.
+C) Select a channel adapter and apply a separate retry policy. @
+D) Choose one subclass for each channel and retry-limit pair.
+
+Q30. Expense requests move through approving roles. Some requests reach the end with no decision. How can the chain handle these without exposing the approver list to the caller?
+A) Add a final handler that escalates unmatched requests. @
+B) Move the approver list into the request form.
+C) Let the caller repeat the request with another approver.
+D) Make each approver accept requests beyond its authority.
+
+Q31. A scholarship calculator changes its internal rules each semester. An appeal must be evaluated using the original submission's rules, and callers need a reason code. Which design meets both needs?
+A) Expose the rule tables and have callers track and score appeals.
+B) Expose the latest rule version and store only the score on submission.
+C) Expose score and reason, and bind submissions to a rule version. @
+D) Expose score and reason, and calculate all appeals with current rules.
+
+Q32. A design review classifies Adapter, Composite, Observer, and Command. Which report places every pattern in the correct GoF family?
+A) Adapter and Command structural and Composite and Observer behavioral.
+B) Observer and Command structural and Adapter and Composite behavioral.
+C) Adapter and Observer structural and Composite and Command behavioral.
+D) Adapter and Composite structural and Observer and Command behavioral. @
+
+Q33. A UML tool groups sequence, communication, and timing diagrams separately from the behavior family. Which correction follows UML's diagram classification?
+A) Communication diagrams are behavioral, but sequence diagrams are structural.
+B) Interaction diagrams belong within the behavior family. @
+C) Timing diagrams are structural, but communication diagrams are behavioral.
+D) Interaction diagrams belong within the structure family.
+
+Q34. A reviewer needs three models: a classifier's internal parts and ports, the machines that run the system, and stereotypes for a business domain. What is the correct order?
+A) Composite structure, deployment, profile @
+B) Composite structure, component, object
+C) Package, composite structure, profile
+D) Component, deployment, class
+
+Q35. A device team wants to model how an object's state changes along a time axis and whether a response meets a maximum-delay constraint. Which UML interaction diagram best highlights both?
+A) Interaction overview with decision nodes
+B) Timing diagram with a duration constraint @
+C) Sequence diagram with a parallel fragment
+D) Communication diagram with numbered messages
+
+Q36. The name Exporter is italicized in a UML class diagram, and the class declares operations. How should a developer interpret the notation?
+A) Exporter is an interface and cannot define any implementation.
+B) Exporter is abstract and should not be instantiated directly. @
+C) Exporter is static and must contain only class operations.
+D) Exporter is concrete but has only private constructors.
+
+Q37. A warehouse review needs to show external carrier systems, the dispatch messages exchanged, and how a parcel moves between statuses. Which set covers all three concerns?
+A) Use case, package, and deployment diagrams
+B) Class, deployment, and object diagrams
+C) Package, component, and class diagrams
+D) Context, sequence, and state machine diagrams @
+
+Q38. A finance team owns both a billing portal and a shared identity service. Only the billing portal is in scope. Its invoice module is part of the portal. What belongs outside the portal boundary?
+A) Neither component, because the same team owns both.
+B) Both components, because they have separate responsibilities.
+C) The invoice module, while identity stays inside.
+D) The identity service, while invoices stay inside. @
+
+Q39. A static class diagram allows several recommendation objects, but testers need to see which ones a running request actually connected. Which artifact adds the missing structural evidence?
+A) A deployment diagram showing the application server
+B) An object diagram of the running configuration @
+C) A package diagram showing the recommendation namespace
+D) A larger class diagram with more attribute detail
+
+Q40. A system converts submitted marks into grade reports, and a gate controller moves among open, closing, and closed as sensors fire. Which models suit the dominant behavior?
+A) Activity for grade processing, state machine for the gate @
+B) State machine for grade processing, deployment for the gate
+C) State machine for grade processing, activity for the gate
+D) Sequence for grade processing, component for the gate
+
+Q41. A discount can apply to one item or a nested bundle. A new tax calculation must visit each item without changing the bundle structure. Which roles fit?
+A) Composite models bundles and Visitor adds the tax operation. @
+B) Builder models bundles and Adapter adds the tax operation.
+C) Strategy models bundles and State adds the tax operation.
+D) Bridge models bundles and Observer adds the tax operation.
+
+Q42. An editor must support undo after replacing a paragraph, even when the text changes again afterward. What must the replace command record to undo its own change?
+A) The command name and current document edit count.
+B) The replacement text and the most recent cursor position.
+C) The affected range and original text before execution. @
+D) The affected range and replacement text after execution.
+
+Q43. A reader subtype adds a network lookup but still accepts all base inputs. The base contract promises reads finish within 100 ms. The subtype sometimes takes 400 ms. What is the issue?
+A) The subtype strengthens a base input requirement.
+B) The subtype narrows the allowed input types.
+C) The subtype strengthens the base timing guarantee.
+D) The subtype weakens a base timing guarantee. @
+
+Q44. A payment integration requires two wrappers. Retries should recheck the connection on each attempt. Audit logging should record one result per user request. What ordering works from outside to inside?
+A) Retry, audit, connection check
+B) Audit, retry, connection check @
+C) Audit, connection check, retry
+D) Connection check, audit, retry
+
+Q45. Several services share an Export interface, but only Archive needs asynchronous export. Existing callers must remain unchanged. Which revision minimizes the shared contract change?
+A) Add an asynchronous operation to common Export.
+B) Replace all export methods with asynchronous calls.
+C) Add a separate asynchronous capability used by Archive. @
+D) Add a timeout flag to the existing synchronous operation.
+
+Q46. A wildlife tracker represents a sighting recorded at a location on a date. The same animal may be seen at the same location many times. Which class design keeps every occurrence?
+A) Give Sighting its own identity and link animal and location. @
+B) Create a location subtype for each date the animal appears.
+C) Store only the most recent sighting date with the animal.
+D) Use a single animal–location link and overwrite its date.
+
+Q47. A savings application supports several interest formulas and several statement formats. Adding a formula should not affect statement classes. Which design fits?
+A) Create a statement type for each format–formula combination.
+B) Place the interest formula inside each statement formatter.
+C) Compose an interest policy with a separate statement formatter. @
+D) Put formula selection inside the print output driver.
+
+Q48. An event reminder can be cancelled before Send starts. Cancel and Send may arrive together. Which design prevents both paths from independently succeeding?
+A) Guard both transitions against one atomic state update. @
+B) Record both outcomes and pick one after dispatch.
+C) Check status at submission and update it later.
+D) Guard each transition with a separate operation lock.
+
+Q49. A notifier iterates a live subscriber list. One observer unsubscribes another during a callback. The rule says everyone subscribed at dispatch start gets that dispatch. Which approach meets it?
+A) Send to a snapshot of the subscriptions at dispatch start. @
+B) Skip unsubscribed entries in the original live list.
+C) Re-read the current subscription list after each callback.
+D) Process removals immediately from the list being traversed.
+
+Q50. A user can export a payment report in several formats. A legacy writer uses different method names, and exports sometimes require optional compression. Which combination fits?
+A) Decorator for the writer and Strategy for compression.
+B) Composite for the writer and Facade for compression.
+C) Observer for the writer and Adapter for compression.
+D) Adapter for the writer and Decorator for compression. @
+
+Q51. A team knows what a parking system must do. It now chooses the major services, their interfaces, and where records will live. Which kind of work is this?
+A) Validating the functional requirements
+B) Refining detailed method algorithms
+C) Defining the system architecture @
+D) Preparing individual test data
+
+Q52. A public portal's design lists its functional components. Which additional concern directly affects operation after deployment?
+A) Alerting, recovery, and release procedures @
+B) Naming, indentation, and local comments
+C) Icons, typography, and page spacing
+D) Staffing, training dates, and meeting rooms
+
+Q53. A build team needs to see how modules are packaged and which source packages depend on each other. Which 4+1 view should it use?
+A) Physical view
+B) Development view @
+C) Logical view
+D) Process view
+
+Q54. A review team has all four primary 4+1 views. What can it walk through to check that the views support a complete reservation flow?
+A) A representative booking scenario @
+B) A separate component interface list
+C) An updated coding style document
+D) A new project milestone chart
+
+Q55. A ticket website runs browser-facing screens, purchasing rules, and seat data as separate tiers. What are the roles of these tiers, in that order?
+A) Application logic, presentation, data
+B) Data, presentation, application logic
+C) Presentation, data, application logic
+D) Presentation, application logic, data @
+
+Q56. A system requires each layer to call only the layer immediately beneath it. UI, application, and data access are ordered top to bottom. Which call chain complies?
+A) Data access → UI → application
+B) Application → UI → data access
+C) UI → data access → application
+D) UI → application → data access @
+
+Q57. A presentation layer must format a storage error, but the application layer passes raw database error codes upward. What weakness does this reveal?
+A) A lower-level detail leaks across layers. @
+B) The UI artifact runs on the wrong server.
+C) Service instances are deployed without replicas.
+D) The domain model has too many entities.
+
+Q58. A mobile timer app sends requests using a stable server protocol. The old server is replaced and all protocol behavior stays compatible. Why can the app keep working?
+A) The protocol gives both sides direct data access.
+B) The protocol separates the two implementations. @
+C) The client and server use an identical codebase.
+D) The client always discovers database changes automatically.
+
+Q59. In a file-sharing design, participants request pieces from others and also serve pieces to them. Which characteristic makes it peer-to-peer?
+A) Each participant communicates over the public internet.
+B) Each participant uses the same request format.
+C) Each participant can request and supply resources. @
+D) Each participant keeps a local cache of its files.
+
+Q60. An exam lab needs software updates applied in one place. The institution accepts that most logic will run on a central server. Which design fits?
+A) Offline clients resolving requests without a server
+B) Thin clients displaying server-managed application output @
+C) Peer clients distributing most work among nearby machines
+D) Thick clients keeping the main application logic locally
+
+Q61. A museum's ticket pricing capability runs in its own process, exposes an API, and can be released on its own schedule. Which label best fits it?
+A) Local architectural filter
+B) Business-capability microservice @
+C) In-process application layer
+D) Presentation MVC component
+
+Q62. A field mapping tool saves a new road. A separate visualization tool later uses that record without calling the mapping tool. Both share a GIS data store. Which communication path is used?
+A) Mapping tool writes to the store, viewer reads it. @
+B) Mapping tool posts directly to the viewer's interface.
+C) Viewer requests the record from the mapping tool.
+D) Viewer sends the record to a shared processing pipeline.
+
+Q63. A team of three releases a simple internal app as one package. It has no deployment automation. What is a practical reason to postpone splitting it into many services?
+A) The monolith already provides isolated deployment for each feature.
+B) Independent deployment would remove the need to monitor the app.
+C) Adding services would make changes to data automatically consistent.
+D) Distributed operations would add work before yielding much benefit. @
+
+Q64. A university wants to share identity, finance, and enrollment services among departments. It uses common interface standards and an enterprise service bus. Which approach most closely fits?
+A) An enterprise SOA with centrally governed reusable services @
+B) Peer-to-peer exchange without a central integration mechanism
+C) A pipeline with sequential transformations between filters
+D) A presentation tier making direct calls to shared tables
+
+Q65. Both SOA and microservices expose business functions through services. Which statement emphasizes a typical microservices priority?
+A) Teams share one enterprise bus for all integrations.
+B) Departments access business functions through shared tables.
+C) Services usually release only as one coordinated system.
+D) Teams can release individual services on separate schedules. @
+
+Q66. A browser sends a reservation request. The controller accepts it and the domain checks eligibility. Which MVC element formats the final response or screen?
+A) Model
+B) View @
+C) Router
+D) Controller
+
+Q67. A text pipeline tokenizes, normalizes, and tags each document. Which connector carries intermediate results between adjacent stages?
+A) Facade
+B) Pipe @
+C) Dispatcher
+D) Repository
+
+Q68. A public API exposes several internal services under one address. The entry point validates tokens and routes requests. What is this component?
+A) Data warehouse
+B) Domain repository
+C) Message consumer
+D) API gateway @
+
+Q69. A deployment view has browser, app server, and database server nodes. Which item belongs on the app server as a deployed artifact?
+A) Reservation API executable @
+B) Reservation state transition
+C) Student user role
+D) System availability scenario
+
+Q70. Reporting load grows each semester, while the write workload stays steady. Which change separates read and write capacity most directly?
+A) Cache reports inside the write transaction.
+B) Move reporting to a new browser framework.
+C) Serve reports from a dedicated read model. @
+D) Add an application node to route the same SQL.
+
+Q71. Employees must regain access to a timekeeping service within 15 minutes after a failure. Which quality attribute does the recovery target address?
+A) Interoperability
+B) Availability @
+C) Usability
+D) Modifiability
+
+Q72. An event is published whenever a document is accepted. Three independent teams need to receive each event. Which pattern gives all three their own copy?
+A) A shared cache with three independent writers
+B) A pipeline with three sequential filters
+C) A single queue with three competing consumers
+D) Publish–subscribe with separate subscriptions @
+
+Q73. A team stores why it chose synchronous calls, which alternatives it evaluated, and what risks remain. Which artifact holds this information?
+A) Runtime deployment diagram
+B) Component interface list
+C) Architecture decision record @
+D) System context diagram
+
+Q74. A traffic spike overloads one stateless web instance. What change distributes future requests among multiple healthy instances?
+A) Add cache capacity inside a single worker.
+B) Add a larger queue before one instance.
+C) Add instances behind a load balancer. @
+D) Add a database index to user tables.
+
+Q75. A team wants to expose a new release to a small group and track failures before wider rollout. Which technique fits?
+A) Shadow deployment
+B) Canary deployment @
+C) Blue-green cutover for all users
+D) Recreate deployment
+
+Q76. An order service publishes OrderReady through a broker. A new analytics service wants alerts without changing the order service. Which design supports this?
+A) Have analytics read the order service's private tables.
+B) Call analytics directly from the order service.
+C) Give analytics its own subscription to OrderReady. @
+D) Add analytics to the consumers' shared work queue.
+
+Q77. Maps and billing must scale independently, so a team is moving to services. What preparation addresses the main operational trade-offs?
+A) Keep manual releases and republish messages when monitoring is needed.
+B) Share one data schema and release every service in lockstep.
+C) Automate deployment and plan for remote failures and stale reads. @
+D) Standardize instance counts and assume service calls complete together.
+
+Q78. A broker delivers a paid-booking event twice. Only one ticket should be issued, and support needs to trace how both deliveries were handled. Which design addresses both?
+A) Deduplicate by receive time and trace completed ticket writes.
+B) Deduplicate by booking ID and trace both deliveries. @
+C) Acknowledge immediately and trace the first broker reply.
+D) Extend the timeout and trace only ticket creation failures.
+
+Q79. A publisher sends a CustomerRegistered event, then blocks until a specific profile service approves it. Registration fails if that service says no. What is the design issue?
+A) A required service is receiving the same published fact twice.
+B) An independent event is accidentally being delivered asynchronously.
+C) A recording operation is coupled to its own state check.
+D) A required command is hidden inside an event interaction. @
+
+Q80. A warehouse must confirm a specific bin reservation, then independently notify billing and email. Which interaction matches these requirements?
+A) Notify billing and email by command before reserving the bin.
+B) Issue a bin reservation command then publish the confirmed result. @
+C) Publish a reservation request and let any subscriber confirm it.
+D) Publish a bin-confirmed event before sending the reservation request.
+
+Q81. An API fetches application status and creates applications. A timeout may occur after creation succeeds. Which retry policy avoids duplicate applications and still allows retryable reads?
+A) Back off reads and generate a fresh creation key on retries.
+B) Reuse a status request key while issuing each creation independently.
+C) Back off reads and retry creation with a stable request key. @
+D) Retry creation on all failures and pause status reads during retries.
+
+Q82. Stakeholders say a public portal must be responsive and dependable. How can the architects turn those goals into ATAM evaluation inputs?
+A) Compare the number of functions in every planned service module.
+B) List production servers and let stakeholders rank each by importance.
+C) Agree on architecture diagram symbols before naming target quality goals.
+D) Describe peak and outage scenarios with measurable expected responses. @
+
+Q83. An ATAM team starts brainstorming scenarios immediately after the architecture presentation and cannot connect scenarios to the design. Which missing work would help organize the review?
+A) Identify approaches and build the utility tree. @
+B) Define classes and document all database tables.
+C) Finish load tests and approve the deployment package.
+D) Specify method signatures and publish endpoint documentation.
+
+Q84. A recommendation dependency is still failing. A circuit breaker has opened. What benefit can the caller expect while it remains open?
+A) It guarantees that requests arriving during the outage will later run.
+B) It increases the downstream retry rate until the dependency recovers.
+C) It can complete the original operation by waiting in the breaker.
+D) It can return promptly without adding calls to the failing service. @
+
+Q85. A cache lowers lookup time. Staff privileges change often, and retention policies also evolve. What should an architectural review test?
+A) Lookup latency, average processor speed, and deployment packaging time.
+B) Cache size, component naming, and implementation effort per endpoint.
+C) Lookup latency, permission revocation, and cost of retention changes. @
+D) Permission revocation, screen layout, and average notification size.
+
+Q86. A team suspects worker-pool size affects both latency and memory usage. What should it do before labeling the decision a trade-off?
+A) Vary unrelated settings and compare total processor time.
+B) Change the pool size and measure both latency and memory. @
+C) Measure latency once and assume memory is stable.
+D) Measure memory only, then classify the setting.
+
+Q87. Extra replicas improve read availability but increase the time needed to confirm writes. How should an ATAM review record replica count?
+A) As a sensitivity point only for the availability goal.
+B) As a functional concern limited to where data is stored.
+C) As a trade-off point affecting availability and write latency. @
+D) As a non-risk because more replicas can tolerate node failure.
+
+Q88. An event broker decouples checkout and delivery, but support staff struggle to reconstruct a transaction across services. What should the team do before wider rollout?
+A) Move quality checks to the user interface and retain current event handling.
+B) Add more consumers so each service stores its own isolated history.
+C) Increase message delivery speed and keep the current logging model.
+D) Add correlation tracing and specify how order state is reconciled. @
+
+Q89. A small team with one coordinated release needs strong cross-feature consistency. When would splitting into independently deployed services make more sense?
+A) When separate releases or scaling justify distributed operations. @
+B) When an event broker is available even without operational support.
+C) When the team has more database tables than application modules.
+D) When unit tests pass before each coordinated production release.
+
+Q90. An evaluation sponsor suggests choosing a design after reviewing its slides alone. What sequence brings concrete evidence into the ATAM decision?
+A) Benchmark one endpoint, choose a vendor, then identify business drivers.
+B) Choose a design, document its classes, then collect quality goals.
+C) Sign off on the views, deploy a prototype, then rank quality concerns.
+D) Identify approaches, rank scenarios, analyze risks, report results. @
+
+Q91. A common identity service is a bottleneck. Adding application replicas makes no difference. Which next step targets the likely issue?
+A) Add more application replicas behind the same identity service.
+B) Measure identity service demand and test its limiting resource. @
+C) Increase the application tier's idle connection timeout.
+D) Move all logging from the identity service to the browser.
+
+Q92. A ticket service must issue at most one ticket per seat. During a network split, either region may be unable to serve writes. Which rule preserves the requirement?
+A) Allow reservations only on the side that has quorum. @
+B) Allow writes from the region with the earliest local timestamp.
+C) Allow both sides to reserve seats and merge later.
+D) Allow each side to use balances from its local cache.
+
+Q93. The application database must save a confirmed booking and record an event to publish. The broker is unavailable during the commit. Which design avoids losing the event?
+A) Save the booking and publish the event from process memory.
+B) Save the booking and an outbox row in one transaction. @
+C) Use two transactions and log whichever write completes first.
+D) Publish to the broker first and update the booking later.
+
+Q94. Customers may see stale search results briefly, but an editor must see a just-saved change immediately after confirmation. Which read policy fits?
+A) Set one fixed cache interval for every user and editor.
+B) Route the editor to a reader with the committed version. @
+C) Let the editor refresh while serving the same replica.
+D) Route the editor to a reader picked by nearest location.
+
+Q95. A new event producer wants to rename a field while old consumers still need it. Which rollout protects the old consumers?
+A) Publish the new field under the old name with new semantics.
+B) Remove the old field and let older consumers supply a default.
+C) Publish both fields during transition, then remove the old field. @
+D) Publish only the new field and update consumers over time.
+
+Q96. An API makes independent calls to profile and recommendations. Profile is required, but recommendations are optional. Which design best controls response time?
+A) Give every retry attempt the full end-to-end response budget.
+B) Run calls concurrently and give recommendations a short deadline. @
+C) Wait for recommendations before starting the required profile call.
+D) Run profile first, then retry recommendations until both finish.
+
+Q97. A subscription feature is being moved out of a monolith. The team must keep other routes running and revert easily if the new feature fails. Which design fits?
+A) Remove the old route before exposing the new service endpoint.
+B) Replace all monolith routes in one coordinated service release.
+C) Send every write to both versions and ignore differences.
+D) Shift the subscription route gradually through a reversible switch. @
+
+Q98. A service meets its recovery time target but restores data from the previous day. Its recovery point target allows at most five minutes of data loss. Which change targets the missed objective?
+A) Run failover drills to activate the same snapshot sooner.
+B) Maintain the same backup schedule and extend log retention.
+C) Increase standby compute to speed up the recovery procedure.
+D) Replicate recent writes with monitored lag below five minutes. @
+
+Q99. A new checkout release changes database fields. Old instances must keep serving traffic during rollback. Which rollout is safest?
+A) Add fields, migrate readers and writers, then remove old fields. @
+B) Remove old fields after the first new instance starts successfully.
+C) Deploy new readers first and add the fields during peak traffic.
+D) Rename fields in place and update old instances during rollback.
+
+Q100. A hospital dashboard sees many read requests expire the same cache entry at once. Every request starts a separate database lookup. Which tactic reduces the spike?
+A) Let one lookup refresh the key while others share its result. @
+B) Give each request a separate key with the same expiration time.
+C) Retry each lookup twice before writing to the shared cache.
+D) Increase the cache size and keep separate refreshes for every miss.

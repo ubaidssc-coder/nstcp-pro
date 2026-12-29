@@ -1,0 +1,119 @@
+Q1. What do the three letters in the CIA triad stand for?
+A) Control, Integrity, Authentication
+B) Confidentiality, Integrity, Availability @
+C) Cryptography, Identity, Authorization
+D) Compliance, Inspection, Auditing
+
+Q2. Which type of attack injects malicious SQL code through untrusted user input?
+A) Cross-Site Scripting (XSS)
+B) SQL Injection @
+C) ARP Spoofing
+D) Buffer Underflow
+
+Q3. What is the primary defense against SQL Injection in application code?
+A) Hiding database table names in HTML comments
+B) Using parameterized queries / prepared statements @
+C) Disabling HTTPS
+D) Using Base64 encoding on passwords
+
+Q4. What is the difference between symmetric and asymmetric encryption?
+A) Symmetric uses the same key for encryption and decryption; asymmetric uses a public/private key pair @
+B) Symmetric uses two different keys; asymmetric uses one shared key
+C) Asymmetric is faster for bulk data encryption than symmetric
+D) Symmetric cannot be used for files
+
+Q5. Which cryptographic property ensures that a message has not been altered in transit?
+A) Confidentiality
+B) Integrity @
+C) Availability
+D) Obscurity
+
+Q6. What is Cross-Site Scripting (XSS)?
+A) Injecting malicious scripts into trusted web pages viewed by other users @
+B) Flooding a router with ICMP packets
+C) Guessing a Wi-Fi password offline
+D) Encrypting a hard drive for ransom
+
+Q7. Why should passwords be stored using a slow salted hash (such as bcrypt or Argon2) rather than plain SHA-256?
+A) Salted slow hashes resist rainbow tables and brute-force cracking @
+B) SHA-256 is reversible
+C) bcrypt allows administrators to read user passwords
+D) Salted hashes require less CPU
+
+Q8. What does HTTPS use to encrypt traffic between a browser and a web server?
+A) Telnet
+B) TLS (Transport Layer Security) @
+C) FTP
+D) SNMP
+
+Q9. What is the Principle of Least Privilege?
+A) Giving every user administrator rights by default
+B) Granting users and processes only the minimum permissions needed to perform their tasks @
+C) Sharing one root account across the entire team
+D) Removing all authentication checks inside a LAN
+
+Q10. What does a CSRF (Cross-Site Request Forgery) attack exploit?
+A) A user's authenticated session/cookies to perform unintended actions on a trusted site @
+B) Weak CPU cooling
+C) Unencrypted DNS responses
+D) Physical access to a USB port
+
+Q11. What is multi-factor authentication (MFA)?
+A) Entering the same password twice
+B) Requiring two or more independent verification factors (e.g. password + OTP/hardware key) @
+C) Changing a password every week
+D) Using a longer username
+
+Q12. What is a Denial-of-Service (DoS) attack aimed at?
+A) Stealing private keys silently
+B) Exhausting system or network resources so legitimate users cannot access the service @
+C) Modifying database schemas
+D) Improving server latency
+
+Q13. What does a digital signature provide?
+A) Only compression
+B) Authentication, integrity, and non-repudiation @
+C) Unlimited bandwidth
+D) Automatic firewall rules
+
+Q14. What is phishing?
+A) Scanning open TCP ports on a server
+B) Deceiving users via fraudulent messages or websites into revealing sensitive information @
+C) Compressing log files
+D) Patching operating system kernels
+
+Q15. What is the purpose of a firewall?
+A) To monitor and filter incoming and outgoing network traffic based on security rules @
+B) To compile source code faster
+C) To replace database backups
+D) To increase screen resolution
+
+Q16. Which HTTP cookie flag prevents client-side JavaScript from accessing the cookie via document.cookie?
+A) Secure
+B) HttpOnly @
+C) SameSite
+D) Path
+
+Q17. What is a zero-day vulnerability?
+A) A bug that has been patched for over a year
+B) A previously unknown software flaw for which no official patch is yet available @
+C) A scheduled maintenance window
+D) A password that expires in zero days
+
+Q18. Which protocol is a secure replacement for Telnet for remote shell access?
+A) HTTP
+B) SSH @
+C) TFTP
+D) POP3
+
+Q19. What is role-based access control (RBAC)?
+A) Assigning permissions to roles and assigning users to those roles @
+B) Encrypting every row with a different key
+C) Blocking all IP addresses outside a country
+D) Logging every keystroke
+
+Q20. Why is input validation on the client side alone insufficient for security?
+A) Attackers can bypass client-side checks and send requests directly to the server API @
+B) Browsers cannot run JavaScript
+C) Server-side validation is slower than network latency
+D) Client-side validation deletes cookies

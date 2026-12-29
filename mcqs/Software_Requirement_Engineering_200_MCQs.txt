@@ -1,0 +1,1199 @@
+Q1. What is Software Requirements Engineering mainly concerned with?
+A) Discovering, analyzing, documenting and managing requirements @
+B) Testing hardware components
+C) Writing source code efficiently
+D) Designing network cables
+
+Q2. A requirement is best described as:
+A) A condition or capability needed by a user or system @
+B) A project budget sheet
+C) A line of program code
+D) A tool used by testers
+
+Q3. Which of these is a functional requirement?
+A) The code shall be written in Java
+B) The system shall let users reset their password @
+C) The system shall respond within 2 seconds
+D) The system shall be available 99.9% of the time
+
+Q4. Which of these is a non-functional requirement?
+A) Pages must load within 3 seconds @
+B) The system generates monthly invoices
+C) An admin can delete accounts
+D) A user can add items to a cart
+
+Q5. Functional requirements describe:
+A) How fast the team works
+B) What the system should do @
+C) The cost of hardware
+D) The salary of developers
+
+Q6. Non-functional requirements mainly describe:
+A) The names of stakeholders
+B) Only database tables
+C) Quality attributes and constraints @
+D) Only user interface colors
+
+Q7. Which is NOT a core requirements engineering activity?
+A) Compiling source code @
+B) Elicitation
+C) Validation
+D) Specification
+
+Q8. What is requirements elicitation?
+A) Testing the final product
+B) Gathering requirements from stakeholders and other sources @
+C) Converting requirements into machine code
+D) Deleting outdated requirements
+
+Q9. Who is a stakeholder?
+A) Only the end user
+B) Anyone who affects or is affected by the system @
+C) Only the company owner
+D) Only the programmer
+
+Q10. Which document formally states the software requirements?
+A) SRS @
+B) Gantt chart
+C) Test log
+D) Source listing
+
+Q11. SRS stands for:
+A) System Runtime Service
+B) Software Requirements Specification @
+C) System Resource Sheet
+D) Software Review Schedule
+
+Q12. Which IEEE standard is classically associated with SRS documents?
+A) IEEE 754
+B) IEEE 1394
+C) IEEE 830 @
+D) IEEE 802.3
+
+Q13. Which standard superseded IEEE 830 for requirements engineering?
+A) ISO 8601
+B) IEEE 802.11
+C) ISO/IEC/IEEE 29148 @
+D) ISO 9660
+
+Q14. The first step usually performed in requirements engineering is:
+A) Deployment
+B) Maintenance
+C) Coding
+D) Inception @
+
+Q15. A feasibility study is done to:
+A) Install the software
+B) Write unit tests
+C) Design icons
+D) Decide whether the project is worth pursuing @
+
+Q16. Which is NOT a usual type of feasibility?
+A) Economic feasibility
+B) Technical feasibility
+C) Operational feasibility
+D) Syntax feasibility @
+
+Q17. Economic feasibility mainly examines:
+A) Whether the server room is cool
+B) Whether users like the logo
+C) Whether benefits justify the costs @
+D) Whether the code compiles
+
+Q18. Technical feasibility asks:
+A) Is the marketing plan complete?
+B) Can it be built with available technology and skills? @
+C) Is the contract signed?
+D) Will customers pay on time?
+
+Q19. Operational feasibility asks:
+A) Is the algorithm O(n)?
+B) Will the system work and be used in the organization? @
+C) Is the database normalized?
+D) Is the source code commented?
+
+Q20. Which elicitation technique involves direct question and answer sessions?
+A) Interviews @
+B) Compilation
+C) Refactoring
+D) Debugging
+
+Q21. An interview with a predefined fixed set of questions is called:
+A) Open interview
+B) Blind interview
+C) Structured interview @
+D) Random interview
+
+Q22. An interview with no fixed agenda is called:
+A) Closed interview
+B) Unstructured interview @
+C) Formal inspection
+D) Walkthrough
+
+Q23. Which technique suits collecting input from a large, scattered group?
+A) Questionnaires @
+B) Code review
+C) One-to-one interviews
+D) Pair programming
+
+Q24. Ethnography in requirements elicitation means:
+A) Drawing class diagrams only
+B) Observing users in their real work environment @
+C) Writing test scripts
+D) Studying programming languages
+
+Q25. Ethnography is especially useful for finding:
+A) Hardware faults
+B) Implicit requirements from actual work practice @
+C) Compiler errors
+D) Exact project cost
+
+Q26. JAD stands for:
+A) Joint Analysis Document
+B) Java Application Design
+C) Joint Application Development @
+D) Job Allocation Diagram
+
+Q27. The main idea of JAD is:
+A) Users and developers define requirements together in workshops @
+B) Only managers write requirements
+C) Testing is skipped
+D) Developers work without users
+
+Q28. Brainstorming is mainly used to:
+A) Freeze the requirements
+B) Verify code correctness
+C) Measure performance
+D) Generate many ideas freely @
+
+Q29. A key rule of brainstorming is:
+A) Allow one idea per meeting
+B) Reject unusual ideas immediately
+C) Do not criticize ideas during idea generation @
+D) Only the manager may speak
+
+Q30. Studying existing manuals, forms and reports is called:
+A) Configuration control
+B) Regression testing
+C) Document analysis @
+D) Prototyping
+
+Q31. Which technique builds an early working model to clarify requirements?
+A) Tracing
+B) Prototyping @
+C) Baselining
+D) Inspection
+
+Q32. A throwaway prototype is:
+A) Delivered as the final product
+B) Built to understand requirements and then discarded @
+C) A type of SRS
+D) Never shown to users
+
+Q33. An evolutionary prototype is:
+A) Used only for hardware
+B) Only a paper contract
+C) Gradually refined into the final system @
+D) Discarded after one demo
+
+Q34. A prototype using sketches of screens is called:
+A) Low-fidelity prototype @
+B) High-fidelity prototype
+C) Release candidate
+D) Production build
+
+Q35. Which requirements are hardest to elicit because people take them for granted?
+A) Signed requirements
+B) Documented requirements
+C) Legal requirements
+D) Tacit requirements @
+
+Q36. Which is a common elicitation problem?
+A) Stakeholders do not know exactly what they want @
+B) Too few programming languages
+C) Monitors are too small
+D) Compilers are too fast
+
+Q37. Requirements that change frequently are called:
+A) Atomic requirements
+B) Frozen requirements
+C) Enduring requirements
+D) Volatile requirements @
+
+Q38. Requirements that are relatively stable and tied to the core business are:
+A) Obsolete requirements
+B) Emergent requirements
+C) Enduring requirements @
+D) Volatile requirements
+
+Q39. Requirements that appear as understanding of the system grows are:
+A) Emergent requirements @
+B) Fixed requirements
+C) Inverse requirements
+D) Enduring requirements
+
+Q40. User requirements are usually written in:
+A) Binary form
+B) Assembly language
+C) Detailed source code
+D) Natural language with simple diagrams @
+
+Q41. System requirements compared with user requirements are:
+A) Shorter and vaguer
+B) More detailed and precise @
+C) Unrelated to design
+D) Written only by end users
+
+Q42. Business requirements express:
+A) Database indexes
+B) Variable names
+C) High-level objectives of the organization @
+D) Test case steps
+
+Q43. Domain requirements come from:
+A) The application area of the system @
+B) The text editor used
+C) The programmer's preference
+D) The office furniture
+
+Q44. "Interest must be calculated using the bank's standard formula" is mainly a:
+A) Design pattern
+B) Usability requirement
+C) Process metric
+D) Domain requirement @
+
+Q45. An inverse requirement states:
+A) The database backup size
+B) How to reverse code
+C) What the system shall not do @
+D) The order of testing
+
+Q46. Which is a product requirement?
+A) The team shall follow Scrum
+B) The system shall use less than 500 MB of memory @
+C) Reports shall be submitted weekly to management
+D) The system shall obey privacy law
+
+Q47. Which is an organizational requirement?
+A) Users shall learn it in 2 hours
+B) The system shall store 1 million records
+C) The screen shall load in 1 second
+D) Developers shall follow the company coding standard @
+
+Q48. Which is an external requirement?
+A) The menu shall be blue
+B) The team shall meet daily
+C) The module shall use a queue
+D) The system shall comply with data protection laws @
+
+Q49. "The system shall be available 24/7" relates to:
+A) Availability @
+B) Maintainability
+C) Portability
+D) Reusability
+
+Q50. "The software shall run on Windows and Linux" relates to:
+A) Security
+B) Reliability
+C) Portability @
+D) Efficiency
+
+Q51. "Only authorized users can view salaries" relates to:
+A) Scalability
+B) Reusability
+C) Portability
+D) Security @
+
+Q52. "A new user shall complete registration without training" relates to:
+A) Portability
+B) Usability @
+C) Testability
+D) Throughput
+
+Q53. The ability to handle growing load by adding resources is:
+A) Traceability
+B) Correctness
+C) Learnability
+D) Scalability @
+
+Q54. MTBF is a metric mostly used for:
+A) Portability
+B) Reliability @
+C) Usability
+D) Readability
+
+Q55. Ease of modifying software to fix defects or add features is:
+A) Maintainability @
+B) Availability
+C) Interoperability
+D) Efficiency
+
+Q56. The ability to exchange data with other systems is:
+A) Robustness
+B) Learnability
+C) Modularity
+D) Interoperability @
+
+Q57. A good non-functional requirement should be:
+A) Hidden
+B) Optional to verify
+C) Measurable @
+D) Vague
+
+Q58. Which statement is verifiable?
+A) Search results shall appear within 2 seconds @
+B) The interface shall be friendly
+C) The system shall be very good
+D) The system shall be fast
+
+Q59. FURPS stands for:
+A) Functions, Units, Reports, Processes, Screens
+B) Features, Users, Risks, Plans, Schedules
+C) Format, Use, Review, Prototype, Sign-off
+D) Functionality, Usability, Reliability, Performance, Supportability @
+
+Q60. ISO/IEC 25010 deals with:
+A) Keyboard layouts
+B) Network addressing
+C) Software product quality model @
+D) Date formats
+
+Q61. Requirements analysis mainly involves:
+A) Writing machine code
+B) Printing the user manual
+C) Deploying the server
+D) Classifying, organizing and resolving conflicts among requirements @
+
+Q62. Requirements negotiation is needed to:
+A) Encrypt the database
+B) Increase screen size
+C) Resolve conflicting stakeholder needs @
+D) Compile the program
+
+Q63. A win-win approach to negotiation aims to:
+A) Cancel the project
+B) Satisfy the key interests of all parties @
+C) Let only one party win
+D) Avoid all discussion
+
+Q64. Which technique categorizes priority as Must, Should, Could and Won't?
+A) SWOT
+B) PERT
+C) CRUD
+D) MoSCoW @
+
+Q65. In MoSCoW, "M" means:
+A) May have
+B) Might have
+C) Minor have
+D) Must have @
+
+Q66. The Kano model classifies features by:
+A) Lines of code
+B) Developer seniority
+C) Server location
+D) Their effect on customer satisfaction @
+
+Q67. In the Kano model, unexpected features that delight users are called:
+A) Reverse attributes
+B) Indifferent attributes
+C) Basic attributes
+D) Excitement attributes @
+
+Q68. In the Kano model, features taken for granted are:
+A) Delighters
+B) Performance bonuses
+C) Basic (must-be) attributes @
+D) Optional extras
+
+Q69. In the 100-dollar test, stakeholders:
+A) Distribute 100 points among requirements by importance @
+B) Pay 100 dollars to the developer
+C) Write 100 requirements
+D) Test 100 modules
+
+Q70. QFD stands for:
+A) Quality File Database
+B) Quick Form Design
+C) Quality Function Deployment @
+D) Query Function Diagram
+
+Q71. The "House of Quality" is associated with:
+A) UML
+B) JAD
+C) QFD @
+D) DFD
+
+Q72. The Analytic Hierarchy Process prioritizes using:
+A) Alphabetical order
+B) Random selection
+C) Date of submission
+D) Pairwise comparisons @
+
+Q73. Which is a characteristic of a good SRS?
+A) Untraceable
+B) Unambiguous @
+C) Contradictory
+D) Incomplete
+
+Q74. A requirement with only one possible interpretation is:
+A) Unambiguous @
+B) Modifiable
+C) Consistent
+D) Ranked
+
+Q75. An SRS with no conflicting requirements is:
+A) Traceable
+B) Feasible
+C) Complete
+D) Consistent @
+
+Q76. An SRS containing all significant requirements is:
+A) Redundant
+B) Volatile
+C) Ambiguous
+D) Complete @
+
+Q77. An SRS is correct when:
+A) It uses colored diagrams
+B) It has many pages
+C) It is written by one person
+D) Every stated requirement is one the software should meet @
+
+Q78. An SRS should mainly describe:
+A) Only the project staff
+B) What the system must do rather than how @
+C) Exact code for each module
+D) Only marketing slogans
+
+Q79. Which word usually indicates a mandatory requirement?
+A) Might
+B) Perhaps
+C) Shall @
+D) Could
+
+Q80. Which phrase makes a requirement ambiguous?
+A) At most 5 attempts
+B) As fast as possible @
+C) At least 8 characters
+D) Within 2 seconds
+
+Q81. An atomic requirement:
+A) Concerns only physics
+B) Cannot be tested
+C) Combines many needs in one sentence
+D) States a single need @
+
+Q82. Which section of an IEEE 830 style SRS states purpose and scope?
+A) Specific requirements
+B) Appendix
+C) Introduction @
+D) Index
+
+Q83. Product perspective and user characteristics usually appear in:
+A) Cover page
+B) Test report
+C) Overall description @
+D) Index
+
+Q84. Gold plating means:
+A) Improving documentation
+B) Adding features that nobody asked for @
+C) Securing data with encryption
+D) Buying costly servers
+
+Q85. Scope creep refers to:
+A) Uncontrolled growth of requirements @
+B) Loss of source files
+C) Shrinking team size
+D) Slow code execution
+
+Q86. A weakness of natural language specification is:
+A) It needs a compiler
+B) Ambiguity @
+C) No one can read it
+D) It cannot be printed
+
+Q87. Structured natural language improves requirements by:
+A) Using standard templates and fields @
+B) Removing all words
+C) Using binary codes
+D) Avoiding reviews
+
+Q88. Formal specification methods are based on:
+A) Freehand sketches
+B) Opinion polls
+C) Informal chat
+D) Mathematics @
+
+Q89. Which is a formal specification language?
+A) CSS
+B) HTML
+C) XML
+D) Z @
+
+Q90. Formal methods are most justified in:
+A) Simple personal blogs
+B) Temporary demos
+C) Poster design
+D) Safety-critical systems @
+
+Q91. VDM is an example of:
+A) An interview type
+B) A formal method @
+C) A version control tool
+D) A testing metric
+
+Q92. OCL in UML is used to:
+A) Express constraints on models @
+B) Compile Java
+C) Draw user interfaces
+D) Manage project cost
+
+Q93. DFD stands for:
+A) Digital Function Driver
+B) Data Flow Diagram @
+C) Data File Directory
+D) Design Flow Document
+
+Q94. In a DFD, a process transforms:
+A) Input data into output data @
+B) Hardware into software
+C) Code into diagrams
+D) Users into developers
+
+Q95. A context diagram shows:
+A) The project timeline
+B) Internal code of each function
+C) The whole system as one process with external entities @
+D) Only database keys
+
+Q96. In a DFD, an external entity represents:
+A) A source or destination of data outside the system @
+B) A loop
+C) A temporary variable
+D) A database index
+
+Q97. DFD balancing means:
+A) Inputs and outputs match between parent and child levels @
+B) Balanced binary trees
+C) Equal number of developers
+D) Equal page count
+
+Q98. A data dictionary contains:
+A) Compiler settings
+B) Employee salaries only
+C) Definitions of data items used in the system @
+D) Spellings of English words only
+
+Q99. An ER diagram models:
+A) Team hierarchy only
+B) Entities, attributes and relationships @
+C) Network cabling
+D) Control flow of code
+
+Q100. In an ER model, cardinality specifies:
+A) The color of entities
+B) How many instances may participate in a relationship @
+C) The file size
+D) The number of developers
+
+Q101. A state transition diagram shows:
+A) States and the events that cause changes between them @
+B) Data storage sizes
+C) Class inheritance only
+D) Project costs
+
+Q102. A decision table is useful when:
+A) Many combinations of conditions lead to different actions @
+B) Estimating salaries
+C) Drawing screen layouts
+D) There is only one action
+
+Q103. With n binary conditions, a full decision table has how many rules?
+A) 2^n @
+B) 2n
+C) n!
+D) n^2
+
+Q104. A decision tree represents:
+A) Memory allocation
+B) A file system only
+C) Decision logic in a branching form @
+D) A version history
+
+Q105. UML stands for:
+A) Unified Modeling Language @
+B) User Management Library
+C) Unified Markup Link
+D) Universal Machine Logic
+
+Q106. Which UML diagram captures functional requirements from the user's view?
+A) Use case diagram @
+B) Package diagram
+C) Component diagram
+D) Deployment diagram
+
+Q107. In a use case diagram, an actor represents:
+A) A line of code
+B) A database table only
+C) An internal loop
+D) A role that interacts with the system @
+
+Q108. An actor can be:
+A) Only a human
+B) A person or another external system @
+C) Only a manager
+D) Only a developer
+
+Q109. The <<include>> relationship means:
+A) A class is deleted
+B) Two actors are identical
+C) The behavior is always optional
+D) The base use case always uses the included behavior @
+
+Q110. The <<extend>> relationship means:
+A) A table is joined
+B) Behavior is added optionally under certain conditions @
+C) Behavior is mandatory every time
+D) An actor is removed
+
+Q111. The main success scenario of a use case describes:
+A) Every system crash
+B) The database schema
+C) The normal path where the goal is achieved @
+D) The test budget
+
+Q112. A precondition of a use case is:
+A) The developer's name
+B) What must be true before it starts @
+C) The final output
+D) What is true only after failure
+
+Q113. A postcondition states:
+A) What the user wears
+B) What is true after the use case completes @
+C) The first step only
+D) The programming language
+
+Q114. Which UML diagram shows object interactions in time order?
+A) Deployment diagram
+B) Sequence diagram @
+C) Class diagram
+D) Use case diagram
+
+Q115. Which UML diagram models workflow of activities?
+A) Object diagram
+B) Component diagram
+C) Package diagram
+D) Activity diagram @
+
+Q116. Which UML diagram shows static structure of classes?
+A) Sequence diagram
+B) Activity diagram
+C) Timing diagram
+D) Class diagram @
+
+Q117. The standard user story format is:
+A) Given code, compile, and run
+B) If input, then loop, else exit
+C) Start, process, stop
+D) As a role, I want a goal, so that a benefit @
+
+Q118. The INVEST criteria are used to judge:
+A) The quality of user stories @
+B) Server capacity
+C) Network speed
+D) Stock market returns
+
+Q119. In INVEST, "T" stands for:
+A) Technical
+B) Testable @
+C) Traceable
+D) Temporary
+
+Q120. The 3 C's of a user story are:
+A) Code, Compile, Commit
+B) Card, Conversation, Confirmation @
+C) Class, Component, Connector
+D) Cost, Contract, Client
+
+Q121. Acceptance criteria define:
+A) The office timings
+B) Conditions a story must meet to be accepted @
+C) The compiler version
+D) The hiring rules
+
+Q122. The Given-When-Then format is used for:
+A) Naming variables
+B) Drawing ER diagrams
+C) Writing acceptance scenarios @
+D) Estimating cost
+
+Q123. A large user story that must be split is often called an:
+A) Atom
+B) Baseline
+C) Epic @
+D) Sprint
+
+Q124. In Scrum, the list of pending requirements is the:
+A) Daily scrum
+B) Product backlog @
+C) Sprint review
+D) Burndown chart
+
+Q125. Who is accountable for ordering the Product Backlog in Scrum?
+A) Scrum Master
+B) Tester
+C) Database administrator
+D) Product Owner @
+
+Q126. In agile methods, requirements are:
+A) Frozen forever on day one
+B) Never discussed with customers
+C) Refined continuously throughout development @
+D) Written after release
+
+Q127. In the waterfall model, requirements are ideally:
+A) Written during maintenance
+B) Skipped entirely
+C) Gathered after testing
+D) Defined fully before design begins @
+
+Q128. Which process model explicitly emphasizes risk analysis in each cycle?
+A) Big bang model
+B) Code-and-fix
+C) Waterfall model
+D) Spiral model @
+
+Q129. Requirements validation checks:
+A) Whether hardware is new
+B) Whether the compiler is installed
+C) Whether we are specifying the right system @
+D) Whether the code is indented
+
+Q130. Verification asks:
+A) Is the team large enough?
+B) Are we building the right product?
+C) Are we building the product right? @
+D) Is the customer happy with the price?
+
+Q131. Which is a requirements validation technique?
+A) Requirements review @
+B) Garbage collection
+C) Load balancing
+D) Code obfuscation
+
+Q132. A validity check asks whether:
+A) The code is optimized
+B) The file is encrypted
+C) The requirement reflects real user needs @
+D) The font is readable
+
+Q133. A consistency check looks for:
+A) Slow loops
+B) Conflicts between requirements @
+C) Missing electricity
+D) Unused variables
+
+Q134. A realism check asks whether requirements:
+A) Are very long
+B) Have pictures
+C) Are written in capital letters
+D) Can be implemented within budget and technology @
+
+Q135. A verifiability check ensures that:
+A) A test can show whether the requirement is met @
+B) The requirement is short
+C) The requirement is secret
+D) The requirement is popular
+
+Q136. The most formal peer review technique is:
+A) Inspection @
+B) Informal email
+C) Ad hoc reading
+D) Casual chat
+
+Q137. In a walkthrough, the session is usually led by:
+A) The author of the document @
+B) An unknown outsider
+C) The compiler
+D) The end customer's bank
+
+Q138. Writing test cases early for requirements helps to:
+A) Replace stakeholders
+B) Remove the need for design
+C) Avoid all changes
+D) Reveal unclear or untestable requirements @
+
+Q139. Checklists in requirements reviews are used to:
+A) Systematically find common defects @
+B) Schedule holidays
+C) Generate code
+D) Count employees
+
+Q140. The cost of fixing a requirement defect is generally highest when found:
+A) During analysis
+B) After deployment @
+C) During requirements review
+D) During elicitation
+
+Q141. Requirements management is mainly about:
+A) Controlling changes to requirements @
+B) Designing logos
+C) Writing only new code
+D) Hiring testers
+
+Q142. A requirements baseline is:
+A) A list of bugs
+B) A hardware platform
+C) The first draft nobody read
+D) An agreed, approved set of requirements @
+
+Q143. Changes to a baselined requirement should go through:
+A) A formal change control process @
+B) A verbal request to any coder
+C) Deleting the SRS
+D) Silent editing
+
+Q144. CCB stands for:
+A) Central Cost Budget
+B) Code Compile Block
+C) Change Control Board @
+D) Client Contact Book
+
+Q145. The first step when a change request arrives is usually to:
+A) Analyze the problem and validate the request @
+B) Implement it immediately
+C) Delete the old version
+D) Release the product
+
+Q146. Impact analysis determines:
+A) What else is affected by a proposed change @
+B) The number of holidays
+C) The screen resolution
+D) The logo design
+
+Q147. Requirements traceability is the ability to:
+A) Follow a requirement's life both forward and backward @
+B) Track employee locations
+C) Count keystrokes
+D) Trace electrical circuits
+
+Q148. RTM stands for:
+A) Requirements Traceability Matrix @
+B) Release Time Monitor
+C) Risk Transfer Method
+D) Runtime Testing Module
+
+Q149. Forward traceability links requirements to:
+A) Office records
+B) Salary sheets
+C) Their original sources only
+D) Design, code and test cases @
+
+Q150. Backward traceability links requirements to:
+A) Their sources and rationale @
+B) Server logs
+C) Printer settings
+D) Future releases only
+
+Q151. Pre-RS traceability concerns:
+A) Links from requirements to their origins before specification @
+B) Links from code to hardware
+C) Post-release marketing
+D) Compiler output
+
+Q152. A requirement attribute useful for management is:
+A) Priority @
+B) Desk number
+C) Monitor size
+D) Keyboard type
+
+Q153. Version control of requirements helps to:
+A) Avoid documentation
+B) Remove stakeholders
+C) Keep the history of changes @
+D) Speed up the CPU
+
+Q154. A requirements volatility metric measures:
+A) Battery life
+B) Code indentation
+C) The rate of requirement changes @
+D) Memory speed
+
+Q155. Which is a requirements management tool?
+A) Adobe Photoshop
+B) VLC Player
+C) WinZip
+D) IBM DOORS @
+
+Q156. Viewpoint-oriented methods organize requirements by:
+A) File extensions
+B) Developer age
+C) Perspectives of different stakeholders @
+D) Alphabet only
+
+Q157. In goal-oriented requirements engineering, goals are:
+A) Test bugs
+B) Lines of code
+C) Objectives the system should achieve @
+D) Hardware ports
+
+Q158. Which is a goal-oriented modeling approach?
+A) FTP
+B) SQL
+C) KAOS @
+D) TCP
+
+Q159. The i* framework focuses on:
+A) Disk scheduling
+B) Sorting data
+C) Actors, their goals and dependencies @
+D) Pixel rendering
+
+Q160. An AND-decomposition of a goal means:
+A) All subgoals are needed to satisfy it @
+B) Any one subgoal is enough
+C) The goal is removed
+D) No subgoal is needed
+
+Q161. A soft goal usually represents:
+A) A primary key
+B) A network packet
+C) A compiled module
+D) A quality without a clear-cut satisfaction criterion @
+
+Q162. A scenario is:
+A) A cost formula
+B) A hardware driver
+C) A concrete example of system use @
+D) A programming language
+
+Q163. A misuse case describes:
+A) A spelling mistake
+B) A normal successful login
+C) Behavior a hostile actor might attempt @
+D) A project holiday
+
+Q164. SysML requirement diagrams are mainly used in:
+A) Web hosting billing
+B) Photo editing
+C) Systems engineering @
+D) Accounting only
+
+Q165. CRC cards stand for:
+A) Cost, Risk, Control
+B) Client, Request, Change
+C) Code, Review, Commit
+D) Class, Responsibility, Collaborator @
+
+Q166. A CRUD matrix checks:
+A) Which functions create, read, update and delete data @
+B) Project staff leave
+C) Server temperature
+D) Color contrast
+
+Q167. A risk in requirements engineering is:
+A) Clear and agreed scope
+B) Regular reviews
+C) Good traceability
+D) Insufficient user involvement @
+
+Q168. Which best helps to reduce misunderstanding of terms?
+A) Hidden assumptions
+B) A shared glossary @
+C) Longer sentences
+D) Fewer meetings
+
+Q169. An assumption in an SRS is:
+A) A confirmed test result
+B) A source code comment
+C) A final invoice
+D) A condition believed true that may affect requirements @
+
+Q170. A constraint is:
+A) A type of actor
+B) A delightful feature
+C) An optional wish
+D) A restriction on design or development choices @
+
+Q171. "The system must use the existing Oracle database" is a:
+A) Actor
+B) Constraint @
+C) Delighter
+D) Use case
+
+Q172. A requirements engineer mainly acts as a:
+A) Hardware repairer
+B) Sales cashier
+C) Bridge between stakeholders and developers @
+D) Network installer only
+
+Q173. Which skill is most important during elicitation?
+A) Active listening @
+B) Speed typing only
+C) Video editing
+D) Fast soldering
+
+Q174. A closed question is one that:
+A) Allows any long explanation
+B) Has a limited set of answers @
+C) Is never used
+D) Cannot be answered
+
+Q175. An open-ended question is useful to:
+A) Force a yes or no
+B) Explore needs in depth @
+C) End the interview
+D) Count records
+
+Q176. A focus group is:
+A) A type of database
+B) A testing server
+C) A set of source files
+D) A moderated discussion with selected participants @
+
+Q177. Which is an example of requirements reuse?
+A) Using security requirements from a previous similar project @
+B) Buying a new laptop
+C) Copying a team photo
+D) Reinstalling the operating system
+
+Q178. A requirement pattern is:
+A) A cable layout
+B) A screen wallpaper
+C) A sorting method
+D) A reusable template for a common type of requirement @
+
+Q179. Market-driven products differ from bespoke ones because requirements:
+A) Come from a broad market rather than one customer @
+B) Are written after sales end
+C) Come only from one client
+D) Are not needed
+
+Q180. An MVP in product development is:
+A) A legal contract
+B) The smallest version that delivers value and feedback @
+C) The most expensive version
+D) The final maintenance release
+
+Q181. Acceptance testing checks the system against:
+A) Only coding style
+B) Internal variable names
+C) Only server brand
+D) User requirements and acceptance criteria @
+
+Q182. CASE tools in requirements engineering help to:
+A) Cool the computer
+B) Model, store and manage requirements @
+C) Replace all stakeholders
+D) Print currency
+
+Q183. Which is a sign of a poorly written requirement?
+A) It has a measurable limit
+B) It contains words like "etc." and "and so on" @
+C) It states its source
+D) It has a unique ID
+
+Q184. Giving each requirement a unique identifier mainly supports:
+A) Animation
+B) Encryption
+C) Compression
+D) Traceability @
+
+Q185. The rationale of a requirement explains:
+A) How long the file is
+B) Which font was used
+C) Who typed it fastest
+D) Why the requirement exists @
+
+Q186. The fit criterion in the Volere template is:
+A) The team seating plan
+B) The size of the screen
+C) A measure to test whether the requirement is satisfied @
+D) The salary of the analyst
+
+Q187. The Volere template is used for:
+A) Managing payroll
+B) Writing requirements specifications @
+C) Compiling programs
+D) Designing circuit boards
+
+Q188. "The system shall process 500 transactions per second" is a requirement about:
+A) Learnability
+B) Reusability
+C) Throughput @
+D) Portability
+
+Q189. "The system shall recover within 5 minutes after failure" relates to:
+A) Portability
+B) Recoverability @
+C) Aesthetics
+D) Localization
+
+Q190. Safety requirements are mainly concerned with:
+A) Reducing file names
+B) Increasing advertisement
+C) Preventing harm to people or the environment @
+D) Making menus attractive
+
+Q191. An interface requirement specifies:
+A) The team's lunch time
+B) How the system interacts with users, hardware or other software @
+C) The project manager's name
+D) The office address
+
+Q192. Conflicting requirements most often arise because:
+A) Computers use binary
+B) Different stakeholders have different needs @
+C) Testers use laptops
+D) Documents are saved as PDF
+
+Q193. Which activity comes right after elicitation in a typical RE process?
+A) Analysis @
+B) Retirement
+C) Deployment
+D) Maintenance
+
+Q194. The requirements engineering process is generally:
+A) Done only after testing
+B) Iterative @
+C) Strictly one-time
+D) Unrelated to customers
+
+Q195. A process model often used to show RE activities repeating is the:
+A) Binary tree
+B) Star network
+C) Spiral view of RE @
+D) Bubble sort
+
+Q196. Which person is the best source for domain knowledge?
+A) Domain expert @
+B) Hardware vendor's driver
+C) Random visitor
+D) Office cleaner
+
+Q197. Laddering in elicitation involves:
+A) Sorting code files
+B) Building physical ladders
+C) Asking repeated probing questions such as "why" and "how" @
+D) Ranking servers
+
+Q198. Card sorting is used to learn:
+A) Network routing
+B) How stakeholders group and classify information @
+C) CPU scheduling
+D) Memory leaks
+
+Q199. Protocol analysis in elicitation asks a user to:
+A) Sign a contract
+B) Install software
+C) Think aloud while performing a task @
+D) Write network protocols
+
+Q200. Role playing in elicitation helps stakeholders to:
+A) Measure bandwidth
+B) Format disks
+C) Experience a situation from a user's perspective @
+D) Write machine code

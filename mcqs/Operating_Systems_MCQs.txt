@@ -1,0 +1,119 @@
+Q1. What is the primary role of an operating system kernel?
+A) Rendering web pages in a browser
+B) Managing hardware resources, processes, memory, and system calls @
+C) Compiling high-level languages into JavaScript
+D) Designing database ER diagrams
+
+Q2. What is the difference between a process and a thread?
+A) A process has its own isolated address space, while threads within a process share memory @
+B) A thread has its own separate virtual address space
+C) Processes cannot run concurrently
+D) Threads cannot execute on multi-core CPUs
+
+Q3. Which CPU scheduling algorithm can suffer from the convoy effect when a long CPU-bound process arrives first?
+A) Round Robin
+B) First-Come, First-Served (FCFS) @
+C) Shortest Remaining Time First
+D) Multilevel Feedback Queue
+
+Q4. What are the four Coffman conditions required for a deadlock to occur?
+A) Mutual exclusion, hold and wait, no preemption, circular wait @
+B) Starvation, paging, swapping, thrashing
+C) Mutual exclusion, preemption, pipelining, caching
+D) Fork, exec, wait, exit
+
+Q5. What is thrashing in virtual memory systems?
+A) Running too many threads on one core
+B) Spending more time swapping pages between disk and RAM than executing instructions @
+C) Fragmenting files on an SSD
+D) Clearing the CPU L1 cache
+
+Q6. What is a page fault?
+A) A hardware failure in the RAM module
+B) An interrupt raised when a program accesses a memory page not currently loaded in physical RAM @
+C) A syntax error in C code
+D) A network packet drop
+
+Q7. Which data structure does the OS use to map virtual page numbers to physical frame numbers?
+A) Page table @
+B) Ready queue
+C) Inode table
+D) Interrupt vector
+
+Q8. What is the purpose of a Translation Lookaside Buffer (TLB)?
+A) Storing file permissions on disk
+B) Caching recent virtual-to-physical address translations to speed up memory access @
+C) Scheduling disk I/O requests
+D) Managing user passwords
+
+Q9. What is a context switch?
+A) Switching between two monitors
+B) Saving the state of the currently running process/thread and restoring the state of another @
+C) Rebooting the kernel
+D) Formatting a disk partition
+
+Q10. Which synchronization primitive allows at most one thread at a time to enter a critical section and has ownership?
+A) Mutex @
+B) Pipe
+C) Page frame
+D) Inode
+
+Q11. What is a race condition?
+A) When two CPUs run at different clock speeds
+B) When the outcome of concurrent execution depends on the non-deterministic timing of shared state access @
+C) When a process finishes earlier than expected
+D) When disk space runs out
+
+Q12. What is internal fragmentation in fixed-size partitioning or paging?
+A) Unused space inside an allocated block/page that cannot be used by other processes @
+B) Free holes scattered between allocated segments
+C) Corrupted sectors on a hard drive
+D) Duplicate entries in a directory
+
+Q13. What does the fork() system call do in POSIX systems?
+A) Terminates the calling process immediately
+B) Creates a new child process by duplicating the calling process @
+C) Allocates a new disk partition
+D) Switches the CPU to kernel mode permanently
+
+Q14. What is a zombie process in Unix/Linux?
+A) A process consuming 100% CPU in an infinite loop
+B) A terminated process whose exit status has not yet been collected by its parent via wait() @
+C) A process running with root privileges
+D) A process swapped out to disk
+
+Q15. Which page replacement algorithm is optimal in theory but impossible to implement without future knowledge?
+A) FIFO
+B) LRU
+C) Belady's Optimal (OPT) algorithm @
+D) Clock algorithm
+
+Q16. What is Belady's anomaly?
+A) Increasing the number of page frames can increase the number of page faults in FIFO @
+B) Deadlock occurring with only one process
+C) CPU utilization reaching 100%
+D) A disk head moving in one direction only
+
+Q17. What is a semaphore initialized to a positive integer N commonly used for?
+A) Controlling access to a pool of N identical resources @
+B) Encrypting kernel memory
+C) Replacing the file system
+D) Measuring network jitter
+
+Q18. What is the difference between user mode and kernel mode?
+A) Kernel mode allows privileged hardware instructions; user mode restricts direct hardware access @
+B) User mode is faster than kernel mode for I/O
+C) Kernel mode cannot access RAM
+D) There is no difference on modern CPUs
+
+Q19. What does an inode store in Unix-like file systems?
+A) File metadata (permissions, size, timestamps, block pointers) without the file name @
+B) Only the file's ASCII text
+C) The user's login password
+D) The CPU scheduling quantum
+
+Q20. Which IPC mechanism allows unrelated processes on the same host to exchange data with zero copying once mapped?
+A) Shared memory @
+B) Signals
+C) Exit codes
+D) Command-line arguments

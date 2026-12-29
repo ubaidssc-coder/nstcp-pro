@@ -1,0 +1,119 @@
+Q1. Which HTTP method is idempotent and typically used to retrieve a resource without modifying server state?
+A) POST
+B) GET @
+C) CONNECT
+D) PATCH
+
+Q2. What does HTTP status code 404 indicate?
+A) Unauthorized access
+B) Internal server error
+C) The requested resource was not found @
+D) Request succeeded and created a resource
+
+Q3. What is the purpose of the semantic HTML element <main>?
+A) Defining the page footer
+B) Representing the dominant content of the document body @
+C) Loading external JavaScript files
+D) Styling text in bold
+
+Q4. In CSS Flexbox, which property aligns flex items along the main axis?
+A) align-items
+B) justify-content @
+C) flex-wrap
+D) grid-template-columns
+
+Q5. What does CORS (Cross-Origin Resource Sharing) control in web browsers?
+A) How CSS animations are rendered
+B) Whether a web page from one origin can make restricted HTTP requests to another origin @
+C) How fast images decode
+D) Local disk storage quotas
+
+Q6. What is the purpose of the React useEffect hook?
+A) Defining CSS classes
+B) Synchronizing a component with external systems or side effects after render @
+C) Replacing HTML forms
+D) Compiling TypeScript at runtime
+
+Q7. Why should you avoid mutating React state directly (e.g. state.items.push(...))?
+A) React relies on immutable state updates to detect changes and trigger re-renders @
+B) JavaScript arrays do not support push
+C) Mutating state deletes localStorage
+D) It disables CSS styling
+
+Q8. What is the difference between localStorage and sessionStorage in browsers?
+A) localStorage persists across browser restarts; sessionStorage is cleared when the page session/tab closes @
+B) sessionStorage is shared across all domains
+C) localStorage is automatically sent with every HTTP request like a cookie
+D) sessionStorage can store 10 GB of data
+
+Q9. Which HTTP status code indicates that a new resource has been created?
+A) 200
+B) 201 @
+C) 204
+D) 304
+
+Q10. What does JWT (JSON Web Token) typically consist of?
+A) Header, Payload, and Signature separated by dots @
+B) Username and plain-text password
+C) HTML, CSS, and JavaScript
+D) Three encrypted SQL queries
+
+Q11. Why is a unique key prop required when rendering lists in React?
+A) To help React identify which items changed, were added, or were removed @
+B) To style every list item with a border
+C) To sort the array alphabetically
+D) To send the list to the server
+
+Q12. What does responsive web design primarily aim to achieve?
+A) Making websites adapt cleanly across different screen sizes and devices @
+B) Running backend SQL queries in the browser
+C) Disabling mobile browsers
+D) Using only fixed pixel widths
+
+Q13. Which HTTP header is commonly used to send a Bearer JWT token to an API?
+A) Content-Type
+B) Authorization @
+C) Cache-Control
+D) Accept-Language
+
+Q14. What does REST stand for in web APIs?
+A) Remote Execution State Transfer
+B) Representational State Transfer @
+C) Reliable Server Transport
+D) Relational Schema Template
+
+Q15. What is the role of a reverse proxy (such as Nginx) in front of a web application?
+A) Handling TLS termination, load balancing, and forwarding requests to backend servers @
+B) Writing unit tests automatically
+C) Replacing the browser DOM
+D) Compiling React components on the client
+
+Q16. What does async/await in JavaScript simplify?
+A) Writing asynchronous Promise-based code in a readable sequential style @
+B) Creating multi-threaded OS kernels
+C) Replacing CSS media queries
+D) Bypassing browser security policies
+
+Q17. Which HTML attribute improves accessibility by associating a <label> with a specific <input>?
+A) class
+B) for (htmlFor in React) @
+C) placeholder
+D) data-test
+
+Q18. What is the purpose of minification and bundling in frontend builds (such as Vite)?
+A) Reducing file size and HTTP overhead for faster browser loading @
+B) Adding comments to production code
+C) Storing database passwords in the bundle
+D) Disabling HTTPS
+
+Q19. Which HTTP status code means the client must authenticate (missing or invalid credentials)?
+A) 400
+B) 401 @
+C) 403
+D) 500
+
+Q20. What is the difference between HTTP 401 and HTTP 403?
+A) 401 means unauthenticated; 403 means authenticated but lacking permission @
+B) 401 means server crash; 403 means not found
+C) Both mean redirect
+D) 403 means the request body was empty

@@ -168,7 +168,15 @@ async function main() {
     { fileName: "Data_Structures_200_MCQs.txt", slug: "data-structures" },
     { fileName: "Analysis_of_Algorithms_200_MCQs.txt", slug: "analysis-of-algorithms" },
     { fileName: "AI_and_Machine_Learning_200_MCQs.txt", slug: "artificial-intelligence-and-machine-learning" },
-    { fileName: "Computer_Networks_200_MCQs.txt", slug: "computer-networks" }
+    { fileName: "Computer_Networks_200_MCQs.txt", slug: "computer-networks" },
+    { fileName: "Database_Systems_200_MCQs.txt", slug: "database-systems" },
+    { fileName: "Software_Engineering_200_MCQs.txt", slug: "software-engineering" },
+    { fileName: "Programming_Fundamentals_MCQs.txt", slug: "programming-fundamentals" },
+    { fileName: "Object_Oriented_Programming_MCQs.txt", slug: "object-oriented-programming" },
+    { fileName: "Information_Security_MCQs.txt", slug: "information-security-cyber-security" },
+    { fileName: "Operating_Systems_MCQs.txt", slug: "operating-systems" },
+    { fileName: "Web_Development_MCQs.txt", slug: "web-development" },
+    { fileName: "Problem_Solving_and_Analytical_Skills_MCQs.txt", slug: "problem-solving-and-analytical-skills" }
   ];
 
   let importedCount = 0;
@@ -187,6 +195,10 @@ async function main() {
       ? path.resolve(process.cwd(), "mcqs")
       : path.resolve(process.cwd(), "..", "mcqs");
     const filePath = path.join(mcqDir, mcqFile.fileName);
+    if (!fs.existsSync(filePath)) {
+      console.warn(`Skipping ${mcqFile.fileName}: file not found.`);
+      continue;
+    }
     const text = fs.readFileSync(filePath, "utf8").replace(/\r/g, "");
     const questionMatches = [...text.matchAll(/^Q(\d+)\.\s*(.+)$/gm)];
 

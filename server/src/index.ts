@@ -13,6 +13,7 @@ import { z } from "zod";
 import { PrismaClient, Role } from "@prisma/client";
 import { shuffle } from "./shuffle.js";
 import { parseMcqText } from "./mcqImport.js";
+import { createPromptAssessmentRouter } from "./routes/promptAssessment.js";
 
 const serverDirectory = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const serverEnvPath = resolve(serverDirectory, ".env");
@@ -1433,6 +1434,13 @@ app.get("/api/admin/examination-results", authenticate, adminOnly, async (_req, 
     res.json(combined);
   } catch (error) { next(error); }
 });
+
+app.use("/api", createPromptAssessmentRouter({
+  prisma,
+  authenticate,
+  adminOnly,
+  studentOnly: authorize("STUDENT")
+}));
 
 app.use((error: any, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
   const status = error.statusCode || (error.code === "P2002" ? 409 : 500);

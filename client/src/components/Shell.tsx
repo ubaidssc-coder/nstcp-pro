@@ -140,10 +140,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     () => [
       { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard, group: "Primary" },
       { to: "/practice", label: "Practice", icon: BookOpenCheck, group: "Primary" },
+      ...(!isAdmin
+        ? [{ to: "/prompt-assessments", label: "Prompt Assessments", icon: Sparkles, group: "Primary" }]
+        : []),
       ...(isAdmin
         ? [
             { to: "/admin", label: "Administration", icon: ShieldCheck, group: "Management" },
-            { to: "/admin/results", label: "Student performance", icon: BarChart3, group: "Management" }
+            { to: "/admin/results", label: "Student performance", icon: BarChart3, group: "Management" },
+            { to: "/admin/prompt-assessments", label: "AI Prompt Engineering Assessment", icon: Sparkles, group: "Management" }
           ]
         : [])
     ],
