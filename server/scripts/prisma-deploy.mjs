@@ -47,4 +47,11 @@ if (migrate.status !== 0) {
     env: process.env
   });
 }
+if (migrate.status !== 0) {
+  console.warn("prisma migrate deploy failed; falling back to prisma db push --skip-generate");
+  migrate = spawnSync(process.execPath, [prismaCli, "db", "push", "--skip-generate"], {
+    stdio: "inherit",
+    env: process.env
+  });
+}
 process.exit(migrate.status ?? 1);
