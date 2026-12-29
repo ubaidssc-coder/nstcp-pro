@@ -35,8 +35,8 @@ export function PartnerLogos({ inverse = false }: { inverse?: boolean }) {
       <div
         className={`flex items-center gap-2 rounded-xl border px-3 py-1.5 ${
           inverse
-            ? "border-white/15 bg-white/95 text-slate-900"
-            : "border-slate-200/80 bg-white text-slate-800 dark:border-slate-800 dark:bg-white/95 dark:text-slate-900"
+            ? "border-white/15 bg-white/10 text-white"
+            : "border-slate-200/80 bg-[#0b1739] text-white dark:border-slate-800 dark:bg-white/10"
         }`}
       >
         {!stmuError ? (
