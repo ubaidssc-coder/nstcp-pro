@@ -32,8 +32,19 @@ if (!prismaCli) {
   process.exit(1);
 }
 
-const migrate = spawnSync(process.execPath, [prismaCli, "migrate", "deploy"], {
+let migrate = spawnSync(process.execPath, [prismaCli, "migrate", "deploy"], {
   stdio: "inherit",
   env: process.env
 });
+if (migrate.status !== 0) {
+  spawnSync(
+    process.execPath,
+    [prismaCli, "migrate", "resolve", "--rolled-back", "20261229145000_add_prompt_engineering_assessment"],
+    { stdio: "inherit", env: process.env }
+  );
+  migrate = spawnSync(process.execPath, [prismaCli, "migrate", "deploy"], {
+    stdio: "inherit",
+    env: process.env
+  });
+}
 process.exit(migrate.status ?? 1);
