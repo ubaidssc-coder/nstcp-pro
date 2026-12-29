@@ -153,6 +153,7 @@ export function AdminPromptAssessmentPage() {
   const [editingScenarioId, setEditingScenarioId] = useState<string | null>(null);
   const [scenarioForm, setScenarioForm] = useState(emptyScenarioForm);
   const [previewScenario, setPreviewScenario] = useState<Scenario | null>(null);
+  const [scenarioCategoryFilter, setScenarioCategoryFilter] = useState("ALL");
 
   // AI Generator state
   const [genForm, setGenForm] = useState({
@@ -168,6 +169,7 @@ export function AdminPromptAssessmentPage() {
   // Assessment modal state
   const [assessmentModalOpen, setAssessmentModalOpen] = useState(false);
   const [editingAssessmentId, setEditingAssessmentId] = useState<string | null>(null);
+  const [wizardStep, setWizardStep] = useState(1);
   const [assessmentForm, setAssessmentForm] = useState({
     title: "",
     description: "",
@@ -312,6 +314,7 @@ export function AdminPromptAssessmentPage() {
 
   const openCreateAssessment = () => {
     setEditingAssessmentId(null);
+    setWizardStep(1);
     const publishedIds = scenarios.filter((s) => s.status === "PUBLISHED").map((s) => s.id);
     setAssessmentForm({
       title: "",
@@ -332,6 +335,7 @@ export function AdminPromptAssessmentPage() {
 
   const openEditAssessment = (a: Assessment) => {
     setEditingAssessmentId(a.id);
+    setWizardStep(1);
     setAssessmentForm({
       title: a.title,
       description: a.description,
@@ -608,8 +612,38 @@ export function AdminPromptAssessmentPage() {
                   </button>
                 </div>
 
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setScenarioCategoryFilter("ALL")}
+                    className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
+                      scenarioCategoryFilter === "ALL"
+                        ? "bg-indigo-600 text-white"
+                        : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300"
+                    }`}
+                  >
+                    All ({scenarios.length})
+                  </button>
+                  {CATEGORIES.filter((cat) => scenarios.some((s) => s.category === cat)).map((cat) => (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => setScenarioCategoryFilter(cat)}
+                      className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
+                        scenarioCategoryFilter === cat
+                          ? "bg-indigo-600 text-white"
+                          : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300"
+                      }`}
+                    >
+                      {cat}
+                    </button>
+                  ))}
+                </div>
+
                 <div className="mt-5 grid gap-4 md:grid-cols-2">
-                  {scenarios.map((sc) => (
+                  {scenarios
+                    .filter((sc) => scenarioCategoryFilter === "ALL" || sc.category === scenarioCategoryFilter)
+                    .map((sc) => (
                     <article key={sc.id} className="rounded-2xl border border-slate-200 p-4 dark:border-slate-800">
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div className="flex flex-wrap gap-1.5">
@@ -628,6 +662,7 @@ export function AdminPromptAssessmentPage() {
                       </div>
                       <h3 className="mt-3 font-bold text-[#12223d] dark:text-white">{sc.title}</h3>
                       <p className="mt-1.5 line-clamp-2 text-xs leading-5 text-slate-600 dark:text-slate-300">{sc.problemDescription}</p>
+                      <p className="mt-2 text-[11px] text-slate-400">Created {new Date(sc.createdAt).toLocaleDateString()}</p>
                       <div className="mt-4 flex flex-wrap gap-2">
                         {sc.status !== "PUBLISHED" && (
                           <button type="button" disabled={busy} onClick={() => void updateScenarioStatus(sc, "PUBLISHED")} className="rounded-lg bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-500/15 dark:text-emerald-300">
@@ -898,50 +933,127 @@ export function AdminPromptAssessmentPage() {
           </ModalShell>
         )}
 
-        {/* ASSESSMENT CREATE/EDIT MODAL */}
+        {/* ASSESSMENT CREATE/EDIT 6-STEP WIZARD MODAL */}
         {assessmentModalOpen && (
-          <ModalShell title={editingAssessmentId ? "Edit Prompt Assessment" : "Create Prompt Assessment"} onClose={() => !busy && setAssessmentModalOpen(false)}>
-            <form onSubmit={saveAssessment} className="space-y-3 text-sm">
-              <div><label className="mb-1 block text-xs font-semibold">Assessment Title</label><input className="input" value={assessmentForm.title} onChange={(e) => setAssessmentForm({ ...assessmentForm, title: e.target.value })} required /></div>
-              <div><label className="mb-1 block text-xs font-semibold">Description</label><textarea className="input min-h-16" value={assessmentForm.description} onChange={(e) => setAssessmentForm({ ...assessmentForm, description: e.target.value })} /></div>
-              <div className="grid gap-3 sm:grid-cols-3">
-                <div><label className="mb-1 block text-xs font-semibold">Duration (min)</label><input className="input" type="number" min={5} max={240} value={assessmentForm.durationMinutes} onChange={(e) => setAssessmentForm({ ...assessmentForm, durationMinutes: Number(e.target.value) })} required /></div>
-                <div><label className="mb-1 block text-xs font-semibold">Total Marks</label><input className="input" type="number" value={assessmentForm.totalMarks} onChange={(e) => setAssessmentForm({ ...assessmentForm, totalMarks: Number(e.target.value) })} required /></div>
-                <div><label className="mb-1 block text-xs font-semibold">Max Attempts</label><input className="input" type="number" min={1} max={10} value={assessmentForm.maxAttempts} onChange={(e) => setAssessmentForm({ ...assessmentForm, maxAttempts: Number(e.target.value) })} required /></div>
-              </div>
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div><label className="mb-1 block text-xs font-semibold">Assignment Strategy</label><select className="input" value={assessmentForm.assignmentStrategy} onChange={(e) => setAssessmentForm({ ...assessmentForm, assignmentStrategy: e.target.value as Assessment["assignmentStrategy"] })}><option value="RANDOM">Random per student</option><option value="CATEGORY_BALANCED">Category-balanced random</option><option value="DIFFICULTY_BALANCED">Difficulty-balanced random</option></select></div>
-                <div><label className="mb-1 block text-xs font-semibold">Result Visibility</label><select className="input" value={assessmentForm.resultVisibility} onChange={(e) => setAssessmentForm({ ...assessmentForm, resultVisibility: e.target.value as "IMMEDIATE" | "AFTER_REVIEW" })}><option value="IMMEDIATE">Immediate after evaluation</option><option value="AFTER_REVIEW">After admin review</option></select></div>
-              </div>
-              <div>
-                <label className="mb-1 block text-xs font-semibold">Scenario Pool ({assessmentForm.scenarioIds.length} selected)</label>
-                <div className="max-h-40 space-y-1.5 overflow-y-auto rounded-xl border border-slate-200 p-2.5 dark:border-slate-800">
-                  {scenarios.filter((s) => s.status === "PUBLISHED").map((sc) => (
-                    <label key={sc.id} className="flex items-center gap-2 text-xs">
-                      <input
-                        type="checkbox"
-                        checked={assessmentForm.scenarioIds.includes(sc.id)}
-                        onChange={(e) => {
-                          setAssessmentForm((prev) => ({
-                            ...prev,
-                            scenarioIds: e.target.checked
-                              ? [...prev.scenarioIds, sc.id]
-                              : prev.scenarioIds.filter((id) => id !== sc.id)
-                          }));
-                        }}
-                      />
-                      <span className="font-medium">{sc.title}</span>
-                      <span className="text-slate-400">({sc.category} · {sc.difficulty})</span>
-                    </label>
-                  ))}
-                  {scenarios.filter((s) => s.status === "PUBLISHED").length === 0 && (
-                    <p className="text-xs text-amber-600">Approve &amp; publish at least one scenario first.</p>
+          <ModalShell title={editingAssessmentId ? "Edit Prompt Assessment" : "Assessment Creation Wizard"} onClose={() => !busy && setAssessmentModalOpen(false)}>
+            <div className="mb-4 flex flex-wrap gap-1.5 border-b border-slate-100 pb-3 dark:border-slate-800">
+              {["1. Info", "2. Scenarios", "3. Config", "4. Rubric", "5. Preview", "6. Save / Publish"].map((label, idx) => (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() => setWizardStep(idx + 1)}
+                  className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold transition ${
+                    wizardStep === idx + 1
+                      ? "bg-indigo-600 text-white"
+                      : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            <form onSubmit={saveAssessment} className="space-y-4 text-sm">
+              {wizardStep === 1 && (
+                <div className="space-y-3">
+                  <div><label className="mb-1 block text-xs font-semibold">Assessment Title</label><input className="input" value={assessmentForm.title} onChange={(e) => setAssessmentForm({ ...assessmentForm, title: e.target.value })} required placeholder="e.g. Prompt Engineering Midterm Assessment" /></div>
+                  <div><label className="mb-1 block text-xs font-semibold">Description</label><textarea className="input min-h-20" value={assessmentForm.description} onChange={(e) => setAssessmentForm({ ...assessmentForm, description: e.target.value })} /></div>
+                  <div><label className="mb-1 block text-xs font-semibold">Instructions</label><textarea className="input min-h-20" value={assessmentForm.instructions} onChange={(e) => setAssessmentForm({ ...assessmentForm, instructions: e.target.value })} /></div>
+                </div>
+              )}
+
+              {wizardStep === 2 && (
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold">Select Approved Scenario Pool ({assessmentForm.scenarioIds.length} selected)</label>
+                  <div className="max-h-56 space-y-1.5 overflow-y-auto rounded-xl border border-slate-200 p-3 dark:border-slate-800">
+                    {scenarios.filter((s) => s.status === "PUBLISHED").map((sc) => (
+                      <label key={sc.id} className="flex items-center gap-2 rounded-lg p-1.5 text-xs hover:bg-slate-50 dark:hover:bg-slate-900">
+                        <input
+                          type="checkbox"
+                          checked={assessmentForm.scenarioIds.includes(sc.id)}
+                          onChange={(e) => {
+                            setAssessmentForm((prev) => ({
+                              ...prev,
+                              scenarioIds: e.target.checked
+                                ? [...prev.scenarioIds, sc.id]
+                                : prev.scenarioIds.filter((id) => id !== sc.id)
+                            }));
+                          }}
+                        />
+                        <span className="font-medium">{sc.title}</span>
+                        <span className="text-slate-400">({sc.category} · {sc.difficulty})</span>
+                      </label>
+                    ))}
+                    {scenarios.filter((s) => s.status === "PUBLISHED").length === 0 && (
+                      <p className="text-xs text-amber-600">Approve &amp; publish at least one scenario first.</p>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {wizardStep === 3 && (
+                <div className="space-y-3">
+                  <div className="grid gap-3 sm:grid-cols-3">
+                    <div><label className="mb-1 block text-xs font-semibold">Duration (min)</label><input className="input" type="number" min={5} max={240} value={assessmentForm.durationMinutes} onChange={(e) => setAssessmentForm({ ...assessmentForm, durationMinutes: Number(e.target.value) })} required /></div>
+                    <div><label className="mb-1 block text-xs font-semibold">Total Marks</label><input className="input" type="number" value={assessmentForm.totalMarks} onChange={(e) => setAssessmentForm({ ...assessmentForm, totalMarks: Number(e.target.value) })} required /></div>
+                    <div><label className="mb-1 block text-xs font-semibold">Max Attempts</label><input className="input" type="number" min={1} max={10} value={assessmentForm.maxAttempts} onChange={(e) => setAssessmentForm({ ...assessmentForm, maxAttempts: Number(e.target.value) })} required /></div>
+                  </div>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <div><label className="mb-1 block text-xs font-semibold">Assignment Strategy</label><select className="input" value={assessmentForm.assignmentStrategy} onChange={(e) => setAssessmentForm({ ...assessmentForm, assignmentStrategy: e.target.value as Assessment["assignmentStrategy"] })}><option value="RANDOM">Random per student</option><option value="CATEGORY_BALANCED">Category-balanced random</option><option value="DIFFICULTY_BALANCED">Difficulty-balanced random</option></select></div>
+                    <div><label className="mb-1 block text-xs font-semibold">Result Visibility</label><select className="input" value={assessmentForm.resultVisibility} onChange={(e) => setAssessmentForm({ ...assessmentForm, resultVisibility: e.target.value as "IMMEDIATE" | "AFTER_REVIEW" })}><option value="IMMEDIATE">Immediate after evaluation</option><option value="AFTER_REVIEW">After admin review</option></select></div>
+                  </div>
+                </div>
+              )}
+
+              {wizardStep === 4 && (
+                <div className="space-y-2 rounded-xl border border-slate-200 p-4 text-xs dark:border-slate-800">
+                  <p className="font-bold text-slate-900 dark:text-white">Active 6-Dimension Rubric (100 Marks)</p>
+                  <div className="grid gap-2 sm:grid-cols-2">
+                    {[
+                      ["1. Context & Memory", "15 marks"],
+                      ["2. Clear Requirements", "20 marks"],
+                      ["3. Tools Selection & Usage", "15 marks"],
+                      ["4. Model Selection & Justification", "15 marks"],
+                      ["5. Problem-Solving Approach", "20 marks"],
+                      ["6. Fewer Tokens, Better Output", "15 marks"]
+                    ].map(([dim, marks]) => (
+                      <div key={dim} className="flex justify-between rounded-lg bg-slate-50 px-3 py-2 dark:bg-slate-900">
+                        <span>{dim}</span><strong className="text-indigo-600 dark:text-indigo-400">{marks}</strong>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {wizardStep === 5 && (
+                <div className="space-y-2 rounded-xl border border-slate-200 p-4 text-xs dark:border-slate-800">
+                  <p><strong>Title:</strong> {assessmentForm.title || "Untitled"}</p>
+                  <p><strong>Duration:</strong> {assessmentForm.durationMinutes} min · <strong>Total Marks:</strong> {assessmentForm.totalMarks}</p>
+                  <p><strong>Scenario Pool:</strong> {assessmentForm.scenarioIds.length} approved scenarios ({assessmentForm.assignmentStrategy})</p>
+                  <p><strong>Max Attempts:</strong> {assessmentForm.maxAttempts} · <strong>Visibility:</strong> {assessmentForm.resultVisibility}</p>
+                </div>
+              )}
+
+              {wizardStep === 6 && (
+                <div className="rounded-xl bg-indigo-50/80 p-4 text-xs leading-6 text-indigo-950 dark:bg-indigo-500/10 dark:text-indigo-200">
+                  Save this assessment as a Draft first, then click <strong>Publish</strong> in the Assessment Management list to validate Groq readiness and make it live for students.
+                </div>
+              )}
+
+              <div className="flex flex-wrap justify-between gap-2 border-t border-slate-100 pt-3 dark:border-slate-800">
+                <div className="flex gap-2">
+                  <button type="button" onClick={() => setAssessmentModalOpen(false)} className="button-secondary !py-2 text-xs">Cancel</button>
+                  {wizardStep > 1 && (
+                    <button type="button" onClick={() => setWizardStep((s) => s - 1)} className="button-secondary !py-2 text-xs">Previous</button>
                   )}
                 </div>
-              </div>
-              <div className="flex justify-end gap-2 pt-2">
-                <button type="button" onClick={() => setAssessmentModalOpen(false)} className="button-secondary !py-2">Cancel</button>
-                <button type="submit" disabled={busy} className="button-primary !py-2">{busy ? "Saving..." : "Save assessment"}</button>
+                <div className="flex gap-2">
+                  {wizardStep < 6 ? (
+                    <button type="button" onClick={() => setWizardStep((s) => s + 1)} className="button-primary !py-2 text-xs">Next</button>
+                  ) : (
+                    <button type="submit" disabled={busy || !assessmentForm.title.trim()} className="button-primary !py-2 text-xs">{busy ? "Saving..." : "Save assessment"}</button>
+                  )}
+                </div>
               </div>
             </form>
           </ModalShell>

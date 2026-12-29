@@ -4,7 +4,7 @@ import {
   CheckCircle2, Clock3, Moon, ShieldCheck, Sparkles, Sun, Target, Zap
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Brand, PartnerLogos } from "../components/Shell";
+import { AppFooter, Brand, PartnerLogos } from "../components/Shell";
 import { useTheme } from "../ThemeContext";
 
 const subjects = [
@@ -239,18 +239,7 @@ export function LandingPage() {
         </section>
       </main>
 
-      <footer className="border-t border-slate-100 bg-[#f7f8fc] px-5 py-7 dark:border-slate-800/80 dark:bg-[#0a1022]">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 lg:px-3">
-          <Brand />
-          <p className="text-sm text-slate-500 dark:text-slate-400">A considered approach to NSCT preparation.</p>
-          <Link
-            to="/register"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-indigo-700 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-300"
-          >
-            Begin your preparation <ArrowRight size={15} />
-          </Link>
-        </div>
-      </footer>
+      <AppFooter compact />
     </div>
   );
 }

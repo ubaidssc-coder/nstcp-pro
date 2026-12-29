@@ -267,7 +267,10 @@ function AuthLayout({ title, subtitle, children }: { title: string; subtitle: st
         </div>
         <div className="relative space-y-4">
           <PartnerLogos inverse />
-          <p className="flex items-center gap-2 text-sm text-white/60"><ShieldCheck size={16} className="text-emerald-400" /> NSCT PRO preparation platform</p>
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-white/60">
+            <span className="flex items-center gap-2"><ShieldCheck size={15} className="text-emerald-400" /> Initiated by Department of Software Engineering</span>
+            <span>Developed by <strong className="text-white/90">TinyBlocks</strong></span>
+          </div>
         </div>
       </div>
       <div className="relative flex items-center justify-center p-5">

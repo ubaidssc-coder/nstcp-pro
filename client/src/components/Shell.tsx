@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  BarChart3, Bell, BookOpenCheck, ChevronDown, LayoutDashboard, LogOut,
+  BarChart3, Bell, BookOpenCheck, ChevronDown, ChevronRight, LayoutDashboard, LogOut,
   Menu, Moon, PanelLeftClose, PanelLeftOpen, Search, ShieldCheck, Sparkles, Sun, X
 } from "lucide-react";
 import { hasAdminRole } from "../api";
 import { useAuth } from "../App";
 import { useTheme } from "../ThemeContext";
+import { TinyBlocksLogoMark } from "./TinyBlocksPreloader";
 
 export function Brand({ inverse = false, compact = false }: { inverse?: boolean; compact?: boolean }) {
   return (
@@ -21,6 +22,63 @@ export function Brand({ inverse = false, compact = false }: { inverse?: boolean;
         </span>
       )}
     </Link>
+  );
+}
+
+export function SeLogoMark({ className = "h-7 w-auto" }: { className?: string }) {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  if (!imgFailed) {
+    return (
+      <img
+        src="/logos/se.png"
+        alt="Department of Software Engineering"
+        onError={() => setImgFailed(true)}
+        className={`${className} object-contain`}
+      />
+    );
+  }
+
+  return (
+    <svg viewBox="0 0 64 64" className="h-7 w-7 shrink-0" aria-hidden="true">
+      <polygon points="32,4 60,32 32,60 4,32" fill="#102a4c" />
+      <polygon points="32,4 60,32 32,60" fill="#1474b8" />
+      <path d="M46 14 L52 14 L52 20" fill="none" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="46" cy="14" r="1.8" fill="#38bdf8" />
+      <text
+        x="32"
+        y="40"
+        textAnchor="middle"
+        fontFamily="Inter, sans-serif"
+        fontWeight="900"
+        fontSize="24"
+        fill="#f8fafc"
+        letterSpacing="-1"
+      >
+        SE
+      </text>
+    </svg>
+  );
+}
+
+export function AppFooter({ compact = false }: { compact?: boolean }) {
+  return (
+    <footer className="border-t border-slate-200/80 bg-white/70 px-5 py-4 backdrop-blur-sm dark:border-slate-800/80 dark:bg-[#070d1f]/70 sm:px-7 lg:px-9">
+      <div className={`mx-auto flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center ${compact ? "max-w-7xl" : "max-w-[1500px]"}`}>
+        <div className="flex items-center gap-2.5 text-xs text-slate-600 dark:text-slate-300">
+          <SeLogoMark className="h-7 w-auto shrink-0" />
+          <span>
+            Initiated by <strong className="font-semibold text-slate-900 dark:text-white">Department of Software Engineering</strong>
+          </span>
+        </div>
+        <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+          <TinyBlocksLogoMark className="h-5 w-5 shrink-0" />
+          <span>
+            Developed by <strong className="font-semibold text-slate-900 dark:text-white">TinyBlocks</strong>
+          </span>
+        </div>
+      </div>
+    </footer>
   );
 }
 
@@ -65,24 +123,7 @@ export function PartnerLogos({ inverse = false }: { inverse?: boolean }) {
             : "border-slate-200/80 bg-white text-slate-800 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
         }`}
       >
-        <svg viewBox="0 0 64 64" className="h-7 w-7 shrink-0" aria-hidden="true">
-          <polygon points="32,4 60,32 32,60 4,32" fill="#102a4c" />
-          <polygon points="32,4 60,32 32,60" fill="#1474b8" />
-          <path d="M46 14 L52 14 L52 20" fill="none" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" />
-          <circle cx="46" cy="14" r="1.8" fill="#38bdf8" />
-          <text
-            x="32"
-            y="40"
-            textAnchor="middle"
-            fontFamily="Inter, sans-serif"
-            fontWeight="900"
-            fontSize="24"
-            fill="#f8fafc"
-            letterSpacing="-1"
-          >
-            SE
-          </text>
-        </svg>
+        <SeLogoMark className="h-7 w-auto shrink-0" />
         <span className="text-xs font-bold tracking-tight">Software Engineering</span>
       </div>
 
@@ -124,6 +165,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const { user, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
+  const location = useLocation();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -224,6 +266,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     month: "short",
     day: "numeric"
   }).format(new Date());
+
+  const pageTitle = (() => {
+    const p = location.pathname;
+    if (p.startsWith("/admin/prompt-assessments")) return "AI Prompt Engineering Assessment";
+    if (p.startsWith("/admin/results")) return "Student Performance";
+    if (p.startsWith("/admin")) return "Administration";
+    if (p.startsWith("/prompt-assessments")) return "Prompt Assessments";
+    if (p.startsWith("/examinations")) return "Mock Examination";
+    if (p.startsWith("/practice")) return "Practice";
+    return "Dashboard";
+  })();
 
   const primaryLinks = links.filter((l) => l.group === "Primary");
   const managementLinks = links.filter((l) => l.group === "Management");
@@ -380,7 +433,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </AnimatePresence>
 
       {/* Main content area */}
-      <main className={`min-h-screen transition-all duration-200 ${collapsed ? "lg:pl-[5.25rem]" : "lg:pl-[17rem]"}`}>
+      <main className={`flex min-h-screen flex-col transition-all duration-200 ${collapsed ? "lg:pl-[5.25rem]" : "lg:pl-[17rem]"}`}>
         <header className="sticky top-0 z-20 flex h-[4.5rem] items-center justify-between gap-3 border-b border-slate-200/80 bg-white/85 px-4 backdrop-blur-md dark:border-slate-800/80 dark:bg-[#070d1f]/85 sm:px-7 lg:px-9">
           <div className="flex items-center gap-3 lg:hidden">
             <button
@@ -396,11 +449,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
           <div className="hidden items-center gap-3 lg:flex">
             <div>
+              <div className="flex items-center gap-1.5 text-xs font-medium text-slate-400">
+                <span>NSCT PRO</span>
+                <ChevronRight size={12} />
+                <span className="font-semibold text-indigo-600 dark:text-indigo-400">{pageTitle}</span>
+              </div>
               <p className="text-sm font-bold text-slate-900 dark:text-white">
-                Welcome back, {firstName}
-              </p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                {formattedDate} · {isAdmin ? "Administration workspace" : "Learning workspace"}
+                Welcome back, {firstName} <span className="ml-1 text-xs font-normal text-slate-500 dark:text-slate-400">· {formattedDate}</span>
               </p>
             </div>
           </div>
@@ -539,7 +594,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           ))}
         </nav>
 
-        <div className="mx-auto w-full max-w-[1500px] p-5 sm:p-7 lg:p-9">{children}</div>
+        <div className="mx-auto w-full max-w-[1500px] flex-1 p-5 sm:p-7 lg:p-9">{children}</div>
+        <AppFooter />
       </main>
 
       {/* Global quick-search modal */}

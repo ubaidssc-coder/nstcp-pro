@@ -13,6 +13,7 @@ import { PromptResultPage } from "./pages/PromptResultPage";
 import { hasAdminRole, type User } from "./api";
 import { showSuccessAlert } from "./feedback";
 import { ThemeProvider } from "./ThemeContext";
+import { TinyBlocksPreloader } from "./components/TinyBlocksPreloader";
 
 type AuthContextValue = {
   user: User | null;
@@ -67,6 +68,7 @@ export default function App() {
 
   return (
     <ThemeProvider>
+      <TinyBlocksPreloader />
       <AuthContext.Provider value={{ user, setAuth, logout }}>
         <Routes>
           <Route path="/" element={<LandingPage />} />

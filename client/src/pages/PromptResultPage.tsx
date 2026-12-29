@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, CheckCircle2, LoaderCircle, Sparkles, Wand2 } from "lucide-react";
+import { PolarAngleAxis, PolarGrid, Radar, RadarChart, ResponsiveContainer, Tooltip } from "recharts";
 import { api, getApiErrorMessage } from "../api";
 import { AppShell } from "../components/Shell";
 import { PageTransition, ProgressRing, StatusPill } from "../components/ui";
@@ -164,9 +165,29 @@ export function PromptResultPage() {
             )}
           </section>
 
-          {/* Six-Dimension Breakdown */}
+          {/* Six-Dimension Breakdown + Radar Chart */}
           {Array.isArray(ev?.dimensions) && (
             <section className="space-y-4">
+              <div className="card p-5 sm:p-6">
+                <h2 className="text-base font-bold text-[#12223d] dark:text-white">Six-Dimension Performance Profile</h2>
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Percentage mastery across each prompt engineering rubric dimension</p>
+                <div className="mt-4 h-72">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <RadarChart
+                      data={ev.dimensions.map((d) => ({
+                        subject: d.name.replace(" & Justification", "").replace(" & Usage", ""),
+                        percentage: d.maximum_marks ? Math.round((d.awarded_marks / d.maximum_marks) * 100) : 0
+                      }))}
+                    >
+                      <PolarGrid stroke="#94a3b8" strokeOpacity={0.3} />
+                      <PolarAngleAxis dataKey="subject" tick={{ fill: "#64748b", fontSize: 11 }} />
+                      <Tooltip formatter={(val) => [`${val}%`, "Mastery"]} />
+                      <Radar name="Score" dataKey="percentage" stroke="#4f46e5" fill="#4f46e5" fillOpacity={0.35} />
+                    </RadarChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+
               <h2 className="text-lg font-bold text-[#12223d] dark:text-white">Six-Dimension Rubric Breakdown</h2>
               <div className="grid gap-4 md:grid-cols-2">
                 {ev.dimensions.map((dim) => {
