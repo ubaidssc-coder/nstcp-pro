@@ -1105,11 +1105,13 @@ app.post("/api/examinations/:examinationId/start", authenticate, authorize("STUD
       selectedQuestionIds.push(...shuffle(available.map((question) => question.id)).slice(0, subject.questionCount));
     }
 
+    const randomizedQuestionIds = shuffle(selectedQuestionIds);
+
     const token = (req as AuthedRequest).user;
     const profile = await prisma.studentProfile.findUnique({ where: { userId: token.id }, select: { id: true } });
     if (!profile) return res.status(404).json({ error: "Student profile not found" });
     const questions = await prisma.question.findMany({
-      where: { id: { in: selectedQuestionIds } },
+      where: { id: { in: randomizedQuestionIds } },
       include: {
         subject: { select: { name: true } },
         topic: { select: { name: true } },
@@ -1117,11 +1119,11 @@ app.post("/api/examinations/:examinationId/start", authenticate, authorize("STUD
       }
     });
     const questionsById = new Map(questions.map((question) => [question.id, question]));
-    const orderedQuestions = selectedQuestionIds.flatMap((id) => {
+    const orderedQuestions = randomizedQuestionIds.flatMap((id) => {
       const question = questionsById.get(id);
       return question ? [question] : [];
     });
-    if (orderedQuestions.length !== selectedQuestionIds.length) {
+    if (orderedQuestions.length !== randomizedQuestionIds.length) {
       return res.status(409).json({ error: "Some examination questions are no longer available" });
     }
 
@@ -1129,7 +1131,7 @@ app.post("/api/examinations/:examinationId/start", authenticate, authorize("STUD
       data: {
         profileId: profile.id,
         examinationId: examination.id,
-        answers: { create: selectedQuestionIds.map((questionId) => ({ questionId })) }
+        answers: { create: randomizedQuestionIds.map((questionId) => ({ questionId })) }
       }
     });
     res.status(201).json({

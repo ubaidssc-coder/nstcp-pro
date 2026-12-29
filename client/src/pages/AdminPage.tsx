@@ -202,8 +202,15 @@ export function AdminPage() {
       }
     }
     if (nextAction === "blueprint") {
-      const available = catalog?.subjects.find((subject) => subject.publishedQuestionCount > 0);
-      setBlueprintRows([{ subjectId: available?.id || "", questionCount: available ? String(Math.min(10, available.publishedQuestionCount)) : "1" }]);
+      const availableSubjects = catalog?.subjects.filter((subject) => subject.publishedQuestionCount > 0) || [];
+      setBlueprintRows(
+        availableSubjects.length
+          ? availableSubjects.map((subject) => ({
+              subjectId: subject.id,
+              questionCount: String(Math.min(10, subject.publishedQuestionCount))
+            }))
+          : [{ subjectId: "", questionCount: "1" }]
+      );
     }
     if (nextAction === "publish") {
       setExaminationId(catalog?.examinations.find((exam) => !exam.published)?.id || "");
@@ -819,12 +826,42 @@ export function AdminPage() {
           <FormField id="exam-title" label="Examination title"><input id="exam-title" className="input" value={examinationTitle} onChange={(event) => setExaminationTitle(event.target.value)} minLength={3} maxLength={120} required autoFocus /></FormField>
           <FormField id="exam-description" label="Description (optional)"><textarea id="exam-description" className="input min-h-20 resize-y" value={examinationDescription} onChange={(event) => setExaminationDescription(event.target.value)} maxLength={1000} /></FormField>
           <FormField id="exam-duration" label="Duration (minutes)"><input id="exam-duration" className="input" type="number" min={1} max={300} value={durationMinutes} onChange={(event) => setDurationMinutes(event.target.value)} required /></FormField>
-          <div><div className="mb-2 flex items-center justify-between"><p className="text-sm font-semibold text-slate-700">Subject allocation</p><button type="button" disabled={!catalog?.subjects.some((subject) => subject.publishedQuestionCount > 0) || blueprintRows.length >= 30} onClick={addBlueprintRow} className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-700 disabled:text-slate-400"><Plus size={14} /> Add subject</button></div>
-            <div className="space-y-2">{blueprintRows.map((row, index) => <div key={index} className="grid grid-cols-[1fr_6rem_2rem] items-center gap-2">
+          <div>
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+              <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
+                Subject allocation{" "}
+                <span className="ml-1 rounded-full bg-indigo-50 px-2 py-0.5 text-xs font-bold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
+                  {blueprintRows.reduce((sum, row) => sum + (Number(row.questionCount) || 0), 0)} total MCQs
+                </span>
+              </p>
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  disabled={!catalog?.subjects.some((subject) => subject.publishedQuestionCount > 0)}
+                  onClick={() => {
+                    const availableSubjects = catalog?.subjects.filter((subject) => subject.publishedQuestionCount > 0) || [];
+                    if (availableSubjects.length) {
+                      setBlueprintRows(
+                        availableSubjects.map((subject) => ({
+                          subjectId: subject.id,
+                          questionCount: String(Math.min(10, subject.publishedQuestionCount))
+                        }))
+                      );
+                    }
+                  }}
+                  className="text-xs font-semibold text-slate-600 hover:text-indigo-700 disabled:text-slate-400 dark:text-slate-300 dark:hover:text-indigo-300"
+                >
+                  Select all subjects
+                </button>
+                <button type="button" disabled={!catalog?.subjects.some((subject) => subject.publishedQuestionCount > 0) || blueprintRows.length >= 30} onClick={addBlueprintRow} className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-700 disabled:text-slate-400 dark:text-indigo-400"><Plus size={14} /> Add subject</button>
+              </div>
+            </div>
+            <div className="max-h-56 space-y-2 overflow-y-auto pr-1">{blueprintRows.map((row, index) => <div key={index} className="grid grid-cols-[1fr_6rem_2rem] items-center gap-2">
               <select className="input !px-3 !py-2.5 text-xs" value={row.subjectId} onChange={(event) => updateBlueprintRow(index, { subjectId: event.target.value })} required><option value="">Choose subject</option>{catalog?.subjects.filter((subject) => subject.publishedQuestionCount > 0 && (!blueprintRows.some((item, rowIndex) => rowIndex !== index && item.subjectId === subject.id) || subject.id === row.subjectId)).map((subject) => <option key={subject.id} value={subject.id}>{subject.name} ({subject.publishedQuestionCount} available)</option>)}</select>
               <input className="input !px-3 !py-2.5 text-xs" type="number" min={1} max={catalog?.subjects.find((subject) => subject.id === row.subjectId)?.publishedQuestionCount || 100} value={row.questionCount} onChange={(event) => updateBlueprintRow(index, { questionCount: event.target.value })} aria-label={`Question count for subject ${index + 1}`} required />
               <button type="button" disabled={blueprintRows.length === 1} onClick={() => setBlueprintRows((rows) => rows.filter((_, rowIndex) => rowIndex !== index))} aria-label={`Remove subject ${index + 1}`} className="rounded-lg p-2 text-slate-400 hover:bg-red-50 hover:text-red-600 disabled:opacity-30"><X size={16} /></button>
             </div>)}</div>
+            <FieldHint>Each student receives a randomized set of MCQs from the selected subjects and counts when starting the examination.</FieldHint>
             {!catalog?.subjects.some((subject) => subject.publishedQuestionCount > 0) && <FieldHint>No subjects have published questions yet. Verify and publish questions before configuring an examination.</FieldHint>}
           </div>
           <DialogActions busy={busy} submitLabel="Save blueprint" disabled={!catalog?.subjects.some((subject) => subject.publishedQuestionCount > 0)} onCancel={() => setAction(null)} />
