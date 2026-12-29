@@ -95,12 +95,15 @@ export function PartnerLogos({ inverse = false }: { inverse?: boolean }) {
         }`}
       >
         {!tinyBlocksError ? (
-          <img
-            src="/logos/tinyblocks.png"
-            alt="TinyBlocks"
-            className="h-7 w-auto object-contain"
-            onError={() => setTinyBlocksError(true)}
-          />
+          <span className="inline-flex items-center gap-2 text-xs font-bold tracking-tight">
+            <img
+              src="/logos/tinyblocks.jpg"
+              alt="TinyBlocks"
+              className="h-7 w-7 rounded-lg object-cover"
+              onError={() => setTinyBlocksError(true)}
+            />
+            TinyBlocks
+          </span>
         ) : (
           <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-tight">
             <svg viewBox="0 0 24 24" className="h-5 w-5 text-indigo-500" fill="currentColor" aria-hidden="true">
