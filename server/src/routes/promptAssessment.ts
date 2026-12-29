@@ -451,6 +451,7 @@ export function createPromptAssessmentRouter({
         });
       }
       const user = (req as AuthedRequest).user;
+      const creator = await prisma.user.findUnique({ where: { id: user.id }, select: { id: true } });
       const saved = await prisma.promptScenario.create({
         data: {
           ...generated,
@@ -458,7 +459,7 @@ export function createPromptAssessmentRouter({
           difficulty: parsed.data.difficulty,
           aiGenerated: true,
           status: PromptScenarioStatus.DRAFT,
-          createdById: user.id
+          createdById: creator?.id ?? null
         }
       });
       res.status(201).json(saved);

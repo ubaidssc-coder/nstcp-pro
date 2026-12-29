@@ -9,11 +9,15 @@ import {
 const GROQ_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions";
 
 export function isGroqConfigured(): boolean {
-  return Boolean(process.env.GROQ_API_KEY?.trim());
+  return Boolean(getCleanGroqKey());
+}
+
+function getCleanGroqKey(): string {
+  return (process.env.GROQ_API_KEY || "").trim().replace(/^["']|["']$/g, "");
 }
 
 export function getGroqModel(): string {
-  return process.env.GROQ_MODEL?.trim() || "llama-3.3-70b-versatile";
+  return (process.env.GROQ_MODEL || "").trim().replace(/^["']|["']$/g, "") || "llama-3.3-70b-versatile";
 }
 
 async function callGroqJson(
@@ -21,7 +25,7 @@ async function callGroqJson(
   userPrompt: string,
   options: { temperature?: number; maxTokens?: number } = {}
 ): Promise<{ parsed: unknown; model: string }> {
-  const apiKey = process.env.GROQ_API_KEY?.trim();
+  const apiKey = getCleanGroqKey();
   if (!apiKey) {
     throw Object.assign(new Error("GROQ_API_KEY is not configured on the server"), { statusCode: 503 });
   }
@@ -66,7 +70,7 @@ async function callGroqJson(
 
       if (!response.ok) {
         const bodyText = await response.text().catch(() => "");
-        throw new Error(`Groq API error (${response.status}): ${bodyText.slice(0, 300)}`);
+        throw Object.assign(new Error(`Groq API error (${response.status}): ${bodyText.slice(0, 300)}`), { statusCode: 502 });
       }
 
       const payload = (await response.json()) as {
@@ -74,15 +78,23 @@ async function callGroqJson(
       };
       const content = payload.choices?.[0]?.message?.content;
       if (!content) {
-        throw new Error("Groq API returned an empty completion");
+        throw Object.assign(new Error("Groq API returned an empty completion"), { statusCode: 502 });
       }
-      return { parsed: JSON.parse(content), model };
+      const cleaned = content.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+      try {
+        return { parsed: JSON.parse(cleaned), model };
+      } catch {
+        throw Object.assign(new Error("Groq API returned invalid JSON"), { statusCode: 502 });
+      }
     } catch (error) {
       clearTimeout(timeout);
       lastError = error instanceof Error ? error : new Error("Unknown Groq API error");
       if (attempt < maxAttempts && (lastError.name === "AbortError" || /transient|fetch|network/i.test(lastError.message))) {
         await new Promise((r) => setTimeout(r, 700 * attempt));
         continue;
+      }
+      if (!("statusCode" in lastError)) {
+        throw Object.assign(lastError, { statusCode: 502 });
       }
       throw lastError;
     }
@@ -137,16 +149,23 @@ ${input.submittedPrompt}
   return { evaluation, model };
 }
 
+const coerceTextField = z.preprocess((val) => {
+  if (typeof val === "string") return val;
+  if (Array.isArray(val)) return val.map((item) => (typeof item === "string" ? item : JSON.stringify(item))).join("\n");
+  if (val && typeof val === "object") return Object.entries(val).map(([k, v]) => `${k}: ${String(v)}`).join("\n");
+  return "";
+}, z.string());
+
 const generatedScenarioSchema = z.object({
-  title: z.string().min(5),
-  problemDescription: z.string().min(20),
-  backgroundInfo: z.string().default(""),
-  realWorldContext: z.string().default(""),
-  stakeholders: z.string().default(""),
-  availableData: z.string().default(""),
-  constraints: z.string().default(""),
-  expectedChallenges: z.string().default(""),
-  evaluationExpectations: z.string().default("")
+  title: coerceTextField.pipe(z.string().min(3)),
+  problemDescription: coerceTextField.pipe(z.string().min(10)),
+  backgroundInfo: coerceTextField.default(""),
+  realWorldContext: coerceTextField.default(""),
+  stakeholders: coerceTextField.default(""),
+  availableData: coerceTextField.default(""),
+  constraints: coerceTextField.default(""),
+  expectedChallenges: coerceTextField.default(""),
+  evaluationExpectations: coerceTextField.default("")
 });
 
 export async function generateScenarioWithGroq(input: {
@@ -177,15 +196,18 @@ Assessment Duration: ${input.durationMinutes} minutes`;
   const { parsed } = await callGroqJson(systemPrompt, userPrompt, { temperature: 0.65, maxTokens: 1800 });
   const validated = generatedScenarioSchema.safeParse(parsed);
   if (!validated.success) {
-    throw new Error("Groq returned an incomplete scenario structure");
+    throw Object.assign(
+      new Error(`Groq returned an incomplete scenario structure: ${validated.error.issues[0]?.path.join(".") || "unknown"}`),
+      { statusCode: 502 }
+    );
   }
   return validated.data;
 }
 
 const improvementSchema = z.object({
   identifiedWeaknesses: z.array(z.string()).default([]),
-  improvedPrompt: z.string().min(10),
-  explanationOfImprovements: z.string().min(10)
+  improvedPrompt: coerceTextField.pipe(z.string().min(10)),
+  explanationOfImprovements: coerceTextField.pipe(z.string().min(10))
 });
 
 export async function generatePromptImprovementWithGroq(input: {
