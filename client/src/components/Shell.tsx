@@ -25,12 +25,13 @@ export function Brand({ inverse = false, compact = false }: { inverse?: boolean;
 }
 
 export function PartnerLogos({ inverse = false }: { inverse?: boolean }) {
+  const [stmuSrc, setStmuSrc] = useState("/logos/stmu.png");
   const [stmuError, setStmuError] = useState(false);
   const [tinyBlocksError, setTinyBlocksError] = useState(false);
 
   return (
     <div className="flex flex-wrap items-center gap-4">
-      {/* STMU Logo from stmu.edu.pk */}
+      {/* STMU Logo */}
       <div
         className={`flex items-center gap-2 rounded-xl border px-3 py-1.5 ${
           inverse
@@ -40,10 +41,16 @@ export function PartnerLogos({ inverse = false }: { inverse?: boolean }) {
       >
         {!stmuError ? (
           <img
-            src="https://stmu.edu.pk/wp-content/uploads/2025/11/STMU-Signature-scaled.png"
+            src={stmuSrc}
             alt="Shifa Tameer-e-Millat University"
             className="h-7 w-auto object-contain"
-            onError={() => setStmuError(true)}
+            onError={() => {
+              if (stmuSrc === "/logos/stmu.png") {
+                setStmuSrc("https://stmu.edu.pk/wp-content/uploads/2025/11/STMU-Signature-scaled.png");
+              } else {
+                setStmuError(true);
+              }
+            }}
           />
         ) : (
           <span className="text-xs font-bold tracking-wide text-[#0b1739]">STMU</span>
