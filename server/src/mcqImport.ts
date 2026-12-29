@@ -24,7 +24,6 @@ export function parseMcqText(content: string): ImportedMcq[] {
   }
   if (current) blocks.push(current);
   if (!blocks.length) throw new Error("The selected file contains no questions");
-  if (blocks.length > 500) throw new Error("Import at most 500 questions at a time");
 
   return blocks.map((block) => {
     const optionRows: Array<{ label: string; text: string; isCorrect: boolean }> = [];
