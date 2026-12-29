@@ -20,8 +20,8 @@ const serverEnvPath = resolve(serverDirectory, ".env");
 const projectEnvPath = resolve(serverDirectory, "..", ".env");
 dotenv.config({ path: existsSync(serverEnvPath) ? serverEnvPath : projectEnvPath });
 
-if (!process.env.DATABASE_URL && process.env.POSTGRES_PRISMA_URL) {
-  process.env.DATABASE_URL = process.env.POSTGRES_PRISMA_URL;
+if (!process.env.DATABASE_URL && (process.env.POSTGRES_PRISMA_URL || process.env.POSTGRES_URL)) {
+  process.env.DATABASE_URL = process.env.POSTGRES_PRISMA_URL || process.env.POSTGRES_URL;
 }
 if (!process.env.DATABASE_URL_UNPOOLED) {
   process.env.DATABASE_URL_UNPOOLED =
