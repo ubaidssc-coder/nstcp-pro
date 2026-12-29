@@ -17,7 +17,36 @@ function getCleanGroqKey(): string {
 }
 
 export function getGroqModel(): string {
-  return (process.env.GROQ_MODEL || "").trim().replace(/^["']|["']$/g, "") || "llama-3.3-70b-versatile";
+  return (process.env.GROQ_MODEL || "").trim().replace(/^["']|["']$/g, "") || "llama-3.1-8b-instant";
+}
+
+const PREFERRED_MODELS = [
+  "llama-3.3-70b-versatile",
+  "openai/gpt-oss-120b",
+  "llama-3.1-70b-versatile",
+  "qwen/qwen3-32b",
+  "openai/gpt-oss-20b",
+  "llama-3.1-8b-instant",
+  "gemma2-9b-it"
+];
+
+async function discoverAvailableGroqModel(apiKey: string): Promise<string | null> {
+  try {
+    const res = await fetch("https://api.groq.com/openai/v1/models", {
+      headers: { Authorization: `Bearer ${apiKey}` }
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as { data?: Array<{ id?: string }> };
+    const ids = (data.data || [])
+      .map((m) => m.id || "")
+      .filter((id) => id && !/whisper|tts|guard|safeguard|embed/i.test(id));
+    for (const preferred of PREFERRED_MODELS) {
+      if (ids.includes(preferred)) return preferred;
+    }
+    return ids[0] || null;
+  } catch {
+    return null;
+  }
 }
 
 async function callGroqJson(
@@ -30,7 +59,8 @@ async function callGroqJson(
     throw Object.assign(new Error("GROQ_API_KEY is not configured on the server"), { statusCode: 503 });
   }
 
-  const model = getGroqModel();
+  let model = getGroqModel();
+  let triedFallbackModel = false;
   const maxAttempts = 3;
   let lastError: Error | null = null;
 
@@ -57,6 +87,20 @@ async function callGroqJson(
         signal: controller.signal
       });
       clearTimeout(timeout);
+
+      if (response.status === 404 && !triedFallbackModel) {
+        const bodyText = await response.text().catch(() => "");
+        if (/model_not_found/i.test(bodyText)) {
+          const discovered = await discoverAvailableGroqModel(apiKey);
+          if (discovered && discovered !== model) {
+            model = discovered;
+            triedFallbackModel = true;
+            attempt--;
+            continue;
+          }
+        }
+        throw Object.assign(new Error(`Groq API error (404): ${bodyText.slice(0, 300)}`), { statusCode: 502 });
+      }
 
       if (response.status === 429 || response.status >= 500) {
         const bodyText = await response.text().catch(() => "");
