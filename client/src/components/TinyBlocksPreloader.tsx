@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 export function TinyBlocksLogoMark({ className = "h-12 w-12" }: { className?: string }) {
@@ -36,27 +37,29 @@ export function TinyBlocksLogoMark({ className = "h-12 w-12" }: { className?: st
 }
 
 export function TinyBlocksPreloader({ onComplete }: { onComplete?: () => void }) {
+  const { pathname } = useLocation();
   const [visible, setVisible] = useState(true);
   const prefersReduced = useReducedMotion();
 
   useEffect(() => {
-    let rafId = 0;
-    rafId = requestAnimationFrame(() => {
-      const timer = window.setTimeout(() => {
+    setVisible(true);
+    let timer = 0;
+    const rafId = requestAnimationFrame(() => {
+      timer = window.setTimeout(() => {
         setVisible(false);
         onComplete?.();
-      }, prefersReduced ? 120 : 650);
-      return () => window.clearTimeout(timer);
+      }, prefersReduced ? 120 : 520);
     });
     const failsafe = window.setTimeout(() => {
       setVisible(false);
       onComplete?.();
-    }, 1800);
+    }, 1500);
     return () => {
       cancelAnimationFrame(rafId);
+      if (timer) window.clearTimeout(timer);
       window.clearTimeout(failsafe);
     };
-  }, [onComplete, prefersReduced]);
+  }, [pathname, onComplete, prefersReduced]);
 
   return (
     <AnimatePresence>
