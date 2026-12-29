@@ -6,7 +6,7 @@ import {
   Trash2, Upload, Users, X
 } from "lucide-react";
 import { api } from "../api";
-import { AppShell } from "../components/Shell";
+import { AppShell, PartnerLogos } from "../components/Shell";
 import { AnimatedNumber, PageTransition } from "../components/ui";
 import { confirmAction, showSuccessAlert } from "../feedback";
 
@@ -632,6 +632,9 @@ export function AdminPage() {
         <div className="relative flex flex-wrap items-end justify-between gap-5">
           <div><p className="text-xs font-bold uppercase tracking-[.18em] text-indigo-200">Platform overview</p><h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Administration</h1><p className="mt-2 max-w-xl text-sm leading-6 text-slate-300">A live view of student enrollment, learning activity, and content operations.</p></div>
           <span className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white/90 backdrop-blur"><ShieldCheck size={16} className="text-emerald-300" /> Admin workspace</span>
+        </div>
+        <div className="relative mt-5 border-t border-white/10 pt-4">
+          <PartnerLogos inverse />
         </div>
       </div>
       {pageError && <div role="alert" className="mt-5 rounded-xl border border-red-100 bg-red-50 p-4 text-sm text-red-700">{pageError}</div>}

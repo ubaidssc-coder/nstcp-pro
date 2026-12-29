@@ -8,7 +8,7 @@ import {
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { api, getApiErrorMessage } from "../api";
 import { useAuth } from "../App";
-import { AppShell } from "../components/Shell";
+import { AppShell, PartnerLogos } from "../components/Shell";
 import { AnimatedNumber, PageTransition, ProgressRing, StatusPill } from "../components/ui";
 
 type DashboardData = {
@@ -85,6 +85,9 @@ export function DashboardPage() {
                 <Link to="/practice" className="button-primary !rounded-xl !px-5 !py-3">
                   Continue practice <ArrowRight size={16} />
                 </Link>
+              </div>
+              <div className="relative mt-5 border-t border-white/10 pt-4">
+                <PartnerLogos inverse />
               </div>
             </section>
 
