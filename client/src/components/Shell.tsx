@@ -437,30 +437,27 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Main content area */}
       <main className={`flex min-h-screen flex-col transition-all duration-200 ${collapsed ? "lg:pl-[5.25rem]" : "lg:pl-[17rem]"}`}>
-        <header className="sticky top-0 z-20 flex h-[4.5rem] items-center justify-between gap-3 border-b border-slate-200/80 bg-white/85 px-4 backdrop-blur-md dark:border-slate-800/80 dark:bg-[#070d1f]/85 sm:px-7 lg:px-9">
+        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-slate-200/80 bg-white/90 px-4 backdrop-blur-md dark:border-slate-800/80 dark:bg-[#070d1f]/90 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3 lg:hidden">
             <button
               type="button"
               onClick={() => setMobileDrawerOpen(true)}
               aria-label="Open navigation menu"
-              className="rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
             >
               <Menu size={18} />
             </button>
             <Brand />
           </div>
 
-          <div className="hidden items-center gap-3 lg:flex">
-            <div>
-              <div className="flex items-center gap-1.5 text-xs font-medium text-slate-400">
-                <span>NSCT PRO</span>
-                <ChevronRight size={12} />
-                <span className="font-semibold text-indigo-600 dark:text-indigo-400">{pageTitle}</span>
-              </div>
-              <p className="text-sm font-bold text-slate-900 dark:text-white">
-                Welcome back, {firstName} <span className="ml-1 text-xs font-normal text-slate-500 dark:text-slate-400">· {formattedDate}</span>
-              </p>
+          <div className="hidden items-center gap-2.5 lg:flex">
+            <div className="flex items-center gap-1.5 text-xs font-medium text-slate-400">
+              <span>NSCT PRO</span>
+              <ChevronRight size={12} />
+              <span className="font-semibold text-slate-900 dark:text-white">{pageTitle}</span>
             </div>
+            <span className="text-slate-300 dark:text-slate-700">·</span>
+            <span className="text-xs text-slate-500 dark:text-slate-400">{formattedDate}</span>
           </div>
 
           <div className="ml-auto flex items-center gap-2 sm:gap-3">
