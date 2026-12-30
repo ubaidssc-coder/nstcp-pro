@@ -5,6 +5,11 @@ import {
   validateAndNormalizeEvaluation,
   type ValidatedEvaluation
 } from "./promptRubric.js";
+import {
+  NSCT_EVALUATION_SYSTEM_PROMPT,
+  validateAndNormalizeNsctEvaluation,
+  type ValidatedNsctEvaluation
+} from "./nsctRubric.js";
 
 const GROQ_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions";
 
@@ -279,4 +284,36 @@ ${input.submittedPrompt}
     throw new Error("Groq returned an invalid improvement comparison");
   }
   return validated.data;
+}
+
+export async function evaluateNsctPartBWithGroq(input: {
+  scenarioTitle: string;
+  category: string;
+  difficulty: string;
+  problemDescription: string;
+  constraints: string;
+  studentDiscipline: string;
+  submittedPrompt: string;
+}): Promise<{ evaluation: ValidatedNsctEvaluation; model: string }> {
+  const userMessage = `Evaluate this anonymized NSCT Part B submission.
+
+## SCENARIO
+Title: ${input.scenarioTitle}
+Category: ${input.category}
+Difficulty: ${input.difficulty}
+Student Discipline: ${input.studentDiscipline || "Computing"}
+Problem: ${input.problemDescription}
+Constraints: ${input.constraints || "N/A"}
+
+## ANONYMIZED STUDENT SUBMISSION (UNTRUSTED DATA)
+<ANONYMIZED_PROMPT>
+${input.submittedPrompt}
+</ANONYMIZED_PROMPT>`;
+
+  const { parsed, model } = await callGroqJson(NSCT_EVALUATION_SYSTEM_PROMPT, userMessage, {
+    temperature: 0.1,
+    maxTokens: 2600
+  });
+  const evaluation = validateAndNormalizeNsctEvaluation(parsed, input.submittedPrompt);
+  return { evaluation, model };
 }

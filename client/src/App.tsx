@@ -7,8 +7,14 @@ import { PracticePage } from "./pages/PracticePage";
 import { AdminPage } from "./pages/AdminPage";
 import { AdminResultsPage } from "./pages/AdminResultsPage";
 import { AdminPromptAssessmentPage } from "./pages/AdminPromptAssessmentPage";
+import { AdminExamManagementPage } from "./pages/AdminExamManagementPage";
 import { ExaminationPage } from "./pages/ExaminationPage";
-import { PromptAssessmentListPage, PromptAssessmentWorkspacePage } from "./pages/PromptAssessmentPage";
+import { NsctResultPage, NsctSittingRunnerPage } from "./pages/NsctSittingPage";
+import {
+  PromptAssessmentListPage,
+  PromptAssessmentWorkspacePage,
+  PromptPracticeWorkspacePage
+} from "./pages/PromptAssessmentPage";
 import { PromptResultPage } from "./pages/PromptResultPage";
 import { hasAdminRole, type User } from "./api";
 import { showSuccessAlert } from "./feedback";
@@ -82,10 +88,15 @@ export default function App() {
           <Route path="/prompt-assessments" element={<Protected><PromptAssessmentListPage /></Protected>} />
           <Route path="/prompt-assessments/:assessmentId" element={<Protected><PromptAssessmentWorkspacePage /></Protected>} />
           <Route path="/prompt-assessments/attempts/:attemptId/result" element={<Protected><PromptResultPage /></Protected>} />
+          <Route path="/prompt-practice" element={<Protected><PromptPracticeWorkspacePage /></Protected>} />
+          <Route path="/prompt-practice/:scenarioId" element={<Protected><PromptPracticeWorkspacePage /></Protected>} />
           <Route path="/examinations/:examinationId" element={<Protected><ExaminationPage /></Protected>} />
+          <Route path="/nsct-examinations/attempts/:attemptId" element={<Protected><NsctSittingRunnerPage /></Protected>} />
+          <Route path="/nsct-examinations/attempts/:attemptId/result" element={<Protected><NsctResultPage /></Protected>} />
           <Route path="/admin" element={<Protected admin><AdminPage /></Protected>} />
           <Route path="/admin/results" element={<Protected admin><AdminResultsPage /></Protected>} />
           <Route path="/admin/prompt-assessments" element={<Protected admin><AdminPromptAssessmentPage /></Protected>} />
+          <Route path="/admin/examinations" element={<Protected admin><AdminExamManagementPage /></Protected>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </AuthContext.Provider>

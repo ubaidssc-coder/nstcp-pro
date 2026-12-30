@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   ArrowRight, Award, BookOpenCheck, CheckCircle2, Clock3,
@@ -33,9 +33,35 @@ type DashboardData = {
   weakTopics: string[];
 };
 
+type PracticeScenarioSummary = {
+  id: string;
+  title: string;
+  category: string;
+  difficulty: string;
+  problemDescription: string;
+};
+
+type NsctExamCard = {
+  examinationId: string;
+  title: string;
+  code: string;
+  sittingType: string;
+  startTime: string;
+  totalDurationMin: number;
+  partADurationMin: number;
+  partBDurationMin: number;
+  eligible: boolean;
+  registered: boolean;
+  studentStatus: string;
+  attemptId: string | null;
+};
+
 export function DashboardPage() {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const [data, setData] = useState<DashboardData | null>(null);
+  const [practiceScenarios, setPracticeScenarios] = useState<PracticeScenarioSummary[]>([]);
+  const [nsctExams, setNsctExams] = useState<NsctExamCard[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [nowMs, setNowMs] = useState(() => Date.now());
@@ -46,7 +72,38 @@ export function DashboardPage() {
       .then(({ data }) => setData(data))
       .catch((error) => setError(getApiErrorMessage(error, "Unable to load dashboard")))
       .finally(() => setLoading(false));
+    api
+      .get<PracticeScenarioSummary[]>("/prompt-scenarios/practice")
+      .then((res) => {
+        if (Array.isArray(res?.data)) setPracticeScenarios(res.data);
+      })
+      .catch(() => {});
+    api
+      .get<{ examinations: NsctExamCard[] }>("/nsct-examinations")
+      .then((res) => {
+        if (Array.isArray(res?.data?.examinations)) setNsctExams(res.data.examinations);
+      })
+      .catch(() => {});
   }, []);
+
+  const registerForNsct = async (examId: string) => {
+    try {
+      await api.post(`/nsct-examinations/${examId}/register`);
+      const { data: refreshed } = await api.get<{ examinations: NsctExamCard[] }>("/nsct-examinations");
+      setNsctExams(refreshed.examinations || []);
+    } catch (err) {
+      setError(getApiErrorMessage(err, "Unable to confirm registration"));
+    }
+  };
+
+  const launchNsct = async (examId: string) => {
+    try {
+      const { data: started } = await api.post<{ attemptId: string }>(`/nsct-examinations/${examId}/start`);
+      navigate(`/nsct-examinations/attempts/${started.attemptId}`);
+    } catch (err) {
+      setError(getApiErrorMessage(err, "Unable to launch NSCT sitting"));
+    }
+  };
 
   useEffect(() => {
     const timer = window.setInterval(() => setNowMs(Date.now()), 5000);
@@ -153,6 +210,118 @@ export function DashboardPage() {
               ) : (
                 <div className="mt-4 rounded-xl border border-dashed border-slate-200 bg-slate-50/60 px-5 py-7 text-center text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900/50 dark:text-slate-400">
                   No mock examinations have been published yet.
+                </div>
+              )}
+            </section>
+
+            {/* My NSCT Examinations */}
+            <section className="card mt-6 p-5 sm:p-6">
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <h2 className="text-base font-bold text-[#12223d] dark:text-white">My NSCT Examinations</h2>
+                  <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                    Official NSCT 150-minute sittings (Part A 120m MCQ + Part B 30m Prompt Writing)
+                  </p>
+                </div>
+                <StatusPill tone="indigo">{nsctExams.length} scheduled</StatusPill>
+              </div>
+              {nsctExams.length ? (
+                <div className="mt-4 grid gap-3 md:grid-cols-2">
+                  {nsctExams.map((ex) => (
+                    <article key={ex.examinationId} className="card-interactive rounded-xl p-4">
+                      <div className="flex flex-wrap items-start justify-between gap-2">
+                        <div>
+                          <h3 className="font-semibold text-[#12223d] dark:text-white">{ex.title}</h3>
+                          <p className="text-xs text-slate-400">{ex.code} · {ex.sittingType === "JANUARY_MAIN" ? "January Main Sitting" : "Second Sitting"}</p>
+                        </div>
+                        <StatusPill tone={ex.studentStatus === "Ready to Start" || ex.studentStatus === "Result Published" ? "emerald" : "indigo"}>
+                          {ex.studentStatus}
+                        </StatusPill>
+                      </div>
+                      <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+                        {new Date(ex.startTime).toLocaleString()} · {ex.totalDurationMin} min ({ex.partADurationMin}m + {ex.partBDurationMin}m)
+                      </p>
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {!ex.registered && ex.eligible && (
+                          <button type="button" onClick={() => void registerForNsct(ex.examinationId)} className="button-primary !rounded-lg !px-3 !py-1.5 text-xs">
+                            Confirm Registration
+                          </button>
+                        )}
+                        {ex.studentStatus === "Ready to Start" && (
+                          <button type="button" onClick={() => void launchNsct(ex.examinationId)} className="button-primary !rounded-lg !px-3 !py-1.5 text-xs">
+                            Start NSCT Sitting
+                          </button>
+                        )}
+                        {ex.studentStatus === "In Progress" && ex.attemptId && (
+                          <Link to={`/nsct-examinations/attempts/${ex.attemptId}`} className="button-primary !rounded-lg !px-3 !py-1.5 text-xs">
+                            Resume Sitting
+                          </Link>
+                        )}
+                        {(ex.studentStatus === "Result Published" || ex.studentStatus === "Evaluation Pending" || ex.studentStatus === "Completed") && ex.attemptId && (
+                          <Link to={`/nsct-examinations/attempts/${ex.attemptId}/result`} className="button-secondary !rounded-lg !px-3 !py-1.5 text-xs">
+                            View Result
+                          </Link>
+                        )}
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              ) : (
+                <div className="mt-4 rounded-xl border border-dashed border-slate-200 bg-slate-50/60 px-5 py-7 text-center text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900/50 dark:text-slate-400">
+                  No official NSCT examination sittings are scheduled for your cohort yet.
+                </div>
+              )}
+            </section>
+
+            {/* AI Prompt Engineering Practice Scenarios */}
+            <section className="card mt-6 p-5 sm:p-6">
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <h2 className="text-base font-bold text-[#12223d] dark:text-white">
+                    AI Prompt Engineering Practice Scenarios
+                  </h2>
+                  <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                    Write prompts for real-world scenarios and get instant 6-dimension Groq LLM evaluation
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <StatusPill tone="cyan">{practiceScenarios.length} scenarios</StatusPill>
+                  <Link
+                    to="/prompt-assessments"
+                    className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 dark:text-indigo-400"
+                  >
+                    Graded assessments →
+                  </Link>
+                </div>
+              </div>
+              {practiceScenarios.length ? (
+                <div className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+                  {practiceScenarios.slice(0, 6).map((scenario) => (
+                    <article key={scenario.id} className="card-interactive flex flex-col justify-between rounded-xl p-4">
+                      <div>
+                        <div className="flex flex-wrap gap-1.5">
+                          <StatusPill tone="indigo">{scenario.category}</StatusPill>
+                          <StatusPill tone="neutral">{scenario.difficulty}</StatusPill>
+                        </div>
+                        <h3 className="mt-3 font-semibold text-[#12223d] dark:text-white">{scenario.title}</h3>
+                        <p className="mt-1.5 line-clamp-2 text-xs leading-5 text-slate-600 dark:text-slate-300">
+                          {scenario.problemDescription}
+                        </p>
+                      </div>
+                      <div className="mt-3 pt-2">
+                        <Link
+                          to={`/prompt-practice/${scenario.id}`}
+                          className="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300"
+                        >
+                          Practice &amp; evaluate <ArrowRight size={14} />
+                        </Link>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              ) : (
+                <div className="mt-4 rounded-xl border border-dashed border-slate-200 bg-slate-50/60 px-5 py-7 text-center text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900/50 dark:text-slate-400">
+                  No prompt practice scenarios have been published yet.
                 </div>
               )}
             </section>

@@ -14,6 +14,7 @@ import { PrismaClient, Role } from "@prisma/client";
 import { shuffle } from "./shuffle.js";
 import { parseMcqText } from "./mcqImport.js";
 import { createPromptAssessmentRouter } from "./routes/promptAssessment.js";
+import { createNsctExaminationRouter } from "./routes/nsctExaminations.js";
 
 const serverDirectory = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const serverEnvPath = resolve(serverDirectory, ".env");
@@ -1493,6 +1494,13 @@ app.delete("/api/admin/examination-results/:resultId", authenticate, adminOnly, 
 });
 
 app.use("/api", createPromptAssessmentRouter({
+  prisma,
+  authenticate,
+  adminOnly,
+  studentOnly: authorize("STUDENT")
+}));
+
+app.use("/api", createNsctExaminationRouter({
   prisma,
   authenticate,
   adminOnly,

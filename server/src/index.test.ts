@@ -115,4 +115,17 @@ describe("NSCT API", () => {
 
     expect(responses.map((response) => response.status)).toEqual(Array(12).fill(401));
   });
+
+  it("protects the NSCT examination scheduling and sitting endpoints", async () => {
+    const responses = await Promise.all([
+      request(app).get("/api/admin/nsct-examinations/overview"),
+      request(app).get("/api/admin/nsct-examinations"),
+      request(app).post("/api/admin/nsct-examinations").send({}),
+      request(app).get("/api/nsct-examinations"),
+      request(app).post("/api/nsct-examinations/exam-1/start"),
+      request(app).post("/api/nsct-examinations/attempts/attempt-1/submit").send({})
+    ]);
+
+    expect(responses.map((response) => response.status)).toEqual(Array(6).fill(401));
+  });
 });

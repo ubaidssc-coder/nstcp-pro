@@ -62,6 +62,9 @@ model User {
   createdPromptScenarios   PromptScenario[]        @relation("ScenarioCreator")
   createdPromptAssessments PromptAssessment[]      @relation("AssessmentCreator")
   evaluationAuditLogs      EvaluationAuditLog[]    @relation("EvaluationAuditActor")
+  createdNsctExams         NsctExamination[]       @relation("NsctExamCreator")
+  moderatedNsctEvals       NsctPartBEvaluation[]   @relation("NsctEvalModerator")
+  nsctAuditLogs            NsctExaminationAuditLog[] @relation("NsctAuditActor")
 }
 
 model AdminPasswordResetToken {
@@ -94,6 +97,9 @@ model StudentProfile {
   subjectProgress    SubjectProgress[]
   studySessions      StudySession[]
   promptAttempts     StudentAssessmentAttempt[]
+  nsctRegistrations  NsctExaminationRegistration[]
+  nsctAttempts       NsctSittingAttempt[]
+  nsctNotifications  NsctNotification[]
   createdAt          DateTime @default(now())
   updatedAt          DateTime @updatedAt
 }
@@ -483,6 +489,8 @@ model PromptScenario {
   createdBy             User?                    @relation("ScenarioCreator", fields: [createdById], references: [id])
   assessmentPools       AssessmentScenarioPool[]
   assignedAttempts      StudentAssessmentAttempt[]
+  nsctPools             NsctScenarioPool[]
+  nsctAttempts          NsctSittingAttempt[]
   createdAt             DateTime                 @default(now())
   updatedAt             DateTime                 @updatedAt
 
@@ -608,4 +616,208 @@ model EvaluationAuditLog {
   createdAt       DateTime     @default(now())
 
   @@index([evaluationId, createdAt])
+}
+
+enum NsctSittingType {
+  JANUARY_MAIN
+  SECOND_SITTING
+}
+
+enum NsctExamStatus {
+  DRAFT
+  REVIEW
+  SCHEDULED
+  PUBLISHED
+  LIVE
+  COMPLETED
+  EVALUATING
+  RESULTS_READY
+  RESULTS_PUBLISHED
+  CANCELLED
+  ARCHIVED
+}
+
+enum NsctAttemptStatus {
+  PART_A_IN_PROGRESS
+  PART_B_IN_PROGRESS
+  SUBMITTED
+  EXPIRED
+  ABSENT
+}
+
+enum NsctEvaluationStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  FAILED
+  AWAITING_MODERATION
+  MODERATED
+  APPROVED
+  PUBLISHED
+}
+
+model NsctExamination {
+  id                     String                        @id @default(cuid())
+  title                  String
+  code                   String                        @unique
+  description            String                        @default("")
+  academicYear           Int                           @default(2027)
+  sittingType            NsctSittingType               @default(JANUARY_MAIN)
+  category               String                        @default("National Skill Competency Test")
+  academicSession        String                        @default("2026-2027")
+  instructions           String                        @default("")
+  scheduledDate          DateTime
+  reportingStart         DateTime
+  checkInDeadline        DateTime
+  startTime              DateTime
+  endTime                DateTime
+  timezone               String                        @default("Asia/Karachi")
+  registrationStart      DateTime?
+  registrationEnd        DateTime?
+  resultsExpectedAt      DateTime?
+  resultsPublishedAt     DateTime?
+  partADurationMin       Int                           @default(120)
+  partBDurationMin       Int                           @default(30)
+  totalDurationMin       Int                           @default(150)
+  durationOverrideReason String?
+  paperFormVersion       String                        @default("Form-A")
+  partABlueprint         Json?
+  eligibilityRules       Json
+  status                 NsctExamStatus                @default(DRAFT)
+  createdById            String?
+  createdBy              User?                         @relation("NsctExamCreator", fields: [createdById], references: [id])
+  publishedAt            DateTime?
+  registrations          NsctExaminationRegistration[]
+  scenarioPool           NsctScenarioPool[]
+  attempts               NsctSittingAttempt[]
+  auditLogs              NsctExaminationAuditLog[]
+  notifications          NsctNotification[]
+  createdAt              DateTime                      @default(now())
+  updatedAt              DateTime                      @updatedAt
+
+  @@index([status, scheduledDate])
+}
+
+model NsctExaminationRegistration {
+  id               String          @id @default(cuid())
+  examinationId    String
+  examination      NsctExamination @relation(fields: [examinationId], references: [id], onDelete: Cascade)
+  profileId        String
+  profile          StudentProfile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  eligible         Boolean         @default(true)
+  registered       Boolean         @default(false)
+  registeredAt     DateTime?
+  checkedInAt      DateTime?
+  createdAt        DateTime        @default(now())
+
+  @@unique([examinationId, profileId])
+  @@index([profileId, registered])
+}
+
+model NsctScenarioPool {
+  id            String          @id @default(cuid())
+  examinationId String
+  examination   NsctExamination @relation(fields: [examinationId], references: [id], onDelete: Cascade)
+  scenarioId    String
+  scenario      PromptScenario  @relation(fields: [scenarioId], references: [id], onDelete: Cascade)
+  createdAt     DateTime        @default(now())
+
+  @@unique([examinationId, scenarioId])
+  @@index([examinationId])
+}
+
+model NsctSittingAttempt {
+  id                 String               @id @default(cuid())
+  examinationId      String
+  examination        NsctExamination      @relation(fields: [examinationId], references: [id], onDelete: Cascade)
+  profileId          String
+  profile            StudentProfile       @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  attemptNumber      Int                  @default(1)
+  status             NsctAttemptStatus    @default(PART_A_IN_PROGRESS)
+  assignedScenarioId String?
+  assignedScenario   PromptScenario?      @relation(fields: [assignedScenarioId], references: [id], onDelete: Restrict)
+  startedAt          DateTime             @default(now())
+  partAStartedAt     DateTime             @default(now())
+  partADeadlineAt    DateTime
+  partACompletedAt   DateTime?
+  partAAnswers       Json?
+  partAQuestions     Json?
+  partAScore         Float?
+  partBStartedAt     DateTime?
+  partBDeadlineAt    DateTime?
+  partBCompletedAt   DateTime?
+  draftPrompt        String               @default("")
+  submittedPrompt    String?
+  wordCount          Int                  @default(0)
+  extraTimeMinutes   Int                  @default(0)
+  submittedAt        DateTime?
+  evaluation         NsctPartBEvaluation?
+  auditLogs          NsctExaminationAuditLog[]
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+
+  @@unique([examinationId, profileId, attemptNumber])
+  @@index([examinationId, status])
+  @@index([profileId])
+}
+
+model NsctPartBEvaluation {
+  id                          String               @id @default(cuid())
+  attemptId                   String               @unique
+  attempt                     NsctSittingAttempt   @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  evaluatorModel              String               @default("")
+  evaluationVersion           String               @default("NSCT-5C-1.0")
+  criteriaScores              Json?
+  aiTotalScore                Float?
+  finalTotalScore             Float?
+  performanceBand             String?
+  graduateAttributeAttainment Json?
+  copiedContentPercent        Float?
+  evaluationFlags             Json?
+  rawEvaluation               Json?
+  evaluationStatus            NsctEvaluationStatus @default(PENDING)
+  moderatorId                 String?
+  moderator                   User?                @relation("NsctEvalModerator", fields: [moderatorId], references: [id])
+  moderationReason            String?
+  moderatedAt                 DateTime?
+  publishedAt                 DateTime?
+  errorMessage                String?
+  evaluatedAt                 DateTime?
+  createdAt                   DateTime             @default(now())
+  updatedAt                   DateTime             @updatedAt
+
+  @@index([evaluationStatus])
+}
+
+model NsctExaminationAuditLog {
+  id            String              @id @default(cuid())
+  examinationId String
+  examination   NsctExamination     @relation(fields: [examinationId], references: [id], onDelete: Cascade)
+  attemptId     String?
+  attempt       NsctSittingAttempt? @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  actorId       String?
+  actor         User?               @relation("NsctAuditActor", fields: [actorId], references: [id])
+  action        String
+  previousValue Json?
+  newValue      Json?
+  reason        String              @default("")
+  createdAt     DateTime            @default(now())
+
+  @@index([examinationId, createdAt])
+}
+
+model NsctNotification {
+  id            String          @id @default(cuid())
+  examinationId String
+  examination   NsctExamination @relation(fields: [examinationId], references: [id], onDelete: Cascade)
+  profileId     String
+  profile       StudentProfile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  type          String
+  title         String
+  message       String
+  read          Boolean         @default(false)
+  createdAt     DateTime        @default(now())
+
+  @@unique([examinationId, profileId, type])
+  @@index([profileId, read])
 }

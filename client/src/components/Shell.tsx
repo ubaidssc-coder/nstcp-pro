@@ -189,7 +189,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         ? [
             { to: "/admin", label: "Administration", icon: ShieldCheck, group: "Management" },
             { to: "/admin/results", label: "Student performance", icon: BarChart3, group: "Management" },
-            { to: "/admin/prompt-assessments", label: "AI Prompt Engineering Assessment", icon: Sparkles, group: "Management" }
+            { to: "/admin/prompt-assessments", label: "AI Prompt Engineering Assessment", icon: Sparkles, group: "Management" },
+            { to: "/admin/examinations", label: "Examination Management", icon: BookOpenCheck, group: "Management" }
           ]
         : [])
     ],
@@ -269,9 +270,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const pageTitle = (() => {
     const p = location.pathname;
+    if (p.startsWith("/admin/examinations")) return "Examination Management";
     if (p.startsWith("/admin/prompt-assessments")) return "AI Prompt Engineering Assessment";
     if (p.startsWith("/admin/results")) return "Student Performance";
     if (p.startsWith("/admin")) return "Administration";
+    if (p.startsWith("/nsct-examinations")) return "My NSCT Examinations";
     if (p.startsWith("/prompt-assessments")) return "Prompt Assessments";
     if (p.startsWith("/examinations")) return "Mock Examination";
     if (p.startsWith("/practice")) return "Practice";
