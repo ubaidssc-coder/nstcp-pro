@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import tinyblocksLogo from "../../../tinyblocks-logo.jpg";
 
 export function TinyBlocksLogoMark({ className = "h-12 w-12" }: { className?: string }) {
   const [imgFailed, setImgFailed] = useState(false);
@@ -8,7 +9,7 @@ export function TinyBlocksLogoMark({ className = "h-12 w-12" }: { className?: st
   if (!imgFailed) {
     return (
       <img
-        src="/logos/tinyblocks.jpg"
+        src={tinyblocksLogo}
         alt="TinyBlocks"
         onError={() => setImgFailed(true)}
         className={`${className} rounded-2xl object-contain shadow-lg ring-1 ring-white/20`}

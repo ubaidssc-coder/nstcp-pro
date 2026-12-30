@@ -9,6 +9,7 @@ import { hasAdminRole } from "../api";
 import { useAuth } from "../App";
 import { useTheme } from "../ThemeContext";
 import { TinyBlocksLogoMark } from "./TinyBlocksPreloader";
+import tinyblocksLogo from "../../../tinyblocks-logo.jpg";
 
 export function Brand({ inverse = false, compact = false }: { inverse?: boolean; compact?: boolean }) {
   return (
@@ -137,7 +138,7 @@ export function PartnerLogos({ inverse = false }: { inverse?: boolean }) {
         {!tinyBlocksError ? (
           <span className="inline-flex items-center gap-2 text-xs font-bold tracking-tight">
             <img
-              src="/logos/tinyblocks.jpg"
+              src={tinyblocksLogo}
               alt="TinyBlocks"
               className="h-7 w-7 rounded-lg object-cover"
               onError={() => setTinyBlocksError(true)}
