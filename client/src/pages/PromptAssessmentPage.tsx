@@ -5,6 +5,7 @@ import {
 } from "lucide-react";
 import { PolarAngleAxis, PolarGrid, Radar, RadarChart, ResponsiveContainer, Tooltip } from "recharts";
 import { api, getApiErrorMessage } from "../api";
+import { confirmAssessmentStart, requestAssessmentFullscreen, useAssessmentGuard } from "../assessmentGuard";
 import { AppShell } from "../components/Shell";
 import { ConfirmModal, PageTransition, ProgressRing, StatusPill } from "../components/ui";
 import { showSuccessAlert } from "../feedback";
@@ -169,12 +170,14 @@ export function PromptAssessmentListPage() {
 export function PromptAssessmentWorkspacePage() {
   const { assessmentId = "" } = useParams();
   const navigate = useNavigate();
+  const [assessmentInfo, setAssessmentInfo] = useState<AssessmentSummary | null>(null);
   const [attempt, setAttempt] = useState<ActiveAttempt | null>(null);
   const [promptText, setPromptText] = useState("");
   const [remainingSeconds, setRemainingSeconds] = useState(0);
   const [saveState, setSaveState] = useState<"idle" | "saving" | "saved">("idle");
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [starting, setStarting] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const submittedRef = useRef(false);
@@ -187,17 +190,18 @@ export function PromptAssessmentWorkspacePage() {
   useEffect(() => {
     let active = true;
     api
-      .post<ActiveAttempt>(`/prompt-assessments/${assessmentId}/start`)
+      .get<AssessmentSummary[]>("/prompt-assessments")
       .then(({ data }) => {
         if (!active) return;
-        setAttempt(data);
-        setPromptText(data.draftPrompt || "");
-        latestPromptRef.current = data.draftPrompt || "";
-        const secs = Math.max(0, Math.ceil((new Date(data.deadlineAt).getTime() - Date.now()) / 1000));
-        setRemainingSeconds(secs);
+        const found = data.find((item) => item.id === assessmentId) || null;
+        if (!found) {
+          setError("Prompt assessment not found or unavailable.");
+        } else {
+          setAssessmentInfo(found);
+        }
       })
       .catch((err) => {
-        if (active) setError(getApiErrorMessage(err, "Unable to initialize prompt assessment"));
+        if (active) setError(getApiErrorMessage(err, "Unable to load prompt assessment"));
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -206,6 +210,26 @@ export function PromptAssessmentWorkspacePage() {
       active = false;
     };
   }, [assessmentId]);
+
+  const startInFullscreen = async () => {
+    if (!(await confirmAssessmentStart())) return;
+    setStarting(true);
+    setError("");
+    requestAssessmentFullscreen();
+    try {
+      const { data } = await api.post<ActiveAttempt>(`/prompt-assessments/${assessmentId}/start`);
+      setAttempt(data);
+      setPromptText(data.draftPrompt || "");
+      latestPromptRef.current = data.draftPrompt || "";
+      submittedRef.current = false;
+      const secs = Math.max(0, Math.ceil((new Date(data.deadlineAt).getTime() - Date.now()) / 1000));
+      setRemainingSeconds(secs);
+    } catch (err) {
+      setError(getApiErrorMessage(err, "Unable to initialize prompt assessment"));
+    } finally {
+      setStarting(false);
+    }
+  };
 
   const submitPrompt = useCallback(
     async (autoSubmittedOnTimeout = false) => {
@@ -219,6 +243,9 @@ export function PromptAssessmentWorkspacePage() {
           promptText: latestPromptRef.current,
           autoSubmittedOnTimeout
         });
+        if (document.fullscreenElement && document.exitFullscreen) {
+          void document.exitFullscreen().catch(() => {});
+        }
         showSuccessAlert("Prompt submitted and evaluated.");
         navigate(`/prompt-assessments/attempts/${attempt.attemptId}/result`, { replace: true });
       } catch (err) {
@@ -229,6 +256,10 @@ export function PromptAssessmentWorkspacePage() {
     },
     [attempt, navigate]
   );
+
+  useAssessmentGuard(Boolean(attempt && !submitting), () => {
+    void submitPrompt(true);
+  });
 
   // Server-truth countdown timer
   useEffect(() => {
@@ -292,7 +323,60 @@ export function PromptAssessmentWorkspacePage() {
     );
   }
 
-  if (!attempt) return null;
+  if (!attempt) {
+    if (!assessmentInfo) return null;
+    const inProgress = assessmentInfo.attempts.some((at) => at.status === "IN_PROGRESS");
+    return (
+      <AppShell>
+        <div className="mx-auto max-w-3xl">
+          <section className="card p-7 sm:p-8">
+            <Link to="/prompt-assessments" className="inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 dark:text-indigo-400">
+              <ArrowLeft size={15} /> Back to assessments
+            </Link>
+            <p className="mt-5 text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+              AI Prompt Engineering Assessment
+            </p>
+            <h1 className="mt-2 text-2xl font-bold text-[#12223d] dark:text-white">{assessmentInfo.title}</h1>
+            {assessmentInfo.description && (
+              <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{assessmentInfo.description}</p>
+            )}
+            <div className="mt-5 flex flex-wrap gap-2">
+              <StatusPill tone="indigo">{assessmentInfo.totalMarks} marks</StatusPill>
+              <StatusPill tone="cyan"><Clock3 size={12} /> {assessmentInfo.durationMinutes} minutes</StatusPill>
+            </div>
+            {assessmentInfo.instructions && (
+              <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs leading-6 text-slate-700 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-300">
+                <strong className="block text-slate-900 dark:text-white">Instructions</strong>
+                {assessmentInfo.instructions}
+              </div>
+            )}
+            <p className="mt-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-5 text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
+              Fullscreen mode is required for this assessment. Switching tabs will show a warning, and exiting fullscreen or pressing Esc will automatically submit your prompt.
+            </p>
+            {error && (
+              <div role="alert" className="mt-4 rounded-xl bg-red-50 p-3.5 text-sm text-red-700 dark:bg-red-500/15 dark:text-red-300">
+                {error}
+              </div>
+            )}
+            <div className="mt-6 flex flex-wrap gap-3">
+              <button
+                type="button"
+                disabled={starting}
+                onClick={() => void startInFullscreen()}
+                className="button-primary"
+              >
+                {starting ? (
+                  <><LoaderCircle size={16} className="animate-spin" /> Starting...</>
+                ) : (
+                  <>{inProgress ? "Resume Assessment in Fullscreen" : "Start Assessment in Fullscreen"} <ArrowRight size={16} /></>
+                )}
+              </button>
+            </div>
+          </section>
+        </div>
+      </AppShell>
+    );
+  }
 
   return (
     <AppShell>
@@ -328,6 +412,10 @@ export function PromptAssessmentWorkspacePage() {
         <div className="rounded-2xl border border-indigo-200 bg-indigo-50/80 p-4 text-sm leading-6 text-indigo-950 dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-100">
           <strong>Task Instruction:</strong> Your task is to write ONE comprehensive, well-structured prompt that instructs an AI assistant to solve the given real-world problem. Your prompt should demonstrate effective use of context, memory, requirements, tools, model selection, problem-solving strategy, and token efficiency.
         </div>
+
+        <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-5 text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
+          Assessment monitoring is active. Switching tabs or leaving fullscreen will show a warning; exiting fullscreen will automatically submit your assessment.
+        </p>
 
         {error && (
           <div role="alert" className="rounded-xl bg-red-50 p-4 text-sm text-red-700 dark:bg-red-500/15 dark:text-red-300">
