@@ -1127,5 +1127,93 @@ export function createPromptAssessmentRouter({
     }
   });
 
+  // ==========================
+  // STUDENT: PRACTICE SCENARIOS (GROQ-EVALUATED)
+  // ==========================
+  router.get("/prompt-scenarios/practice", authenticate, studentOnly, async (_req, res, next) => {
+    try {
+      const scenarios = await prisma.promptScenario.findMany({
+        where: { status: PromptScenarioStatus.PUBLISHED },
+        orderBy: { updatedAt: "desc" }
+      });
+      res.json(scenarios.map(sanitizeScenarioForStudent));
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  router.post("/prompt-scenarios/:scenarioId/evaluate", authenticate, studentOnly, async (req, res, next) => {
+    const schema = z.object({
+      promptText: z.string().trim().min(10, "Please write at least 10 characters for your prompt").max(40_000)
+    });
+    const parsed = schema.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({ error: parsed.error.issues[0]?.message || "Invalid prompt submission" });
+    }
+    try {
+      const scenarioId = String(req.params.scenarioId);
+      const scenario = await prisma.promptScenario.findFirst({
+        where: { id: scenarioId, status: PromptScenarioStatus.PUBLISHED }
+      });
+      if (!scenario) return res.status(404).json({ error: "Published practice scenario not found" });
+
+      const { evaluation, model } = await evaluatePromptWithGroq({
+        scenarioTitle: scenario.title,
+        category: scenario.category,
+        difficulty: scenario.difficulty,
+        problemDescription: scenario.problemDescription,
+        backgroundInfo: scenario.backgroundInfo,
+        realWorldContext: scenario.realWorldContext,
+        stakeholders: scenario.stakeholders,
+        availableData: scenario.availableData,
+        constraints: scenario.constraints,
+        expectedChallenges: scenario.expectedChallenges,
+        evaluationExpectations: scenario.evaluationExpectations,
+        submittedPrompt: parsed.data.promptText
+      });
+
+      res.json({
+        scenario: sanitizeScenarioForStudent(scenario),
+        promptText: parsed.data.promptText,
+        wordCount: countWords(parsed.data.promptText),
+        charCount: parsed.data.promptText.length,
+        tokenEstimate: estimateTokens(parsed.data.promptText),
+        modelUsed: model,
+        evaluation
+      });
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  router.post("/prompt-scenarios/:scenarioId/improve", authenticate, studentOnly, async (req, res, next) => {
+    const schema = z.object({
+      promptText: z.string().trim().min(10).max(40_000),
+      weaknesses: z.array(z.string()).optional().default([])
+    });
+    const parsed = schema.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({ error: "Invalid improvement request" });
+    }
+    try {
+      const scenarioId = String(req.params.scenarioId);
+      const scenario = await prisma.promptScenario.findFirst({
+        where: { id: scenarioId, status: PromptScenarioStatus.PUBLISHED }
+      });
+      if (!scenario) return res.status(404).json({ error: "Published practice scenario not found" });
+
+      const improvement = await generatePromptImprovementWithGroq({
+        scenarioTitle: scenario.title,
+        problemDescription: scenario.problemDescription,
+        constraints: scenario.constraints,
+        submittedPrompt: parsed.data.promptText,
+        weaknesses: parsed.data.weaknesses
+      });
+      res.json(improvement);
+    } catch (error) {
+      next(error);
+    }
+  });
+
   return router;
 }

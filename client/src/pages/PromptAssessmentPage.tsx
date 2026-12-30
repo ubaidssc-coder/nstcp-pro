@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import {
-  ArrowLeft, ArrowRight, CheckCircle2, Clock3, FileText, LoaderCircle, Save, Sparkles
+  ArrowLeft, ArrowRight, CheckCircle2, Clock3, FileText, LoaderCircle, Save, Sparkles, Wand2
 } from "lucide-react";
+import { PolarAngleAxis, PolarGrid, Radar, RadarChart, ResponsiveContainer, Tooltip } from "recharts";
 import { api, getApiErrorMessage } from "../api";
 import { AppShell } from "../components/Shell";
-import { ConfirmModal, PageTransition, StatusPill } from "../components/ui";
+import { ConfirmModal, PageTransition, ProgressRing, StatusPill } from "../components/ui";
 import { showSuccessAlert } from "../feedback";
 
 type AssessmentSummary = {
@@ -421,5 +422,355 @@ function ScenarioBlock({ title, text }: { title: string; text: string }) {
       <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">{title}</h3>
       <p className="mt-1.5 whitespace-pre-line text-xs leading-6 text-slate-700 dark:text-slate-300">{text}</p>
     </div>
+  );
+}
+
+type PracticeScenario = ActiveAttempt["scenario"];
+type PracticeEvaluationResponse = {
+  scenario: PracticeScenario;
+  promptText: string;
+  wordCount: number;
+  charCount: number;
+  tokenEstimate: number;
+  modelUsed: string;
+  evaluation: {
+    total_score: number;
+    maximum_marks: number;
+    percentage: number;
+    overall_grade: string;
+    evaluation_summary: string;
+    dimensions: Array<{
+      name: string;
+      maximum_marks: number;
+      awarded_marks: number;
+      performance_level: string;
+      evidence: Array<{ quote: string; explanation: string }>;
+      strengths: string[];
+      weaknesses: string[];
+      improvement_suggestions: string[];
+    }>;
+    overall_strengths: string[];
+    overall_weaknesses: string[];
+    priority_improvements: string[];
+    missing_critical_elements: string[];
+    recommended_next_steps: string[];
+  };
+};
+
+export function PromptPracticeWorkspacePage() {
+  const { scenarioId } = useParams();
+  const [scenarios, setScenarios] = useState<PracticeScenario[]>([]);
+  const [promptText, setPromptText] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [evaluating, setEvaluating] = useState(false);
+  const [improving, setImproving] = useState(false);
+  const [result, setResult] = useState<PracticeEvaluationResponse | null>(null);
+  const [improvement, setImprovement] = useState<{
+    identifiedWeaknesses: string[];
+    improvedPrompt: string;
+    explanationOfImprovements: string;
+  } | null>(null);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    setResult(null);
+    setImprovement(null);
+    setPromptText("");
+    setError("");
+    api
+      .get<PracticeScenario[]>("/prompt-scenarios/practice")
+      .then(({ data }) => setScenarios(Array.isArray(data) ? data : []))
+      .catch((err) => setError(getApiErrorMessage(err, "Unable to load practice scenarios")))
+      .finally(() => setLoading(false));
+  }, [scenarioId]);
+
+  const activeScenario = scenarioId ? scenarios.find((s) => s.id === scenarioId) : undefined;
+  const wordCount = promptText.trim() ? promptText.trim().split(/\s+/).length : 0;
+  const charCount = promptText.length;
+  const tokenEstimate = promptText.trim() ? Math.max(1, Math.ceil(promptText.trim().length / 4)) : 0;
+
+  const evaluatePrompt = async () => {
+    if (!activeScenario || !promptText.trim()) return;
+    setEvaluating(true);
+    setError("");
+    setImprovement(null);
+    try {
+      const { data } = await api.post<PracticeEvaluationResponse>(
+        `/prompt-scenarios/${activeScenario.id}/evaluate`,
+        { promptText }
+      );
+      setResult(data);
+      showSuccessAlert(`Evaluated by Groq AI: ${data.evaluation.total_score}/100 (${data.evaluation.overall_grade})`);
+    } catch (err) {
+      setError(getApiErrorMessage(err, "Unable to evaluate prompt with Groq"));
+    } finally {
+      setEvaluating(false);
+    }
+  };
+
+  const requestImprovement = async () => {
+    if (!activeScenario || !result) return;
+    setImproving(true);
+    setError("");
+    try {
+      const { data } = await api.post(`/prompt-scenarios/${activeScenario.id}/improve`, {
+        promptText: result.promptText,
+        weaknesses: result.evaluation.overall_weaknesses
+      });
+      setImprovement(data);
+    } catch (err) {
+      setError(getApiErrorMessage(err, "Unable to generate improved prompt"));
+    } finally {
+      setImproving(false);
+    }
+  };
+
+  if (loading) {
+    return (
+      <AppShell>
+        <div className="grid min-h-60 place-items-center text-sm text-slate-500">
+          <span className="inline-flex items-center gap-2"><LoaderCircle size={18} className="animate-spin" /> Loading prompt practice scenarios...</span>
+        </div>
+      </AppShell>
+    );
+  }
+
+  if (!scenarioId || !activeScenario) {
+    return (
+      <AppShell>
+        <PageTransition>
+          <div className="mx-auto max-w-5xl space-y-6">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <Link to="/dashboard" className="mb-2 inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 dark:text-indigo-400">
+                  <ArrowLeft size={15} /> Back to Dashboard
+                </Link>
+                <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[.16em] text-indigo-600 dark:text-indigo-400">
+                  <Sparkles size={13} /> Groq AI Practice Mode
+                </p>
+                <h1 className="mt-2 text-3xl font-bold tracking-tight text-[#12223d] dark:text-white">
+                  AI Prompt Engineering Practice
+                </h1>
+                <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+                  Choose any approved scenario below, write your prompt, and get instant 6-dimension feedback from Groq LLM.
+                </p>
+              </div>
+            </div>
+
+            {error && <div role="alert" className="rounded-xl bg-red-50 p-4 text-sm text-red-700 dark:bg-red-500/15 dark:text-red-300">{error}</div>}
+
+            {scenarios.length ? (
+              <div className="grid gap-4 md:grid-cols-2">
+                {scenarios.map((sc) => (
+                  <article key={sc.id} className="card-interactive flex flex-col justify-between p-5">
+                    <div>
+                      <div className="flex flex-wrap gap-2">
+                        <StatusPill tone="indigo">{sc.category}</StatusPill>
+                        <StatusPill tone="neutral">{sc.difficulty}</StatusPill>
+                      </div>
+                      <h2 className="mt-3 text-lg font-bold text-[#12223d] dark:text-white">{sc.title}</h2>
+                      <p className="mt-2 line-clamp-3 text-xs leading-5 text-slate-600 dark:text-slate-300">{sc.problemDescription}</p>
+                    </div>
+                    <div className="mt-4 border-t border-slate-100 pt-3 dark:border-slate-800">
+                      <Link to={`/prompt-practice/${sc.id}`} className="button-primary !rounded-xl !px-4 !py-2 text-xs">
+                        Practice Prompt <ArrowRight size={14} />
+                      </Link>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <div className="card p-8 text-center text-sm text-slate-500">
+                No practice scenarios have been published yet.
+              </div>
+            )}
+          </div>
+        </PageTransition>
+      </AppShell>
+    );
+  }
+
+  return (
+    <AppShell>
+      <PageTransition>
+        <div className="mx-auto max-w-6xl space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <Link to="/prompt-practice" className="inline-flex items-center gap-2 text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+                <ArrowLeft size={14} /> All Practice Scenarios
+              </Link>
+              <h1 className="mt-1 text-2xl font-bold text-[#12223d] dark:text-white">{activeScenario.title}</h1>
+            </div>
+            <StatusPill tone="cyan"><Sparkles size={12} /> Groq LLM Practice</StatusPill>
+          </div>
+
+          <div className="rounded-2xl border border-indigo-200 bg-indigo-50/80 p-4 text-sm leading-6 text-indigo-950 dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-100">
+            <strong>Practice Instruction:</strong> Your task is to write ONE comprehensive, well-structured prompt that instructs an AI assistant to solve the given real-world problem. Your prompt should demonstrate effective use of context, memory, requirements, tools, model selection, problem-solving strategy, and token efficiency.
+          </div>
+
+          {error && <div role="alert" className="rounded-xl bg-red-50 p-4 text-sm text-red-700 dark:bg-red-500/15 dark:text-red-300">{error}</div>}
+
+          <div className="grid gap-6 lg:grid-cols-[1fr_1.15fr]">
+            <section className="card space-y-4 p-6">
+              <div className="flex flex-wrap gap-2">
+                <StatusPill tone="indigo">{activeScenario.category}</StatusPill>
+                <StatusPill tone="neutral">{activeScenario.difficulty}</StatusPill>
+              </div>
+              <div>
+                <h2 className="text-sm font-bold uppercase tracking-wider text-slate-400">Problem Statement</h2>
+                <p className="mt-2 whitespace-pre-line text-sm leading-6 text-slate-800 dark:text-slate-100">
+                  {activeScenario.problemDescription}
+                </p>
+              </div>
+              {activeScenario.backgroundInfo && <ScenarioBlock title="Background Information" text={activeScenario.backgroundInfo} />}
+              {activeScenario.realWorldContext && <ScenarioBlock title="Real-World Context" text={activeScenario.realWorldContext} />}
+              {activeScenario.stakeholders && <ScenarioBlock title="Stakeholders" text={activeScenario.stakeholders} />}
+              {activeScenario.availableData && <ScenarioBlock title="Available Data" text={activeScenario.availableData} />}
+              {activeScenario.constraints && <ScenarioBlock title="Constraints & Limitations" text={activeScenario.constraints} />}
+            </section>
+
+            <section className="card flex flex-col p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="inline-flex items-center gap-2 text-base font-bold text-[#12223d] dark:text-white">
+                  <FileText size={17} className="text-indigo-500" /> Practice Prompt Editor
+                </h2>
+                <div className="flex gap-3 text-xs font-medium text-slate-500 dark:text-slate-400">
+                  <span>{wordCount} words</span>
+                  <span>{charCount} chars</span>
+                  <span>~{tokenEstimate} tokens</span>
+                </div>
+              </div>
+
+              <textarea
+                value={promptText}
+                onChange={(e) => setPromptText(e.target.value)}
+                disabled={evaluating}
+                placeholder="Write your prompt here and click Evaluate with Groq AI..."
+                className="input mt-4 min-h-[22rem] flex-1 resize-y font-mono text-sm leading-6"
+              />
+
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4 dark:border-slate-800">
+                <p className="text-xs text-slate-500">
+                  Instant 6-dimension evaluation powered by Groq LLM.
+                </p>
+                <button
+                  type="button"
+                  disabled={evaluating || promptText.trim().length < 10}
+                  onClick={() => void evaluatePrompt()}
+                  className="button-primary !rounded-xl"
+                >
+                  {evaluating ? <><LoaderCircle size={16} className="animate-spin" /> Evaluating with Groq...</> : <><Sparkles size={16} /> Evaluate with Groq AI</>}
+                </button>
+              </div>
+            </section>
+          </div>
+
+          {result && (
+            <div className="space-y-6">
+              <section className="card p-6 sm:p-8">
+                <div className="flex flex-wrap items-center justify-between gap-6">
+                  <div>
+                    <div className="flex flex-wrap gap-2">
+                      <StatusPill tone="emerald">Groq Evaluated ({result.modelUsed})</StatusPill>
+                      <StatusPill tone="indigo">Grade {result.evaluation.overall_grade}</StatusPill>
+                    </div>
+                    <h2 className="mt-3 text-2xl font-bold text-[#12223d] dark:text-white">Practice Evaluation Report</h2>
+                    <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-700 dark:text-slate-200">
+                      {result.evaluation.evaluation_summary}
+                    </p>
+                  </div>
+                  <div className="flex flex-col items-center gap-2">
+                    <ProgressRing percentage={result.evaluation.percentage} size={120} />
+                    <p className="text-sm font-bold text-[#12223d] dark:text-white">
+                      {result.evaluation.total_score} / {result.evaluation.maximum_marks}
+                    </p>
+                  </div>
+                </div>
+              </section>
+
+              <div className="card p-5 sm:p-6">
+                <h3 className="text-base font-bold text-[#12223d] dark:text-white">Six-Dimension Performance Profile</h3>
+                <div className="mt-4 h-72">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <RadarChart
+                      data={result.evaluation.dimensions.map((d) => ({
+                        subject: d.name.replace(" & Justification", "").replace(" & Usage", ""),
+                        percentage: d.maximum_marks ? Math.round((d.awarded_marks / d.maximum_marks) * 100) : 0
+                      }))}
+                    >
+                      <PolarGrid stroke="#94a3b8" strokeOpacity={0.3} />
+                      <PolarAngleAxis dataKey="subject" tick={{ fill: "#64748b", fontSize: 11 }} />
+                      <Tooltip formatter={(val) => [`${val}%`, "Mastery"]} />
+                      <Radar name="Score" dataKey="percentage" stroke="#4f46e5" fill="#4f46e5" fillOpacity={0.35} />
+                    </RadarChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+
+              <div className="grid gap-4 md:grid-cols-2">
+                {result.evaluation.dimensions.map((dim) => {
+                  const pct = dim.maximum_marks ? Math.round((dim.awarded_marks / dim.maximum_marks) * 100) : 0;
+                  return (
+                    <article key={dim.name} className="card space-y-2.5 p-5">
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <h3 className="font-bold text-[#12223d] dark:text-white">{dim.name}</h3>
+                          <p className="text-xs text-slate-500">{dim.performance_level}</p>
+                        </div>
+                        <StatusPill tone={pct >= 75 ? "emerald" : pct >= 50 ? "indigo" : "amber"}>
+                          {dim.awarded_marks} / {dim.maximum_marks}
+                        </StatusPill>
+                      </div>
+                      <div className="h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                        <div className="h-full rounded-full bg-gradient-to-r from-indigo-600 to-cyan-400" style={{ width: `${pct}%` }} />
+                      </div>
+                      {dim.evidence.length > 0 && (
+                        <p className="rounded-lg bg-slate-50 p-2.5 text-xs text-slate-600 dark:bg-slate-900/70 dark:text-slate-300">
+                          &ldquo;{dim.evidence[0].quote}&rdquo; — {dim.evidence[0].explanation}
+                        </p>
+                      )}
+                      {dim.strengths.length > 0 && <p className="text-xs text-emerald-700 dark:text-emerald-300"><strong>Strengths:</strong> {dim.strengths.join(" · ")}</p>}
+                      {dim.weaknesses.length > 0 && <p className="text-xs text-amber-700 dark:text-amber-300"><strong>Weaknesses:</strong> {dim.weaknesses.join(" · ")}</p>}
+                      {dim.improvement_suggestions.length > 0 && <p className="text-xs text-indigo-700 dark:text-indigo-300"><strong>Recommendation:</strong> {dim.improvement_suggestions.join(" · ")}</p>}
+                    </article>
+                  );
+                })}
+              </div>
+
+              <section className="card p-6">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h3 className="inline-flex items-center gap-2 text-base font-bold text-[#12223d] dark:text-white">
+                      <Wand2 size={16} className="text-indigo-500" /> AI Prompt Improvement Guide
+                    </h3>
+                    <p className="mt-1 text-xs text-slate-500">See how Groq suggests refining your practice prompt.</p>
+                  </div>
+                  {!improvement && (
+                    <button type="button" disabled={improving} onClick={() => void requestImprovement()} className="button-secondary !px-4 !py-2 text-xs">
+                      {improving ? <><LoaderCircle size={14} className="animate-spin" /> Generating...</> : <><Wand2 size={14} /> Show Improved Prompt</>}
+                    </button>
+                  )}
+                </div>
+                {improvement && (
+                  <div className="mt-4 grid gap-4 md:grid-cols-2">
+                    <div className="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
+                      <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Your Prompt</p>
+                      <pre className="mt-2 max-h-64 overflow-y-auto whitespace-pre-wrap font-sans text-xs leading-5">{result.promptText}</pre>
+                    </div>
+                    <div className="rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 dark:border-emerald-500/30 dark:bg-emerald-500/5">
+                      <p className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Improved Prompt</p>
+                      <pre className="mt-2 max-h-64 overflow-y-auto whitespace-pre-wrap font-sans text-xs leading-5">{improvement.improvedPrompt}</pre>
+                    </div>
+                    <div className="md:col-span-2 rounded-xl bg-slate-50 p-4 text-xs leading-6 text-slate-700 dark:bg-slate-900 dark:text-slate-300">
+                      <strong>Explanation:</strong> {improvement.explanationOfImprovements}
+                    </div>
+                  </div>
+                )}
+              </section>
+            </div>
+          )}
+        </div>
+      </PageTransition>
+    </AppShell>
   );
 }
