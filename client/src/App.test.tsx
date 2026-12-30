@@ -8,7 +8,7 @@ import { confirmAssessmentStart } from "./assessmentGuard";
 import { showSuccessAlert } from "./feedback";
 import { buildExaminationWorkbook } from "./pages/AdminResultsPage";
 
-vi.mock("./feedback", () => ({ showSuccessAlert: vi.fn() }));
+vi.mock("./feedback", () => ({ showSuccessAlert: vi.fn(), confirmAction: vi.fn().mockResolvedValue(true) }));
 vi.mock("./assessmentGuard", () => ({
   confirmAssessmentStart: vi.fn().mockResolvedValue(true),
   requestAssessmentFullscreen: vi.fn(),

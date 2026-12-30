@@ -10,7 +10,7 @@ import { AppShell, PartnerLogos } from "../components/Shell";
 import { AnimatedNumber, PageTransition } from "../components/ui";
 import { confirmAction, showSuccessAlert } from "../feedback";
 
-type AdminAction = "subject" | "topic" | "manage" | "import" | "students" | "review" | "blueprint" | "publish";
+type AdminAction = "subject" | "topic" | "manage" | "import" | "students" | "review" | "blueprint" | "publish" | "manage-exams";
 type Section = { id: string; name: string };
 type Subject = {
   id: string;
@@ -88,7 +88,8 @@ const operationItems: Array<{ action: AdminAction; label: string }> = [
   { action: "students", label: "Import students" },
   { action: "review", label: "Review questions" },
   { action: "blueprint", label: "Configure blueprint" },
-  { action: "publish", label: "Publish examination" }
+  { action: "publish", label: "Publish examination" },
+  { action: "manage-exams", label: "Manage published exams" }
 ];
 
 const actionDetails: Record<AdminAction, { title: string; description: string }> = {
@@ -99,7 +100,8 @@ const actionDetails: Record<AdminAction, { title: string; description: string }>
   students: { title: "Import students", description: "Upload an Excel (.xlsx) file to create passwordless student accounts for email-only sign-in." },
   review: { title: "Review questions", description: "Verify question quality and publish approved questions to practice." },
   blueprint: { title: "Configure examination blueprint", description: "Choose the subjects and question counts for a timed mock examination." },
-  publish: { title: "Publish examination", description: "Make a configured mock examination available to the platform." }
+  publish: { title: "Publish examination", description: "Make a configured mock examination available to the platform." },
+  "manage-exams": { title: "Manage published exams", description: "Review and delete published mock examinations so they are removed from student dashboards." }
 };
 
 export function AdminPage() {
@@ -619,7 +621,28 @@ export function AdminPage() {
     if (next) setBlueprintRows((rows) => [...rows, { subjectId: next.id, questionCount: String(Math.min(10, next.publishedQuestionCount)) }]);
   };
 
+  const deletePublishedExam = async (exam: Examination) => {
+    const confirmed = await confirmAction(
+      `Delete "${exam.title}"?`,
+      "This removes the published examination from student dashboards and deletes its attempt records.",
+      "Delete exam"
+    );
+    if (!confirmed) return;
+    setBusy(true);
+    setModalError("");
+    try {
+      await api.delete(`/admin/examinations/${exam.id}`);
+      showSuccessAlert("Published examination deleted.");
+      await loadData();
+    } catch (error) {
+      setModalError(getErrorMessage(error, "Unable to delete published examination"));
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const unpublishedExaminations = catalog?.examinations.filter((exam) => !exam.published) || [];
+  const publishedExaminations = catalog?.examinations.filter((exam) => exam.published) || [];
   const dialogTitle = action ? actionDetails[action].title : "";
   const dialogDescription = action ? actionDetails[action].description : "";
   const maxDepartmentCount = Math.max(1, ...(data?.studentsByDepartment || []).map(({ count }) => count));
@@ -878,6 +901,36 @@ export function AdminPage() {
             <DialogActions busy={busy} submitLabel="Publish examination" disabled={!examinationId} onCancel={() => setAction(null)} />
           </> : <><EmptyState text="There are no saved examination blueprints ready to publish." /><div className="flex justify-end"><button type="button" onClick={() => setAction(null)} className="button-secondary">Close</button></div></>}
         </form>}
+
+        {action === "manage-exams" && <div className="space-y-4">
+          {publishedExaminations.length ? (
+            <div className="max-h-[55vh] space-y-3 overflow-y-auto pr-1">
+              {publishedExaminations.map((exam) => (
+                <article key={exam.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 p-4 dark:border-slate-800">
+                  <div className="min-w-0 flex-1">
+                    <h3 className="font-semibold text-[#12223d] dark:text-white">{exam.title}</h3>
+                    <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                      {Math.round(exam.durationSeconds / 60)} min{exam.description ? ` · ${exam.description}` : ""}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() => void deletePublishedExam(exam)}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-red-50 px-3 py-2 text-xs font-semibold text-red-700 transition hover:bg-red-100 disabled:opacity-50 dark:bg-red-500/15 dark:text-red-300"
+                  >
+                    <Trash2 size={14} /> Delete
+                  </button>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <EmptyState text="No mock examinations are currently published." />
+          )}
+          <div className="flex justify-end">
+            <button type="button" onClick={() => setAction(null)} className="button-secondary">Close</button>
+          </div>
+        </div>}
       </Dialog>}
     </AppShell>
   );

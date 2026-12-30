@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, Download, FileSpreadsheet, LoaderCircle } from "lucide-react";
+import { ArrowLeft, Download, FileSpreadsheet, LoaderCircle, Trash2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { api } from "../api";
 import { AppShell } from "../components/Shell";
 import { PageTransition } from "../components/ui";
-import { showSuccessAlert } from "../feedback";
+import { confirmAction, showSuccessAlert } from "../feedback";
 
 type ExaminationResult = {
   id: string;
+  resultType?: "EXAM" | "QUIZ";
   studentName: string;
   email: string;
   registrationNumber: string | null;
@@ -41,6 +42,7 @@ export function AdminResultsPage() {
   const [students, setStudents] = useState<StudentOverview[]>([]);
   const [loading, setLoading] = useState(true);
   const [exporting, setExporting] = useState(false);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -60,6 +62,27 @@ export function AdminResultsPage() {
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, []);
+
+  const deleteResult = async (result: ExaminationResult) => {
+    const confirmed = await confirmAction(
+      "Delete student result?",
+      `Remove ${result.studentName}'s result for "${result.examination}"? This cannot be undone.`,
+      "Delete result"
+    );
+    if (!confirmed) return;
+    setDeletingId(result.id);
+    setError("");
+    try {
+      const typeParam = result.resultType ? `?type=${result.resultType}` : "";
+      await api.delete(`/admin/examination-results/${result.id}${typeParam}`);
+      setResults((current) => current.filter((item) => item.id !== result.id));
+      showSuccessAlert("Student result deleted.");
+    } catch (deleteError) {
+      setError(getErrorMessage(deleteError, "Unable to delete student result"));
+    } finally {
+      setDeletingId(null);
+    }
+  };
 
   const exportWorkbook = async () => {
     setExporting(true);
@@ -94,10 +117,21 @@ export function AdminResultsPage() {
       {loading ? <div className="grid min-h-40 place-items-center text-sm text-slate-500"><span className="inline-flex items-center gap-2"><LoaderCircle size={16} className="animate-spin" />Loading examination results...</span></div> : results.length ? <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200">
         <table className="w-full min-w-[1100px] border-collapse text-left text-xs">
           <thead className="bg-slate-50 text-[10px] uppercase tracking-wide text-slate-500"><tr>
-            <th className="px-3 py-3 font-semibold">Student</th><th className="px-3 py-3 font-semibold">Email</th><th className="px-3 py-3 font-semibold">Registration no.</th><th className="px-3 py-3 font-semibold">Department / programme</th><th className="px-3 py-3 font-semibold">University</th><th className="px-3 py-3 font-semibold">Semester</th><th className="px-3 py-3 font-semibold">Examination</th><th className="px-3 py-3 font-semibold">Score</th><th className="px-3 py-3 font-semibold">Status</th><th className="px-3 py-3 font-semibold">Submitted</th>
+            <th className="px-3 py-3 font-semibold">Student</th><th className="px-3 py-3 font-semibold">Email</th><th className="px-3 py-3 font-semibold">Registration no.</th><th className="px-3 py-3 font-semibold">Department / programme</th><th className="px-3 py-3 font-semibold">University</th><th className="px-3 py-3 font-semibold">Semester</th><th className="px-3 py-3 font-semibold">Examination</th><th className="px-3 py-3 font-semibold">Score</th><th className="px-3 py-3 font-semibold">Status</th><th className="px-3 py-3 font-semibold">Submitted</th><th className="px-3 py-3 font-semibold">Actions</th>
           </tr></thead>
           <tbody className="divide-y divide-slate-100">{results.map((result) => <tr key={result.id} className="text-slate-600 hover:bg-slate-50/70">
             <td className="whitespace-nowrap px-3 py-3 font-semibold text-[#12223d]">{result.studentName}</td><td className="whitespace-nowrap px-3 py-3">{result.email}</td><td className="whitespace-nowrap px-3 py-3">{result.registrationNumber || "—"}</td><td className="px-3 py-3">{result.department || "—"}</td><td className="px-3 py-3">{result.university || "—"}</td><td className="whitespace-nowrap px-3 py-3">{result.semester ? `Semester ${result.semester}` : "—"}</td><td className="px-3 py-3 font-medium text-slate-700">{result.examination}</td><td className="whitespace-nowrap px-3 py-3 font-semibold text-[#12223d]">{result.score === null ? "—" : `${result.score.toFixed(1)}%`}</td><td className="whitespace-nowrap px-3 py-3"><StatusBadge status={result.status} /></td><td className="whitespace-nowrap px-3 py-3">{result.submittedAt ? new Date(result.submittedAt).toLocaleString() : "—"}</td>
+            <td className="whitespace-nowrap px-3 py-3">
+              <button
+                type="button"
+                disabled={deletingId === result.id}
+                onClick={() => void deleteResult(result)}
+                aria-label={`Delete result for ${result.studentName}`}
+                className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-red-600 transition hover:bg-red-50 disabled:opacity-50"
+              >
+                <Trash2 size={13} /> Delete
+              </button>
+            </td>
           </tr>)}</tbody>
         </table>
       </div> : <div className="mt-4 rounded-xl border border-dashed border-slate-200 bg-slate-50/60 px-5 py-8 text-center text-sm text-slate-500">No student examination results have been submitted yet.</div>}

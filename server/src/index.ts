@@ -1073,6 +1073,16 @@ app.post("/api/admin/examinations/:examinationId/publish", authenticate, adminOn
   } catch (error) { next(error); }
 });
 
+app.delete("/api/admin/examinations/:examinationId", authenticate, adminOnly, async (req, res, next) => {
+  try {
+    const examinationId = Array.isArray(req.params.examinationId) ? req.params.examinationId[0] : req.params.examinationId;
+    const examination = await prisma.mockExamination.findUnique({ where: { id: examinationId }, select: { id: true } });
+    if (!examination) return res.status(404).json({ error: "Examination not found" });
+    await prisma.mockExamination.delete({ where: { id: examinationId } });
+    res.status(204).end();
+  } catch (error) { next(error); }
+});
+
 app.get("/api/examinations/:examinationId", authenticate, authorize("STUDENT"), async (req, res, next) => {
   try {
     const examinationId = Array.isArray(req.params.examinationId) ? req.params.examinationId[0] : req.params.examinationId;
@@ -1415,6 +1425,7 @@ app.get("/api/admin/examination-results", authenticate, adminOnly, async (_req, 
     const combined = [
       ...examAttempts.map((attempt) => ({
         id: attempt.id,
+        resultType: "EXAM" as const,
         studentName: attempt.profile.user.fullName,
         email: attempt.profile.user.email,
         registrationNumber: attempt.profile.registrationNumber,
@@ -1430,6 +1441,7 @@ app.get("/api/admin/examination-results", authenticate, adminOnly, async (_req, 
         const subjectName = attempt.answers[0]?.question?.subject?.name;
         return {
           id: attempt.id,
+          resultType: "QUIZ" as const,
           studentName: attempt.profile.user.fullName,
           email: attempt.profile.user.email,
           registrationNumber: attempt.profile.registrationNumber,
@@ -1449,6 +1461,34 @@ app.get("/api/admin/examination-results", authenticate, adminOnly, async (_req, 
     });
 
     res.json(combined);
+  } catch (error) { next(error); }
+});
+
+app.delete("/api/admin/examination-results/:resultId", authenticate, adminOnly, async (req, res, next) => {
+  try {
+    const resultId = Array.isArray(req.params.resultId) ? req.params.resultId[0] : req.params.resultId;
+    const type = String(req.query.type || "").toUpperCase();
+
+    if (type === "QUIZ") {
+      const quizAttempt = await prisma.quizAttempt.findUnique({ where: { id: resultId }, select: { id: true } });
+      if (!quizAttempt) return res.status(404).json({ error: "Quiz result not found" });
+      await prisma.quizAttempt.delete({ where: { id: resultId } });
+      return res.status(204).end();
+    }
+
+    const examAttempt = await prisma.examinationAttempt.findUnique({ where: { id: resultId }, select: { id: true } });
+    if (examAttempt) {
+      await prisma.examinationAttempt.delete({ where: { id: resultId } });
+      return res.status(204).end();
+    }
+
+    const quizAttempt = await prisma.quizAttempt.findUnique({ where: { id: resultId }, select: { id: true } });
+    if (quizAttempt) {
+      await prisma.quizAttempt.delete({ where: { id: resultId } });
+      return res.status(204).end();
+    }
+
+    return res.status(404).json({ error: "Result not found" });
   } catch (error) { next(error); }
 });
 
