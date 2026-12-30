@@ -12,10 +12,9 @@ import { TinyBlocksLogoMark } from "./TinyBlocksPreloader";
 
 export function Brand({ inverse = false, compact = false }: { inverse?: boolean; compact?: boolean }) {
   return (
-    <Link to="/" className="inline-flex items-center gap-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded-xl">
-      <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl text-sm font-bold shadow-sm transition-transform hover:scale-105 ${inverse ? "bg-gradient-to-br from-indigo-400 to-cyan-400 text-slate-950" : "bg-gradient-to-br from-indigo-600 to-violet-600 text-white"}`}>
-        N
-      </span>
+    <Link to="/" className="inline-flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded-xl">
+      <TinyBlocksLogoMark className="h-8 w-8 shrink-0" />
+      {!compact && <SeLogoMark className="h-8 w-auto shrink-0" />}
       {!compact && (
         <span className={`text-lg font-bold tracking-tight ${inverse ? "text-white" : "text-slate-900 dark:text-white"}`}>
           NSCT <span className={inverse ? "text-cyan-300" : "text-indigo-600 dark:text-indigo-400"}>PRO</span>
