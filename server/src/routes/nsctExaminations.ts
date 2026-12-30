@@ -383,12 +383,6 @@ export function createNsctExaminationRouter({ prisma, authenticate, adminOnly, s
       const reportingStart = new Date(d.reportingStart);
       const checkInDeadline = new Date(d.checkInDeadline);
 
-      if (reportingStart > checkInDeadline || checkInDeadline > startTime) {
-        return res.status(400).json({
-          error: "Schedule time conflict: Reporting start must be <= Check-in deadline <= Examination start time."
-        });
-      }
-
       const code =
         d.code?.trim() ||
         `NSCT-${d.academicYear}-${d.sittingType === "JANUARY_MAIN" ? "JAN" : "SEC"}-${randomInt(1000, 9999)}`;
