@@ -27,8 +27,8 @@ const registerSchema = z.object({
   password: z.string().min(8).max(72),
   university: z.string().trim().optional(),
   degreeProgramme: z.string().trim().optional(),
-  currentSemester: z.coerce.number().int().min(1).max(12).optional(),
-  graduationYear: z.coerce.number().int().min(2024).max(2040).optional()
+  currentSemester: z.coerce.number().int().min(1).max(8).optional(),
+  graduationYear: z.coerce.number().int().min(2024).max(2028).optional()
 });
 
 const emptyToUndefined = (value: unknown) =>
@@ -218,7 +218,13 @@ export function AdminResetPasswordPage() {
 export function RegisterPage() {
   const navigate = useNavigate();
   const [error, setError] = useState("");
-  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<z.infer<typeof registerSchema>>({ resolver: zodResolver(registerSchema) });
+  const [showPassword, setShowPassword] = useState(false);
+  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<z.infer<typeof registerSchema>>({
+    resolver: zodResolver(registerSchema),
+    defaultValues: {
+      university: "Shifa Tameer-E-Millat University"
+    }
+  });
   const submit = async (values: z.infer<typeof registerSchema>) => {
     setError("");
     try {
@@ -233,11 +239,53 @@ export function RegisterPage() {
         {error && <div className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700 sm:col-span-2">{error}</div>}
         <Field label="Full name" error={errors.fullName?.message}><input className="input" {...register("fullName")} /></Field>
         <Field label="Email" error={errors.email?.message}><input className="input" type="email" {...register("email")} /></Field>
-        <Field label="Password" error={errors.password?.message}><input className="input" type="password" {...register("password")} /></Field>
-        <Field label="University" error={errors.university?.message}><input className="input" {...register("university", { setValueAs: emptyToUndefined })} /></Field>
-        <Field label="Degree programme" error={errors.degreeProgramme?.message}><input className="input" placeholder="BS Computer Science" {...register("degreeProgramme", { setValueAs: emptyToUndefined })} /></Field>
-        <Field label="Current semester" error={errors.currentSemester?.message}><input className="input" type="number" {...register("currentSemester", { setValueAs: emptyToUndefined })} /></Field>
-        <Field label="Graduation year" error={errors.graduationYear?.message}><input className="input" type="number" {...register("graduationYear", { setValueAs: emptyToUndefined })} /></Field>
+        <Field label="Password" error={errors.password?.message}>
+          <div className="relative">
+            <input
+              className="input pr-12"
+              type={showPassword ? "text" : "password"}
+              placeholder="At least 8 characters"
+              {...register("password")}
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((visible) => !visible)}
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              aria-pressed={showPassword}
+              className="absolute inset-y-0 right-0 inline-flex w-12 items-center justify-center rounded-r-xl text-slate-500 hover:text-indigo-600 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500"
+            >
+              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+            </button>
+          </div>
+        </Field>
+        <Field label="University" error={errors.university?.message}>
+          <input className="input" {...register("university", { setValueAs: emptyToUndefined })} />
+        </Field>
+        <Field label="Degree programme" error={errors.degreeProgramme?.message}>
+          <select aria-label="Degree programme" className="input" {...register("degreeProgramme", { setValueAs: emptyToUndefined })}>
+            <option value="">Select degree programme</option>
+            <option value="Software Engineering">Software Engineering</option>
+            <option value="Cyber Security">Cyber Security</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Artificial Intelligence">Artificial Intelligence</option>
+          </select>
+        </Field>
+        <Field label="Current semester" error={errors.currentSemester?.message}>
+          <select aria-label="Current semester" className="input" {...register("currentSemester", { setValueAs: emptyToUndefined })}>
+            <option value="">Select semester</option>
+            {[1, 2, 3, 4, 5, 6, 7, 8].map((semester) => (
+              <option key={semester} value={semester}>Semester {semester}</option>
+            ))}
+          </select>
+        </Field>
+        <Field label="Graduation year" error={errors.graduationYear?.message}>
+          <select aria-label="Graduation year" className="input" {...register("graduationYear", { setValueAs: emptyToUndefined })}>
+            <option value="">Select year</option>
+            {[2024, 2025, 2026, 2027, 2028].map((year) => (
+              <option key={year} value={year}>{year}</option>
+            ))}
+          </select>
+        </Field>
         <button className="button-primary sm:col-span-2" disabled={isSubmitting}>{isSubmitting ? "Creating account..." : "Create account"}</button>
       </form>
       <p className="mt-5 text-center text-sm text-slate-500">Already registered? <Link className="font-semibold text-indigo-600" to="/login">Sign in</Link></p>

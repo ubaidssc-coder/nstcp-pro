@@ -47,12 +47,14 @@ export function AdminResultsPage() {
     let active = true;
     Promise.all([
       api.get<ExaminationResult[]>("/admin/examination-results"),
-      api.get<StudentOverview[]>("/admin/students").catch(() => ({ data: [] as StudentOverview[] }))
+      api.get<StudentOverview[]>("/admin/students")
+        .then((res) => (Array.isArray(res?.data) ? res.data : []))
+        .catch(() => [] as StudentOverview[])
     ])
-      .then(([examRes, studentRes]) => {
+      .then(([examRes, studentRows]) => {
         if (!active) return;
         setResults(examRes.data);
-        setStudents(Array.isArray(studentRes.data) ? studentRes.data : []);
+        setStudents(studentRows);
       })
       .catch((requestError) => { if (active) setError(getErrorMessage(requestError, "Unable to load examination results")); })
       .finally(() => { if (active) setLoading(false); });

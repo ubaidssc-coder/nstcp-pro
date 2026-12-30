@@ -20,8 +20,8 @@ const serverEnvPath = resolve(serverDirectory, ".env");
 const projectEnvPath = resolve(serverDirectory, "..", ".env");
 dotenv.config({ path: existsSync(serverEnvPath) ? serverEnvPath : projectEnvPath });
 
-if (!process.env.DATABASE_URL && (process.env.POSTGRES_PRISMA_URL || process.env.POSTGRES_URL)) {
-  process.env.DATABASE_URL = process.env.POSTGRES_PRISMA_URL || process.env.POSTGRES_URL;
+if (!process.env.DATABASE_URL && process.env.POSTGRES_PRISMA_URL) {
+  process.env.DATABASE_URL = process.env.POSTGRES_PRISMA_URL;
 }
 if (!process.env.DATABASE_URL_UNPOOLED) {
   process.env.DATABASE_URL_UNPOOLED =
@@ -125,14 +125,31 @@ const optionalIntField = (min: number, max: number) =>
     z.coerce.number().int().min(min).max(max).optional()
   );
 
+const DEGREE_PROGRAM_ALIASES: Record<string, string> = {
+  "software engineering": "BS Software Engineering",
+  "cyber security": "BS Cyber Security",
+  "computer science": "BS Computer Science",
+  "artificial intelligence": "BS Artificial Intelligence"
+};
+
 const registrationSchema = z.object({
   fullName: z.string().trim().min(2).max(100),
   email: z.string().email().transform((value) => value.toLowerCase()),
   password: z.string().min(8).max(72),
-  university: z.string().trim().optional(),
-  degreeProgramme: z.string().trim().optional(),
-  currentSemester: optionalIntField(1, 12),
-  graduationYear: optionalIntField(2024, 2040),
+  university: z.preprocess(
+    (value) => (typeof value === "string" && value.trim() === "" ? undefined : value),
+    z.string().trim().default("Shifa Tameer-E-Millat University")
+  ),
+  degreeProgramme: z.preprocess(
+    (value) => {
+      if (typeof value !== "string" || value.trim() === "") return undefined;
+      const trimmed = value.trim();
+      return DEGREE_PROGRAM_ALIASES[trimmed.toLowerCase()] || trimmed;
+    },
+    z.string().trim().optional()
+  ),
+  currentSemester: optionalIntField(1, 8),
+  graduationYear: optionalIntField(2024, 2028),
   registrationNumber: z.string().trim().max(50).optional()
 });
 

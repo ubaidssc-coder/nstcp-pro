@@ -109,8 +109,9 @@ it("returns to sign-in after account creation without authenticating", async () 
   fireEvent.change(inputs[0], { target: { value: "New Student" } });
   fireEvent.change(inputs[1], { target: { value: "newstudent@example.test" } });
   fireEvent.change(inputs[2], { target: { value: "SecurePass123" } });
-  fireEvent.change(inputs[5], { target: { value: "1" } });
-  fireEvent.change(inputs[6], { target: { value: "2027" } });
+  fireEvent.change(screen.getByLabelText("Degree programme"), { target: { value: "Software Engineering" } });
+  fireEvent.change(screen.getByLabelText("Current semester"), { target: { value: "1" } });
+  fireEvent.change(screen.getByLabelText("Graduation year"), { target: { value: "2027" } });
   fireEvent.click(screen.getByRole("button", { name: "Create account" }));
 
   expect(await screen.findByRole("heading", { name: "Welcome back" })).toBeInTheDocument();
@@ -259,7 +260,7 @@ it("renders student examination results in the admin navigation page", async () 
   render(<MemoryRouter initialEntries={["/admin/results"]}><App /></MemoryRouter>);
 
   expect(await screen.findByRole("heading", { name: "Student examination performance" })).toBeInTheDocument();
-  expect(screen.getByText("Student Example")).toBeInTheDocument();
+  expect(await screen.findByText("Student Example")).toBeInTheDocument();
   expect(screen.getByText("Semester 5")).toBeInTheDocument();
   expect(screen.getAllByRole("link", { name: "Student performance" })).toHaveLength(2);
   expect(screen.getByRole("button", { name: /Export Excel/ })).toBeEnabled();
