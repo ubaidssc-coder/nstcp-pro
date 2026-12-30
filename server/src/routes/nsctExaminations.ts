@@ -383,9 +383,28 @@ export function createNsctExaminationRouter({ prisma, authenticate, adminOnly, s
       const reportingStart = new Date(d.reportingStart);
       const checkInDeadline = new Date(d.checkInDeadline);
 
-      const code =
-        d.code?.trim() ||
-        `NSCT-${d.academicYear}-${d.sittingType === "JANUARY_MAIN" ? "JAN" : "SEC"}-${randomInt(1000, 9999)}`;
+      let code = d.code?.trim() || "";
+      if (code) {
+        const existingCode = await prisma.nsctExamination.findUnique({ where: { code }, select: { id: true } });
+        if (existingCode) {
+          return res.status(409).json({
+            error: `Examination code "${code}" already exists. Please choose a different code or leave it blank to auto-generate.`
+          });
+        }
+      } else {
+        const prefix = `NSCT-${d.academicYear}-${d.sittingType === "JANUARY_MAIN" ? "JAN" : "SEC"}`;
+        for (let attempt = 0; attempt < 10; attempt++) {
+          const candidate = `${prefix}-${randomInt(1000, 9999)}`;
+          const exists = await prisma.nsctExamination.findUnique({ where: { code: candidate }, select: { id: true } });
+          if (!exists) {
+            code = candidate;
+            break;
+          }
+        }
+        if (!code) {
+          code = `${prefix}-${Date.now().toString().slice(-6)}`;
+        }
+      }
 
       // Check overlapping exams on same date
       const overlapping = await prisma.nsctExamination.findMany({

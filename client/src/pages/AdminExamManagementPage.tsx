@@ -210,8 +210,10 @@ export function AdminExamManagementPage() {
 
   const openWizard = () => {
     setWizardStep(1);
+    setError("");
     setForm((prev) => ({
       ...prev,
+      code: "",
       scenarioIds: scenarios.map((s) => s.id)
     }));
     setWizardOpen(true);
